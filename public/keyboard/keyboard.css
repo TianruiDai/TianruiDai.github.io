@@ -71,9 +71,9 @@ button, input, select { color: inherit; font: inherit; }
 button, select { background: #202626; border: 1px solid #424b49; border-radius: 10px; }
 button, select, input[type=range] { cursor: pointer; }
 button { justify-content: center; gap: 8px; min-height: 46px; padding: 0 21px; font-size: 15px; font-weight: 550; }
-button:hover { background: #323b3a; }
+.actions button:hover { background: #323b3a; }
 .primary { background: var(--mint); color: #0e2d26; border-color: transparent; }
-.primary:hover { background: #b0f6db; }
+.actions button.primary:hover { background: #b0f6db; }
 button:disabled, select:disabled { opacity: .48; cursor: default; }
 :focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
 .settings { margin-top: 23px; color: var(--dim); font-size: 13px; gap: 25px; }
@@ -101,3 +101,8 @@ p { margin: 5px 0; }
 #play { min-width: 145px; }
 
 #level { font: 600 14px var(--mono); color: var(--mint); width: 4ch; text-align: right; }
+
+button.cap { padding: 0; min-height: 0; border: 0; touch-action: manipulation; }
+button.cap:hover { color: #102724; }
+button.cap:active { background: #77ffd1; }
+@media (hover:hover) { button.cap:not(.down):hover { filter: brightness(1.08); } }

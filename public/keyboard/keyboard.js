@@ -20,7 +20,12 @@ for (const labels of rows) {
   row.className = 'row';
   for (const spec of labels) {
     const [key, weight = '1'] = spec.split(':');
-    const cap = document.createElement('div');
+    const cap = document.createElement('button');
+    cap.type = 'button';
+    cap.tabIndex = -1;
+    cap.setAttribute('aria-label', key);
+    cap.addEventListener('mousedown', event => event.preventDefault());
+    cap.addEventListener('click', () => tapCap(key, cap));
     cap.className = 'cap';
     cap.style.flexGrow = weight;
     if (key === 'Space') cap.classList.add('space');
@@ -50,6 +55,38 @@ const codes = {
 function keyName(code) {
   if (codes[code]) return codes[code];
   if (/^(Key[A-Z]|Digit\d|Numpad\d)$/.test(code)) return code.slice(-1).toLowerCase();
+}
+
+// Keep native input and IME behavior. Pointer-operated controls return
+// focus to the editor on desktop without raising the mobile keyboard.
+function focusEditor() {
+  if (matchMedia('(pointer: fine)').matches) entry.focus({preventScroll: true});
+}
+function tapCap(label, cap) {
+  const special = {Space: ' ', Enter: '\n'};
+  const letter = label.length === 1 && !'⌫↑↓←→'.includes(label);
+  const key = label === '⌫' ? 'backspace' : label.toLowerCase();
+  const value = letter ? label : special[label];
+  if (!composing && (value || key === 'backspace')) {
+    let start = entry.selectionStart;
+    const end = entry.selectionEnd;
+    if (key === 'backspace' && start === end && start) {
+      start -= Array.from(entry.value.slice(0, start)).pop().length;
+    }
+    if (entry.value.length - (end - start) + (value?.length || 0) <= entry.maxLength) {
+      entry.setRangeText(value || '', start, end, 'end');
+      previous = entry.value;
+    }
+  }
+  focusEditor();
+  if (playing) stop();
+  controls();
+  live(key);
+  if (caps.get(key) !== cap) {
+    cap.classList.add('down');
+    setTimeout(() => cap.classList.remove('down'), 105);
+  }
+  player.tap(key).catch(soundError);
 }
 
 function controls() {
@@ -158,7 +195,8 @@ entry.addEventListener('compositionend', () => {
 entry.addEventListener('input', event => {
   if (!composing && !event.isComposing) committed(physical && event.inputType !== 'insertFromPaste');
 });
-play.onclick = () => {
+play.onclick = event => {
+  if (event.detail) focusEditor();
   if (playing) stop('已停止');
   else sequence(entry.value || entry.placeholder);
 };
@@ -172,9 +210,23 @@ function applyVolume() {
   byId('level').value = volume + '%';
   player.setVolume(volume / 100);
 }
-byId('volume').oninput = applyVolume;
+const volume = byId('volume');
+volume.oninput = applyVolume;
+volume.addEventListener('pointerup', focusEditor);
+speed.addEventListener('change', focusEditor);
+// Preserve arrow keys and Tab on the slider. A letter after a keyboard
+// adjustment, or after activating Play with the keyboard, starts typing.
+for (const control of [volume, play, byId('clear'), speed]) {
+  control.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+    if (event.key.length !== 1 || event.key === ' ') return;
+    entry.focus({preventScroll: true});
+    if (playing) stop();
+    if (keyName(event.code)) player.unlock().catch(soundError);
+  });
+}
 applyVolume();
 window.addEventListener('pagehide', () => { stop(); player.dispose(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 controls();
-if (matchMedia('(pointer: fine)').matches) entry.focus({ preventScroll: true });
+focusEditor();

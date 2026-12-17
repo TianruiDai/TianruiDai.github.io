@@ -7,8 +7,8 @@
   <title>青轴打字机 · Tianrui Dai</title>
   <meta name="description" content="输入文字，逐键聆听 Cherry MX 青轴按下与回弹的实录。">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="./keyboard.css?v=boost4">
-  <script type="module" src="./keyboard.js?v=boost4"></script>
+  <link rel="stylesheet" href="./keyboard.css?v=keys5">
+  <script type="module" src="./keyboard.js?v=keys5"></script>
 </head>
 <body>
   <header>
@@ -20,11 +20,11 @@
       <label for="entry" class="typebox">
         <textarea id="entry" rows="1" dir="auto" autocorrect="off" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="在这里打字" maxlength="360" placeholder="我是人类"></textarea>
       </label>
-      <div id="status" role="status">点上方输入框打字，或粘贴文字试听。</div>
+      <div id="status" role="status">点上方打字，或点击键帽试听。</div>
     </section>
     <div class="instrument">
       <div class="plate"><span>CHERRY MX <b>BLUE</b></span><span class="indicator"><em></em><span id="led">READY</span></span></div>
-      <div id="keys" aria-hidden="true"></div>
+      <div id="keys" role="group" aria-label="点击键帽试听，字母键可输入文字"></div>
     </div>
     <div class="actions">
       <button id="play" class="primary"><svg viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z"/></svg><span>试听示例</span></button>
