@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101415">
+  <title>语音磁轴键盘 · Tianrui Dai</title>
+  <meta name="description" content="说一句话，看拼音和汉字逐键出现，听 Verve68 HE 磁轴按下与回弹的实录。">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="./keyboard.css">
+  <script type="module" src="./keyboard.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/" aria-label="返回 Tianrui Dai 的主页"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Tianrui Dai</a>
+    <h1>语音磁轴键盘</h1>
+  </header>
+  <main>
+    <section class="display" aria-label="听写结果">
+      <div class="screen" dir="auto"><span id="words">你好，我是人类。</span><span id="pending"></span><i></i></div>
+      <div id="status" role="status">说完一句话，键盘会自动打出你说的内容。</div>
+    </section>
+    <div class="instrument">
+      <div class="plate"><span>VERVE68 <b>HE</b></span><span class="indicator"><em></em><span id="led">READY</span></span></div>
+      <div id="keys" aria-hidden="true"></div>
+    </div>
+    <div class="actions">
+      <button id="mic" class="primary"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg><span>说一句</span></button>
+      <button id="play"><svg viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z"/></svg><span>试听示例</span></button>
+      <button id="edit" aria-expanded="false" aria-controls="editor"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4-1L21 6l-4-4L4 15zM13 20h8"/></svg>输入文字</button>
+    </div>
+    <form id="editor" hidden>
+      <label for="entry">输入文字，或用手机输入法的麦克风听写。</label>
+      <div><input id="entry" type="text" autocomplete="off" placeholder="在这里输入一句话" maxlength="360" required><button class="primary" type="submit">打出来</button></div>
+    </form>
+    <div class="settings">
+      <label><span>识别</span><select id="lang" aria-label="识别语言"><option value="zh-CN">普通话</option><option value="en-US">English</option><option value="zh-HK">粤语</option></select></label>
+      <label><span>键速</span><select id="speed" aria-label="打字速度"><option value="0.7">0.7×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></label>
+      <label class="volume"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><input id="volume" aria-label="键盘音量" type="range" min="0" max="100" value="75"></label>
+    </div>
+    <noscript>请开启 JavaScript 使用语音键盘。</noscript>
+  </main>
+  <footer>
+    <p>本站不保存语音或文字。浏览器可能将语音发送至其识别服务。</p>
+    <p><a href="https://mechvibes.com/sound-packs/verve68-he">Verve68 HE · Akko Flash</a> 磁轴实录由 a1. ☆ 提供，按键切分、调音与重排 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="./CREDITS.txt">来源</a></p>
+  </footer>
+</body>
+</html>
