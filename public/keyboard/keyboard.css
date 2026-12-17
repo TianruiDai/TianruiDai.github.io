@@ -106,3 +106,18 @@ button.cap { padding: 0; min-height: 0; border: 0; touch-action: manipulation; }
 button.cap:hover { color: #102724; }
 button.cap:active { background: #77ffd1; }
 @media (hover:hover) { button.cap:not(.down):hover { filter: brightness(1.08); } }
+
+.settings { flex-wrap: wrap; }
+#diagnostics { margin: 18px auto 0; width: min(480px,100%); font-size: 13px; color: var(--dim); }
+#diagnostics summary { cursor: pointer; width: fit-content; margin:auto; padding: 5px; }
+#diagnostics summary:hover, #signal { color: var(--mint); }
+.testcard { margin-top: 8px; border: 1px solid var(--line); border-radius: 14px; background: #1c2222; padding: 15px 18px; }
+.testcard p { margin: 8px 0; }
+.testcard audio { width: 100%; height: 42px; display: block; }
+#device { padding: 4px 12px; min-height: 34px; font-size: 13px; }
+@media(max-width: 520px) {
+  .settings { column-gap: 22px; row-gap: 10px; margin-top: 16px; }
+  .settings .volume { flex-basis: 100%; justify-content: center; gap: 8px; }
+  .volume input[type="range"] { width: min(195px,60vw); }
+  #diagnostics {margin-top: 8px}
+}

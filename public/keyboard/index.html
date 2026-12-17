@@ -7,8 +7,8 @@
   <title>青轴打字机 · Tianrui Dai</title>
   <meta name="description" content="输入文字，逐键聆听 Cherry MX 青轴按下与回弹的实录。">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="./keyboard.css?v=keys5">
-  <script type="module" src="./keyboard.js?v=keys5"></script>
+  <link rel="stylesheet" href="./keyboard.css?v=audio6">
+  <script type="module" src="./keyboard.js?v=audio6"></script>
 </head>
 <body>
   <header>
@@ -31,9 +31,20 @@
       <button id="clear"><svg viewBox="0 0 24 24"><path d="M10 5h11v14H10L3 12zM12 9l6 6m0-6-6 6"/></svg>清空</button>
     </div>
     <div class="settings">
+      <label><span>播放模式</span><select id="engine"><option value="web">标准</option><option value="native">兼容</option></select></label>
       <label><span>回放速度</span><select id="speed" aria-label="回放速度"><option value="0.7">0.7×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></label>
       <label class="volume"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><input id="volume" aria-label="键盘音量" type="range" min="0" max="200" value="180"><output id="level" for="volume">180%</output></label>
     </div>
+    <details id="diagnostics">
+      <summary>没声音？测试扬声器</summary>
+      <div class="testcard">
+        <audio id="probe" aria-label="直接播放青轴录音" controls preload="none" src="./bank.wav?v=blue3"></audio>
+        <p id="signal" role="status">点播放器左侧的播放键，试听 3 秒青轴原声。</p>
+        <button id="device" hidden>选择输出设备</button>
+        <p>原声能听见，请将播放模式切换到「兼容」。如果进度条在走却听不到声音，请检查网站是否静音，以及浏览器的输出设备。</p>
+        <a href="./bank.wav?v=blue3" target="_blank" rel="noopener">单独打开原声</a>
+      </div>
+    </details>
     <noscript>请开启 JavaScript 使用青轴打字机。</noscript>
   </main>
   <footer>

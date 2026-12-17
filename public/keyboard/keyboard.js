@@ -1,7 +1,18 @@
-import { KeyPlayer } from './sound.js?v=boost4';
+import { KeyPlayer } from './sound.js?v=audio6';
+import { NativePlayer } from './native.js?v=audio6';
 
 const byId = id => document.getElementById(id);
-const player = new KeyPlayer();
+const engine = byId('engine'), diagnostics = byId('diagnostics');
+const probe = byId('probe'), signal = byId('signal'), device = byId('device');
+const url = new URL(location.href);
+const webSupported = !!(window.AudioContext || window.webkitAudioContext);
+if (!webSupported) engine.options[0].disabled = true;
+if (!webSupported || url.searchParams.get('audio') === 'native') engine.value = 'native';
+if (url.searchParams.has('test')) diagnostics.open = true;
+function createPlayer() {
+  return engine.value === 'native' ? new NativePlayer() : new KeyPlayer();
+}
+let player = createPlayer();
 const entry = byId('entry'), play = byId('play'), speed = byId('speed');
 const status = byId('status'), prompt = status.textContent;
 const held = new Set();
@@ -86,7 +97,7 @@ function tapCap(label, cap) {
     cap.classList.add('down');
     setTimeout(() => cap.classList.remove('down'), 105);
   }
-  player.tap(key).catch(soundError);
+  run(active => active.tap(key));
 }
 
 function controls() {
@@ -106,18 +117,36 @@ function stop(message = prompt) {
   controls();
   status.textContent = message;
 }
-function soundError() { stop('未能加载键音，请检查网络后重新播放。'); }
+function soundError(error, source) {
+  if (source !== player || error?.name === 'AbortError') return;
+  const blocked = error?.name === 'NotAllowedError';
+  if (engine.value === 'web') {
+    engine.value = 'native';
+    changePlayer();
+    stop('已切换到兼容模式，请点播放按钮重试。');
+  } else {
+    stop(blocked ? '浏览器限制了播放，请点下方播放器。' : '音频未能启动，请测试下方原声。');
+  }
+  diagnostics.open = true;
+}
+
+function run(task) {
+  const source = player;
+  if (!probe.paused) probe.pause();
+  try { Promise.resolve(task(source)).catch(error => soundError(error, source)); }
+  catch (error) { soundError(error, source); }
+}
 function sequence(text) {
   if (!text) return;
   stop('加载中…');
   playing = true;
   controls();
-  player.play(text, {
+  run(active => active.play(text, {
     speed: +speed.value,
     onKey: highlight,
     onText: (done, pending) => { status.textContent = done.slice(-15) + pending; },
     onEnd: () => stop('回放完成，继续输入即可听到键音。'),
-  }).catch(soundError);
+  }));
 }
 function live(key) {
   if (playing) stop();
@@ -137,7 +166,7 @@ function live(key) {
 // text committed by its input event or by the same IME composition.
 entry.addEventListener('pointerdown', () => {
   if (playing) stop();
-  player.unlock().catch(soundError);
+  run(active => active.unlock());
 });
 entry.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !composing) { stop(); return; }
@@ -149,16 +178,16 @@ entry.addEventListener('keydown', event => {
   live(key);
   if (!held.has(key)) {
     held.add(key);
-    player.press(key).catch(soundError);
-  } else if (event.repeat) player.tap(key).catch(soundError);
+    run(active => active.press(key));
+  } else if (event.repeat) run(active => active.tap(key));
 });
 entry.addEventListener('keyup', event => {
   const key = keyName(event.code);
-  if (held.delete(key)) player.release(key).catch(soundError);
+  if (held.delete(key)) run(active => active.release(key));
   physical = held.size > 0;
 });
 entry.addEventListener('blur', () => {
-  for (const key of held) player.release(key).catch(soundError);
+  for (const key of held) run(active => active.release(key));
   held.clear();
   physical = false;
 });
@@ -184,7 +213,7 @@ function committed(fromKey) {
   if (!added || (single.length === 1 && caps.has(single)) || single === 'space' || single === 'enter') {
     const key = single || 'backspace';
     live(key);
-    player.tap(key).catch(soundError);
+    run(active => active.tap(key));
   } else sequence(added);
 }
 entry.addEventListener('compositionend', () => {
@@ -210,6 +239,43 @@ function applyVolume() {
   byId('level').value = volume + '%';
   player.setVolume(volume / 100);
 }
+function changePlayer() {
+  stop();
+  player.dispose();
+  probe.pause();
+  player = createPlayer();
+  applyVolume();
+  if (engine.value === 'native') url.searchParams.set('audio', 'native');
+  else url.searchParams.delete('audio');
+  history.replaceState(null, '', url);
+  status.textContent = engine.value === 'native' ? '兼容模式已开启，请打字或点播放。' : prompt;
+  if (probe.sinkId && probe.setSinkId) probe.setSinkId('').catch(() => {});
+}
+engine.onchange = () => { changePlayer(); focusEditor(); };
+probe.volume = .55;
+probe.onplay = () => {
+  stop();
+  signal.textContent = '正在加载青轴原声…';
+};
+probe.onplaying = () => { signal.textContent = '原声正在播放，请确认扬声器是否有声。'; };
+probe.onended = () => { signal.textContent = '原声播放结束。'; };
+probe.onpause = () => { if (!probe.ended) signal.textContent = '原声已暂停。'; };
+probe.onerror = () => { signal.textContent = '原声加载失败，请点下方链接检查音频能否打开。'; };
+
+if (navigator.mediaDevices?.selectAudioOutput && probe.setSinkId) {
+  device.hidden = false;
+  device.onclick = async () => {
+    try {
+      const selected = await navigator.mediaDevices.selectAudioOutput();
+      if (engine.value !== 'native') { engine.value = 'native'; changePlayer(); }
+      await player.setSinkId(selected.deviceId);
+      await probe.setSinkId(selected.deviceId);
+      signal.textContent = '已选择 ' + (selected.label || '输出设备') + '，请点播放键。';
+    } catch {
+      signal.textContent = '未能切换，请在系统声音设置里选择输出设备。';
+    }
+  };
+}
 const volume = byId('volume');
 volume.oninput = applyVolume;
 volume.addEventListener('pointerup', focusEditor);
@@ -222,11 +288,14 @@ for (const control of [volume, play, byId('clear'), speed]) {
     if (event.key.length !== 1 || event.key === ' ') return;
     entry.focus({preventScroll: true});
     if (playing) stop();
-    if (keyName(event.code)) player.unlock().catch(soundError);
+    if (keyName(event.code)) run(active => active.unlock());
   });
 }
 applyVolume();
-window.addEventListener('pagehide', () => { stop(); player.dispose(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+window.addEventListener('pagehide', () => { stop(); probe.pause(); player.dispose(); });
+window.addEventListener('pageshow', event => {
+  if (event.persisted) { player = createPlayer(); applyVolume(); }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) { stop(); probe.pause(); } });
 controls();
 focusEditor();

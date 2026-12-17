@@ -42,7 +42,7 @@ async function load(ctx) {
 }
 
 // Generate strokes lazily so that a long passage never fills the audio graph.
-function* strokes(text, dictionary, keys) {
+export function* strokes(text, dictionary, keys) {
   const chars = typeof Intl.Segmenter === 'function'
     ? Array.from(new Intl.Segmenter('zh').segment(text), item => item.segment)
     : Array.from(text);
@@ -85,7 +85,7 @@ export class KeyPlayer {
   }
 
   // Call directly from a user gesture to enable Web Audio.
-  unlock() {
+  async unlock() {
     if (!this.ctx) {
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) return Promise.reject(new Error('此浏览器不支持 Web Audio'));
@@ -117,7 +117,17 @@ export class KeyPlayer {
         throw err;
       });
     }
-    return Promise.all([this.ready, resumed]).then(([bank]) => bank);
+    if (this.loading) return this.loading;
+    const startup = Promise.all([this.ready, resumed]).then(([bank]) => bank);
+    let timer;
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('Audio startup timed out')), 9000);
+    });
+    this.loading = Promise.race([startup, deadline]).finally(() => {
+      clearTimeout(timer);
+      if (this.ctx === ctx) this.loading = null;
+    });
+    return this.loading;
   }
 
   setVolume(value) {
@@ -203,7 +213,7 @@ export class KeyPlayer {
     this.releases?.disconnect();
     this.output?.disconnect();
     this.ctx?.close().catch(() => {});
-    this.ready = this.releases = this.output = this.ctx = null;
+    this.loading = this.ready = this.releases = this.output = this.ctx = null;
   }
 
   async play(text, {onKey, onText, onEnd, speed = 1} = {}) {
