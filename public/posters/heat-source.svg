@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Can a few sensors track a changing heat source?</title>
+  <desc id="desc">We subtract the flux due to past sources. Galerkin–Tikhonov regularization then recovers the current source region from the remaining boundary measurements. Sixteen fixed boundary sensors observe a triangle, a square and a star in successive time intervals.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #142536 }
+    .topic { font-size: 14.5px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; fill: #b33b12 }
+    .question text { font-family: "Times New Roman", Times, "Liberation Serif", serif; font-size: 35px; letter-spacing: -1.12px; font-weight: bold }
+    .method text { font-size: 19px; fill: #364656 }
+    .key { fill: #b33b12; font-weight: bold }
+    .byline { font-size: 15px; fill: #42505e }
+    .ref { font-size: 14px; fill: #b33b12 }
+    .label { font-size: 16.5px; fill: #364656 }
+    .math { font: italic 21px "Times New Roman", Times, "Liberation Serif", serif }
+    .portrait { display: none }
+    @media (max-aspect-ratio: 1/1) {
+      .landscape { display: none }
+      .portrait { display: inline }
+      .byline { font-size: 16.5px }
+      .ref { font-size: 15.5px }
+      .topic { font-size: 15px }
+    }
+  </style>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <defs>
+    <g id="heading">
+      <text class="topic" y="0">INVERSE HEAT PROBLEM</text>
+      <g class="question">
+        <text x="0" y="47" textLength="330" lengthAdjust="spacingAndGlyphs">Can a few sensors track</text>
+        <text x="0" y="86" textLength="332" lengthAdjust="spacingAndGlyphs">a changing heat source?</text>
+      </g>
+    </g>
+    <g id="method" class="method">
+      <text x="0" y="0" textLength="344" lengthAdjust="spacingAndGlyphs">We subtract the flux due to past sources.</text>
+      <text x="0" y="26" textLength="332" lengthAdjust="spacingAndGlyphs"><tspan class="key">Galerkin–Tikhonov</tspan> regularization then</text>
+      <text x="0" y="52" textLength="333" lengthAdjust="spacingAndGlyphs">recovers the current source region from</text>
+      <text x="0" y="78" textLength="336" lengthAdjust="spacingAndGlyphs">the remaining boundary measurements.</text>
+    </g>
+    <g id="art">
+      <defs>
+        <g id="rim" fill="#1c3e5e" stroke="#fff" stroke-width="1">
+          <circle r="53" fill="none" stroke="#1c3e5e" stroke-width="1.6"/>
+        <circle cx="52.49" cy="-7.33" r="3.7"/>
+        <circle cx="45.97" cy="-26.38" r="3.7"/>
+        <circle cx="33.62" cy="-40.97" r="3.7"/>
+        <circle cx="17.65" cy="-49.97" r="3.7"/>
+        <circle cx="0" cy="-53" r="3.7"/>
+        <circle cx="-17.65" cy="-49.97" r="3.7"/>
+        <circle cx="-33.62" cy="-40.97" r="3.7"/>
+        <circle cx="-45.97" cy="-26.38" r="3.7"/>
+        <circle cx="-52.49" cy="-7.33" r="3.7"/>
+        <circle cx="-51.16" cy="13.85" r="3.7"/>
+        <circle cx="-40.97" cy="33.62" r="3.7"/>
+        <circle cx="-22.85" cy="47.82" r="3.7"/>
+        <circle cx="0" cy="53" r="3.7"/>
+        <circle cx="22.85" cy="47.82" r="3.7"/>
+        <circle cx="40.97" cy="33.62" r="3.7"/>
+        <circle cx="51.16" cy="13.85" r="3.7"/>
+        </g>
+        <radialGradient id="thermal">
+          <stop stop-color="#fb6314"/><stop offset=".35" stop-color="#ffb949"/>
+          <stop offset=".8" stop-color="#ffe2a9"/><stop offset="1" stop-color="#fff7e9"/>
+        </radialGradient>
+      </defs>
+      <g text-anchor="middle">
+        <circle cx="59" cy="25" r="4.5" fill="#1c3e5e"/>
+        <text x="136" y="31" class="label">16 fixed sensors</text>
+        <path d="M233 19H246V32H233Z" fill="#cb3d12"/>
+        <text x="296" y="31" class="label">Heat source</text>
+      </g>
+      <g transform="translate(61 119)">
+        <circle r="53" fill="#fff7e9"/>
+        <circle cx="2.2800000000000002" cy="-4.18" r="44" fill="url(#thermal)"/>
+        <g fill="none" stroke="#db6613" stroke-width=".9">
+          <circle cx="1.14" cy="-2.09" r="44.26" opacity="0.34"/>
+          <circle cx="2.16" cy="-3.96" r="36.44" opacity="0.51"/>
+          <circle cx="3.18" cy="-5.83" r="28.62" opacity="0.68"/>
+          <circle cx="4.2" cy="-7.7" r="20.8" opacity="0.85"/>
+        </g>
+        <path d="M-5 -15L15 3L-10 12Z" transform="translate(6 -11)" fill="#c9310d" stroke="#fff" stroke-width="1.5"/>
+        <use xlink:href="#rim"/>
+      </g>
+      <g transform="translate(190 119)">
+        <circle r="53" fill="#fff7e9"/>
+        <circle cx="-7.6" cy="3.04" r="44" fill="url(#thermal)"/>
+        <g fill="none" stroke="#db6613" stroke-width=".9">
+          <circle cx="-3.8" cy="1.52" r="44.26" opacity="0.34"/>
+          <circle cx="-7.2" cy="2.88" r="36.44" opacity="0.51"/>
+          <circle cx="-10.6" cy="4.24" r="28.62" opacity="0.68"/>
+          <circle cx="-14" cy="5.6" r="20.8" opacity="0.85"/>
+        </g>
+        <path d="M-11 -5L5 -11L11 5L-5 11Z" transform="translate(-20 8)" fill="#c9310d" stroke="#fff" stroke-width="1.5"/>
+        <use xlink:href="#rim"/>
+      </g>
+      <g transform="translate(319 119)">
+        <circle r="53" fill="#fff7e9"/>
+        <circle cx="1.9" cy="6.08" r="44" fill="url(#thermal)"/>
+        <g fill="none" stroke="#db6613" stroke-width=".9">
+          <circle cx="0.95" cy="3.04" r="44.26" opacity="0.34"/>
+          <circle cx="1.8" cy="5.76" r="36.44" opacity="0.51"/>
+          <circle cx="2.65" cy="8.48" r="28.62" opacity="0.68"/>
+          <circle cx="3.5" cy="11.2" r="20.8" opacity="0.85"/>
+        </g>
+        <path d="M0 -17L5 -6L17 -5L8 3L11 15L0 9L-11 15L-8 3L-17 -5L-5 -6Z" transform="translate(5 16)" fill="#c9310d" stroke="#fff" stroke-width="1.5"/>
+        <use xlink:href="#rim"/>
+      </g>
+      <g stroke="#728397" fill="none" stroke-width="1.4">
+        <path d="M5 207H374m-6 -5l6 5 -6 5"/>
+        <path d="M126 201v12M254 201v12"/>
+      </g>
+      <g text-anchor="middle">
+        <text class="label" x="61" y="237">Interval 1</text>
+        <text class="label" x="190" y="237">Interval 2</text>
+        <text class="label" x="319" y="237">Interval 3</text>
+      </g>
+    </g>
+  </defs>
+  <svg class="landscape" viewBox="0 0 848 364">
+    <use xlink:href="#heading" x="34" y="46"/>
+    <use xlink:href="#method" x="34" y="184"/>
+    <use xlink:href="#art" x="440" y="25"/>
+    <path d="M34 307H814" stroke="#d2dbe2"/>
+    <text class="byline" x="34" y="341">Davide Bianchi, <tspan font-weight="bold" fill="#182837">Tianrui Dai</tspan>, Hongqin Zhang, Shupeng Zhang, Zhidong Zhang</text>
+    <text class="ref" x="814" y="341" text-anchor="end">arXiv:2610.35173</text>
+  </svg>
+  <svg class="portrait" viewBox="0 0 434 608">
+    <use xlink:href="#heading" x="26" y="37"/>
+    <use xlink:href="#art" x="27" y="134"/>
+    <use xlink:href="#method" x="26" y="428"/>
+    <path d="M26 528H408" stroke="#d2dbe2"/>
+    <text class="byline" x="26" y="552">Davide Bianchi, <tspan font-weight="bold" fill="#182837">Tianrui Dai</tspan>, Hongqin Zhang,</text>
+    <text class="byline" x="26" y="572">Shupeng Zhang, Zhidong Zhang</text>
+    <text class="ref" x="26" y="593">arXiv:2610.35173</text>
+  </svg>
+</svg>

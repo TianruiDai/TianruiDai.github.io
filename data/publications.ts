@@ -8,6 +8,7 @@ export type Publication = {
   title: string;
   venue: string;
   poster: string;
+  posterAlt: string;
   thumbnail: string;
   advisors: string[];
   links: PublicationLink[];
@@ -17,11 +18,36 @@ export type Publication = {
 
 export const publications: Publication[] = [
   {
+    id: "dynamic-heat-sources-2026",
+    title:
+      "Regularized Sequential Reconstructions of Dynamic Nonsmooth Sources from Sparse Boundary Flux Data",
+    venue: "arXiv preprint, 2026",
+    poster: "/posters/heat-source.svg",
+    posterAlt:
+      "A triangle, a square and a star represent heat sources in successive intervals. We subtract the flux due to earlier sources and use Galerkin–Tikhonov regularization to recover each new region from sparse boundary data.",
+    thumbnail: "",
+    advisors: [],
+    links: [
+      {
+        label: "arXiv",
+        href: "https://arxiv.org/abs/2610.35173",
+      },
+    ],
+    abstract: [
+      "We reconstruct a heat source on the unit disk using flux measurements at a finite set of boundary points. The active region can change from one prescribed time interval to the next.",
+      "We subtract the predicted contribution of earlier sources from each new set of measurements. The resulting forward operator is not closable on L². A Hilbert-scale penalty makes it compact on the more regular space and enables sequential Galerkin–Tikhonov reconstruction.",
+      "We prove uniqueness and convergence, quantify how stability depends on the number of sensors, and show that the influence of earlier errors on later measurements decays exponentially in time.",
+    ],
+    highlight: "",
+  },
+  {
     id: "lipschitz-polygonal-inclusions-2026",
     title:
       "Lipschitz Stability in the Simultaneous Determination of Polygonal Inclusions and Constant Conductivities",
     venue: "arXiv preprint, 2026",
-    poster: "/Lipschitz.png",
+    poster: "/posters/polygon.svg",
+    posterAlt:
+      "Two polygonal inclusions with different conductivities. A lower bound on the derivative of the boundary map yields Lipschitz stability for both shape and conductivity.",
     thumbnail: "",
     advisors: [],
     links: [
@@ -41,7 +67,9 @@ export const publications: Publication[] = [
     title:
       "Doubling inequality and strong unique continuation for an elliptic transmission problem",
     venue: "Inverse Problems, 2025",
-    poster: "/Doubling.png",
+    poster: "/posters/transmission.svg",
+    posterAlt:
+      "Nested balls centered on a coefficient jump. A singular Carleman estimate gives a doubling inequality that rules out infinite-order vanishing of a nonzero solution.",
     thumbnail: "",
     advisors: [],
     links: [
@@ -65,7 +93,9 @@ export const publications: Publication[] = [
     id: "parameter-reconstruction-hybrid-tomography-2024",
     title: "Parameter reconstruction problems and hybrid tomography",
     venue: "PhD Thesis, Université Paris Cité, 2024",
-    poster: "/parameter.png",
+    poster: "/posters/tomography.svg",
+    posterAlt:
+      "Three internal fields sampled at the same point. Freezing coefficients and using unique continuation yields fields that satisfy the Jacobian or curl constraints needed for reconstruction.",
     thumbnail: "",
     advisors: ["Prof. Yves Capdeboscq"],
     links: [
@@ -86,7 +116,9 @@ export const publications: Publication[] = [
     title:
       "Positive Jacobian constraints for elliptic boundary value problems with piecewise-regular coefficients arising from multi-wave inverse problems",
     venue: "Inverse Problems, 2023",
-    poster: "/jacobian.png",
+    poster: "/posters/jacobian.svg",
+    posterAlt:
+      "Normal flux and tangential derivatives at a material interface. Combined with Whitney reduction, these continuous quantities yield solution families with full-rank augmented Jacobians in each smooth region.",
     thumbnail: "",
     advisors: [],
     links: [

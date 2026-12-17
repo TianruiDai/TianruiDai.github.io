@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">How can internal fields reveal material properties?</title>
+  <desc id="desc">We freeze the coefficients locally, then use unique continuation to construct fields with the nonvanishing Jacobians or curls needed for reconstruction. A family of interior fields probes the same region of a material. Independent local measurements constrain its properties.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #142536 }
+    .topic { font-size: 14.5px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; fill: #6844b7 }
+    .question text { font-family: "Times New Roman", Times, "Liberation Serif", serif; font-size: 35px; letter-spacing: -1.12px; font-weight: bold }
+    .method text { font-size: 19px; fill: #364656 }
+    .key { fill: #6844b7; font-weight: bold }
+    .byline { font-size: 15px; fill: #42505e }
+    .ref { font-size: 14px; fill: #6844b7 }
+    .label { font-size: 16.5px; fill: #364656 }
+    .math { font: italic 21px "Times New Roman", Times, "Liberation Serif", serif }
+    .portrait { display: none }
+    @media (max-aspect-ratio: 1/1) {
+      .landscape { display: none }
+      .portrait { display: inline }
+      .byline { font-size: 16.5px }
+      .ref { font-size: 15.5px }
+      .topic { font-size: 15px }
+    }
+  </style>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <defs>
+    <g id="heading">
+      <text class="topic" y="0">HYBRID TOMOGRAPHY</text>
+      <g class="question">
+        <text x="0" y="47" textLength="321" lengthAdjust="spacingAndGlyphs">How can internal fields</text>
+        <text x="0" y="86" textLength="375" lengthAdjust="spacingAndGlyphs">reveal material properties?</text>
+      </g>
+    </g>
+    <g id="method" class="method">
+      <text x="0" y="0" textLength="322" lengthAdjust="spacingAndGlyphs">We freeze the coefficients locally, then</text>
+      <text x="0" y="26" textLength="321" lengthAdjust="spacingAndGlyphs">use <tspan class="key">unique continuation</tspan> to construct</text>
+      <text x="0" y="52" textLength="323" lengthAdjust="spacingAndGlyphs">fields with the nonvanishing Jacobians</text>
+      <text x="0" y="78" textLength="288" lengthAdjust="spacingAndGlyphs">or curls needed for reconstruction.</text>
+    </g>
+    <g id="art">
+      <g stroke-linejoin="round">
+      <path d="M71 43V212M303 65V191" stroke="#a598d4" stroke-width="1.2" stroke-dasharray="3 5"/>
+      <linearGradient id="field2" x1="0.1" y1="0.85" x2="0.9" y2="0.15">
+        <stop stop-color="#f4f1ff"/><stop offset=".53" stop-color="#bacefb"/><stop offset="1" stop-color="#7062da"/>
+      </linearGradient>
+      <path d="M171 181Q237 192.4 303 191Q253 200.6 203 223Q137 224.4 71 213Q121 190.6 171 181Z" fill="url(#field2)" stroke="#5e43ad" stroke-width="1.7"/>
+      <path d="M162.5 182.72Q228.5 194.12 294.5 192.72M182.22 182.85Q132.22 192.45 82.22 214.85M154.5 184.52Q220.5 195.92 286.5 194.52M192.78 184.41Q142.78 194.01 92.78 216.41M146 186.6Q212 198 278 196.6M204 185.9Q154 195.5 104 217.9M137.5 188.87Q203.5 200.27 269.5 198.87M215.22 187.2Q165.22 196.8 115.22 219.2M129.5 191.17Q195.5 202.57 261.5 201.17M225.78 188.26Q175.78 197.86 125.78 220.26M121 193.8Q187 205.2 253 203.8M237 189.2Q187 198.8 137 221.2M112.5 196.61Q178.5 208.01 244.5 206.61M248.22 189.96Q198.22 199.56 148.22 221.96M104.5 199.43Q170.5 210.83 236.5 209.43M258.78 190.5Q208.78 200.1 158.78 222.5M96 202.6Q162 214 228 212.6M270 190.9Q220 200.5 170 222.9M87.5 205.96Q153.5 217.36 219.5 215.96M281.22 191.11Q231.22 200.71 181.22 223.11M79.5 209.28Q145.5 220.68 211.5 219.28M291.78 191.15Q241.78 200.75 191.78 223.15" fill="none" stroke="#543998" stroke-width=".75" opacity=".64"/>
+      <path d="M307 191h20" stroke="#6044a7" stroke-width="1.4"/>
+      <text x="333" y="197" class="math">u₃</text>
+      <linearGradient id="field1" x1="0.22" y1="0.17" x2="0.78" y2="0.83">
+        <stop stop-color="#f4f1ff"/><stop offset=".53" stop-color="#c7ceff"/><stop offset="1" stop-color="#8961dd"/>
+      </linearGradient>
+      <path d="M171 87L303 137L203 149L71 139L171 87Z" fill="url(#field1)" stroke="#5e43ad" stroke-width="1.7"/>
+      <path d="M162.5 91.42L294.5 138.02M182.22 91.25L82.22 139.85M154.5 95.58L286.5 138.98M192.78 95.25L92.78 140.65M146 100L278 140M204 99.5L104 141.5M137.5 104.42L269.5 141.02M215.22 103.75L115.22 142.35M129.5 108.58L261.5 141.98M225.78 107.75L125.78 143.15M121 113L253 143M237 112L137 144M112.5 117.42L244.5 144.02M248.22 116.25L148.22 144.85M104.5 121.58L236.5 144.98M258.78 120.25L158.78 145.65M96 126L228 146M270 124.5L170 146.5M87.5 130.42L219.5 147.02M281.22 128.75L181.22 147.35M79.5 134.58L211.5 147.98M291.78 132.75L191.78 148.15" fill="none" stroke="#543998" stroke-width=".75" opacity=".64"/>
+      <path d="M307 137h20" stroke="#6044a7" stroke-width="1.4"/>
+      <text x="333" y="143" class="math">u₂</text>
+      <linearGradient id="field0" x1="0.8" y1="0.1" x2="0.2" y2="0.9">
+        <stop stop-color="#f4f1ff"/><stop offset=".53" stop-color="#d1c1ff"/><stop offset="1" stop-color="#9565e4"/>
+      </linearGradient>
+      <path d="M171 33Q237 54.4 303 63Q253 62.6 203 75Q137 66.4 71 45Q121 32.6 171 33Z" fill="url(#field0)" stroke="#5e43ad" stroke-width="1.7"/>
+      <path d="M162.5 33.02Q228.5 54.42 294.5 63.02M182.22 36.55Q132.22 36.15 82.22 48.55M154.5 33.22Q220.5 54.62 286.5 63.22M192.78 39.71Q142.78 39.31 92.78 51.71M146 33.6Q212 55 278 63.6M204 42.9Q154 42.5 104 54.9M137.5 34.17Q203.5 55.57 269.5 64.17M215.22 45.9Q165.22 45.5 115.22 57.9M129.5 34.87Q195.5 56.27 261.5 64.87M225.78 48.56Q175.78 48.16 125.78 60.56M121 35.8Q187 57.2 253 65.8M237 51.2Q187 50.8 137 63.2M112.5 36.91Q178.5 58.31 244.5 66.91M248.22 53.66Q198.22 53.26 148.22 65.66M104.5 38.13Q170.5 59.53 236.5 68.13M258.78 55.8Q208.78 55.4 158.78 67.8M96 39.6Q162 61 228 69.6M270 57.9Q220 57.5 170 69.9M87.5 41.26Q153.5 62.66 219.5 71.26M281.22 59.81Q231.22 59.41 181.22 71.81M79.5 42.98Q145.5 64.38 211.5 72.98M291.78 61.45Q241.78 61.05 191.78 73.45" fill="none" stroke="#543998" stroke-width=".75" opacity=".64"/>
+      <path d="M307 63h20" stroke="#6044a7" stroke-width="1.4"/>
+      <text x="333" y="69" class="math">u₁</text>
+      </g>
+      <g fill="#fb6729" stroke="#fff" stroke-width="1.8">
+        <path d="M187 54V202" stroke="#fff" stroke-width="3.6"/>
+        <path d="M187 54V202" stroke="#382056" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="187" cy="54" r="5"/>
+        <circle cx="187" cy="128" r="5"/>
+        <circle cx="187" cy="202" r="5"/>
+      </g>
+      <path d="M181 54L115 11H54" stroke="#453272" stroke-width="1.3" fill="none"/>
+      <text x="37" y="17" class="math">x</text>
+    </g>
+  </defs>
+  <svg class="landscape" viewBox="0 0 848 364">
+    <use xlink:href="#heading" x="34" y="46"/>
+    <use xlink:href="#method" x="34" y="184"/>
+    <use xlink:href="#art" x="440" y="25"/>
+    <path d="M34 307H814" stroke="#d2dbe2"/>
+    <text class="byline" x="34" y="341"><tspan font-weight="bold" fill="#182837">Tianrui Dai</tspan></text>
+    <text class="ref" x="814" y="341" text-anchor="end">HAL · tel-04924466</text>
+  </svg>
+  <svg class="portrait" viewBox="0 0 434 608">
+    <use xlink:href="#heading" x="26" y="37"/>
+    <use xlink:href="#art" x="27" y="134"/>
+    <use xlink:href="#method" x="26" y="428"/>
+    <path d="M26 528H408" stroke="#d2dbe2"/>
+    <text class="byline" x="26" y="560"><tspan font-weight="bold" fill="#182837">Tianrui Dai</tspan></text>
+    <text class="ref" x="26" y="586">HAL · tel-04924466</text>
+  </svg>
+</svg>

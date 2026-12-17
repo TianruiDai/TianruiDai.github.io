@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">How reliably can we infer shape and conductivity?</title>
+  <desc id="desc">A lower bound on the derivative of the boundary map yields Lipschitz stability for both the polygon’s shape and its conductivity as boundary data vary. Two polygons with different conductivities are overlaid inside a conductor. The change in boundary data controls both errors.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #142536 }
+    .topic { font-size: 14.5px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; fill: #1853bf }
+    .question text { font-family: "Times New Roman", Times, "Liberation Serif", serif; font-size: 35px; letter-spacing: -1.12px; font-weight: bold }
+    .method text { font-size: 19px; fill: #364656 }
+    .key { fill: #1853bf; font-weight: bold }
+    .byline { font-size: 15px; fill: #42505e }
+    .ref { font-size: 14px; fill: #1853bf }
+    .label { font-size: 16.5px; fill: #364656 }
+    .math { font: italic 21px "Times New Roman", Times, "Liberation Serif", serif }
+    .portrait { display: none }
+    @media (max-aspect-ratio: 1/1) {
+      .landscape { display: none }
+      .portrait { display: inline }
+      .byline { font-size: 16.5px }
+      .ref { font-size: 15.5px }
+      .topic { font-size: 15px }
+    }
+  </style>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <defs>
+    <g id="heading">
+      <text class="topic" y="0">ELECTRICAL IMPEDANCE TOMOGRAPHY</text>
+      <g class="question">
+        <text x="0" y="47" textLength="356" lengthAdjust="spacingAndGlyphs">How reliably can we infer</text>
+        <text x="0" y="86" textLength="336" lengthAdjust="spacingAndGlyphs">shape and conductivity?</text>
+      </g>
+    </g>
+    <g id="method" class="method">
+      <text x="0" y="0" textLength="318" lengthAdjust="spacingAndGlyphs">A lower bound on the derivative of the</text>
+      <text x="0" y="26" textLength="340" lengthAdjust="spacingAndGlyphs">boundary map yields <tspan class="key">Lipschitz stability</tspan></text>
+      <text x="0" y="52" textLength="300" lengthAdjust="spacingAndGlyphs">for both the polygon’s shape and its</text>
+      <text x="0" y="78" textLength="296" lengthAdjust="spacingAndGlyphs">conductivity as boundary data vary.</text>
+    </g>
+    <g id="art">
+      <defs>
+        <clipPath id="disk"><circle cx="190" cy="105" r="95"/></clipPath>
+        <pattern id="hatch" width="6" height="6" patternTransform="rotate(28)" patternUnits="userSpaceOnUse">
+          <path d="M0 0V6" stroke="#085de3" stroke-width="1.5" opacity=".45"/>
+        </pattern>
+      </defs>
+      <circle cx="190" cy="105" r="95" fill="#f5faff" stroke="#1c3e5e" stroke-width="1.7"/>
+      <g clip-path="url(#disk)" stroke="#b9d9fc" fill="none" stroke-width="1">
+        <path d="M107 8q-21.85 95 0 195"/>
+        <path d="M122 8q-35.77 95 0 195"/>
+        <path d="M137 8q-41.87 95 0 195"/>
+        <path d="M152 8q-38.82 95 0 195"/>
+        <path d="M167 8q-27.3 95 0 195"/>
+        <path d="M182 8q-9.81 95 0 195"/>
+        <path d="M197 8q9.81 95 0 195"/>
+        <path d="M212 8q27.3 95 0 195"/>
+        <path d="M227 8q38.82 95 0 195"/>
+        <path d="M242 8q41.87 95 0 195"/>
+        <path d="M257 8q35.77 95 0 195"/>
+        <path d="M272 8q21.85 95 0 195"/>
+      </g>
+      <g stroke-linejoin="round">
+        <polygon points="131,98 175,41 239,64 245,133 188,164 145,139" fill="#b9dcff" stroke="#1254c6" stroke-width="2.6"/>
+        <polygon points="131,98 175,41 239,64 245,133 188,164 145,139" fill="url(#hatch)"/>
+        <polygon points="147,82 198,54 261,91 225,153 181,150 125,128" fill="#fed8bc" fill-opacity=".52" stroke="#c24a15" stroke-width="2.6" stroke-dasharray="6 4"/>
+        <path d="M19 67H92L131 98" stroke="#1254c6" fill="none" stroke-width="1.5"/>
+        <path d="M261 91L306 124H365" stroke="#c24a15" fill="none" stroke-width="1.5"/>
+        <circle cx="131" cy="98" r="3.6" fill="#1254c6" stroke="white" stroke-width="1"/>
+        <circle cx="175" cy="41" r="3.6" fill="#1254c6" stroke="white" stroke-width="1"/>
+        <circle cx="239" cy="64" r="3.6" fill="#1254c6" stroke="white" stroke-width="1"/>
+        <circle cx="245" cy="133" r="3.6" fill="#1254c6" stroke="white" stroke-width="1"/>
+        <circle cx="188" cy="164" r="3.6" fill="#1254c6" stroke="white" stroke-width="1"/>
+        <circle cx="145" cy="139" r="3.6" fill="#1254c6" stroke="white" stroke-width="1"/>
+        <circle cx="147" cy="82" r="3.6" fill="#c24a15" stroke="white" stroke-width="1"/>
+        <circle cx="198" cy="54" r="3.6" fill="#c24a15" stroke="white" stroke-width="1"/>
+        <circle cx="261" cy="91" r="3.6" fill="#c24a15" stroke="white" stroke-width="1"/>
+        <circle cx="225" cy="153" r="3.6" fill="#c24a15" stroke="white" stroke-width="1"/>
+        <circle cx="181" cy="150" r="3.6" fill="#c24a15" stroke="white" stroke-width="1"/>
+        <circle cx="125" cy="128" r="3.6" fill="#c24a15" stroke="white" stroke-width="1"/>
+      </g>
+      <text x="20" y="56" class="math" style="fill:#1254c6">P₁, k₁</text>
+      <text x="309" y="150" class="math" style="fill:#b43f0a">P₂, k₂</text>
+      <text class="math" x="190" y="239" text-anchor="middle"><tspan>d</tspan><tspan dy="5" font-size="14">H</tspan><tspan dy="-5">(∂P₁, ∂P₂) + |k₁ − k₂| ≤ C ‖Λ₁ − Λ₂‖</tspan></text>
+    </g>
+  </defs>
+  <svg class="landscape" viewBox="0 0 848 364">
+    <use xlink:href="#heading" x="34" y="46"/>
+    <use xlink:href="#method" x="34" y="184"/>
+    <use xlink:href="#art" x="440" y="25"/>
+    <path d="M34 307H814" stroke="#d2dbe2"/>
+    <text class="byline" x="34" y="341"><tspan font-weight="bold" fill="#182837">Tianrui Dai</tspan></text>
+    <text class="ref" x="814" y="341" text-anchor="end">arXiv:2604.27278</text>
+  </svg>
+  <svg class="portrait" viewBox="0 0 434 608">
+    <use xlink:href="#heading" x="26" y="37"/>
+    <use xlink:href="#art" x="27" y="134"/>
+    <use xlink:href="#method" x="26" y="428"/>
+    <path d="M26 528H408" stroke="#d2dbe2"/>
+    <text class="byline" x="26" y="560"><tspan font-weight="bold" fill="#182837">Tianrui Dai</tspan></text>
+    <text class="ref" x="26" y="586">arXiv:2604.27278</text>
+  </svg>
+</svg>

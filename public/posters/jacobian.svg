@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Can a Jacobian retain full rank in each layer?</title>
+  <desc id="desc">We match normal flux and tangential derivatives across interfaces, then use Whitney reduction to keep the augmented Jacobian at full rank in each region. Normal flux and tangential derivatives stay continuous across a material interface, allowing full rank in each subdomain.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #142536 }
+    .topic { font-size: 14.5px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; fill: #096a96 }
+    .question text { font-family: "Times New Roman", Times, "Liberation Serif", serif; font-size: 35px; letter-spacing: -1.12px; font-weight: bold }
+    .method text { font-size: 19px; fill: #364656 }
+    .key { fill: #096a96; font-weight: bold }
+    .byline { font-size: 15px; fill: #42505e }
+    .ref { font-size: 14px; fill: #096a96 }
+    .label { font-size: 16.5px; fill: #364656 }
+    .math { font: italic 21px "Times New Roman", Times, "Liberation Serif", serif }
+    .portrait { display: none }
+    @media (max-aspect-ratio: 1/1) {
+      .landscape { display: none }
+      .portrait { display: inline }
+      .byline { font-size: 16.5px }
+      .ref { font-size: 15.5px }
+      .topic { font-size: 15px }
+    }
+  </style>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <defs>
+    <g id="heading">
+      <text class="topic" y="0">MULTI-WAVE IMAGING</text>
+      <g class="question">
+        <text x="0" y="47" textLength="305" lengthAdjust="spacingAndGlyphs">Can a Jacobian retain</text>
+        <text x="0" y="86" textLength="321" lengthAdjust="spacingAndGlyphs">full rank in each layer?</text>
+      </g>
+    </g>
+    <g id="method" class="method">
+      <text x="0" y="0" textLength="308" lengthAdjust="spacingAndGlyphs">We match normal flux and tangential</text>
+      <text x="0" y="26" textLength="323" lengthAdjust="spacingAndGlyphs">derivatives across interfaces, then use</text>
+      <text x="0" y="52" textLength="365" lengthAdjust="spacingAndGlyphs"><tspan class="key">Whitney reduction</tspan> to keep the augmented</text>
+      <text x="0" y="78" textLength="299" lengthAdjust="spacingAndGlyphs">Jacobian at full rank in each region.</text>
+    </g>
+    <g id="art">
+      <defs>
+        <path id="interface" d="M218 10C235 53 212 68 184 105S130 161 146 199"/>
+        <pattern id="layers" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+          <path d="M0 0V8" stroke="#5f99bc" stroke-width="1.6" opacity=".65"/>
+        </pattern>
+        <path id="left" d="M218 10C235 53 212 68 184 105S130 161 146 199H36Q18 199 18 181V28Q18 10 36 10Z"/>
+      </defs>
+      <rect x="18" y="10" width="344" height="189" fill="#eef6fc" rx="18"/>
+      <use xlink:href="#left" fill="#c5e5f3"/>
+      <use xlink:href="#left" fill="url(#layers)"/>
+      <use xlink:href="#interface" stroke="#17628e" stroke-width="2.6" fill="none"/>
+      <g transform="translate(184 105) rotate(37.12)">
+        <path d="M-44 0H96M0 47V-92" stroke="#fff" stroke-width="5" fill="none"/>
+        <path d="M-44 0H0M0 47V0" stroke="#668497" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <path d="M0 -16H16V0" fill="none" stroke="#57728c" stroke-width="1.4"/>
+        <path d="M0 0V-84" stroke="#0b334f" stroke-width="3"/>
+        <path d="M0 -94L-5 -82H5Z" fill="#0b334f"/>
+        <path d="M0 0H89" stroke="#cd4d14" stroke-width="3"/>
+        <path d="M99 0L87 -5V5Z" fill="#cd4d14"/>
+        <circle r="5.5" fill="#173348" stroke="white" stroke-width="1.8"/>
+      </g>
+      <text x="38" y="42" class="math">Ωᵢ</text>
+      <text x="310" y="185" class="math">Ωⱼ</text>
+      <text x="248" y="42" class="label" style="fill:#0b334f">Tangential</text>
+      <text x="248" y="62" class="label" style="fill:#0b334f">derivative</text>
+      <text x="274" y="135" class="label" style="fill:#ab3707">Normal</text>
+      <text x="274" y="155" class="label" style="fill:#ab3707">flux</text>
+      <text x="190" y="239" text-anchor="middle" class="math"><tspan font-style="normal">rank</tspan> J(x) = d + 1</text>
+    </g>
+  </defs>
+  <svg class="landscape" viewBox="0 0 848 364">
+    <use xlink:href="#heading" x="34" y="46"/>
+    <use xlink:href="#method" x="34" y="184"/>
+    <use xlink:href="#art" x="440" y="25"/>
+    <path d="M34 307H814" stroke="#d2dbe2"/>
+    <text class="byline" x="34" y="341">Yves Capdeboscq, <tspan font-weight="bold" fill="#182837">Tianrui Dai</tspan></text>
+    <text class="ref" x="814" y="341" text-anchor="end">arXiv:2301.01574</text>
+  </svg>
+  <svg class="portrait" viewBox="0 0 434 608">
+    <use xlink:href="#heading" x="26" y="37"/>
+    <use xlink:href="#art" x="27" y="134"/>
+    <use xlink:href="#method" x="26" y="428"/>
+    <path d="M26 528H408" stroke="#d2dbe2"/>
+    <text class="byline" x="26" y="560">Yves Capdeboscq, <tspan font-weight="bold" fill="#182837">Tianrui Dai</tspan></text>
+    <text class="ref" x="26" y="586">arXiv:2301.01574</text>
+  </svg>
+</svg>
