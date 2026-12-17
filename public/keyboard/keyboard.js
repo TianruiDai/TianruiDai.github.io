@@ -1,13 +1,12 @@
-import { KeyPlayer } from './sound.js';
+import { KeyPlayer } from './sound.js?v=2';
 
 const byId = id => document.getElementById(id);
 const player = new KeyPlayer();
-const mic = byId('mic'), play = byId('play'), edit = byId('edit');
-const editor = byId('editor'), entry = byId('entry'), words = byId('words');
-const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-const voiceEnabled = Boolean(Recognition && window.isSecureContext);
-const example = words.textContent;
-let last = example, mode, listening, timeout;
+const entry = byId('entry'), play = byId('play'), speed = byId('speed');
+const status = byId('status'), prompt = status.textContent;
+const held = new Set();
+let playing = false, composing = false, compositionHasKeys = false;
+let physical = false, previous = '', idleTimer;
 const caps = new Map();
 const rows = [
   ['Esc','1','2','3','4','5','6','7','8','9','0','-','=','⌫:2','Del'],
@@ -42,137 +41,134 @@ function highlight(key, duration) {
   cap.fade = setTimeout(() => cap.classList.remove('down'), duration + 35);
 }
 
-function write(committed, pending = '') {
-  words.textContent = committed;
-  byId('pending').textContent = pending;
-  words.parentElement.scrollTop = words.parentElement.scrollHeight;
+caps.set('backspace', caps.get('⌫'));
+const codes = {
+  Space: 'space', Enter: 'enter', NumpadEnter: 'enter', Backspace: 'backspace',
+  Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Backslash: '\\',
+  Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/',
+};
+function keyName(code) {
+  if (codes[code]) return codes[code];
+  if (/^(Key[A-Z]|Digit\d|Numpad\d)$/.test(code)) return code.slice(-1).toLowerCase();
 }
-function state(next, message) {
-  mode = next;
-  document.body.dataset.mode = next;
-  byId('status').textContent = message;
-  byId('led').textContent = {idle:'READY', listen:'LISTEN', wait:'WAIT', play:'TYPING'}[next];
-  mic.querySelector('span').textContent = {idle:'说一句',listen:'说完了',wait:'取消',play:'说下一句'}[next];
-  play.querySelector('span').textContent = next === 'play' ? '停止' : last === example ? '试听示例' : '再听一遍';
-  play.querySelector('path').setAttribute('d', next === 'play' ? 'M5 5h14v14H5z' : 'm6 4 13 8-13 8z');
-  byId('lang').disabled = play.disabled = next === 'listen' || next === 'wait';
-  byId('speed').disabled = next === 'play';
+
+function controls() {
+  document.body.dataset.mode = playing ? 'play' : 'idle';
+  byId('led').textContent = playing ? 'PLAY' : 'READY';
+  play.querySelector('span').textContent = playing ? '停止' : entry.value ? '整句回放' : '试听示例';
+  play.querySelector('path').setAttribute('d', playing ? 'M5 5h14v14H5z' : 'm6 4 13 8-13 8z');
+  speed.disabled = playing;
+  byId('clear').disabled = !entry.value && !playing;
 }
-function toggleEditor(open) {
-  editor.hidden = !open;
-  edit.setAttribute('aria-expanded', String(open));
-  if (open) entry.focus();
-}
-function cancel() {
-  clearTimeout(timeout);
-  const rec = listening;
-  listening = null;
-  rec?.abort();
+function stop(message = prompt) {
   player.stop();
+  held.clear();
+  clearTimeout(idleTimer);
   for (const cap of caps.values()) cap.classList.remove('down');
+  playing = false;
+  controls();
+  status.textContent = message;
 }
-function reset(message) {
-  cancel();
-  write(last);
-  state('idle', message);
-}
-function soundError() {
-  reset('音效加载失败，请检查网络后点播放按钮重试。');
-}
-function type(text) {
-  if (!text.trim()) return reset('没有听清，请再试一次。');
-  cancel();
-  last = text.trim();
-  toggleEditor(false);
-  write('');
-  state('play', '正在打字…');
-  player.play(last, {
-    speed: +byId('speed').value,
-    onText: write,
+function soundError() { stop('未能加载键音，请检查网络后重新播放。'); }
+function sequence(text) {
+  if (!text) return;
+  stop('加载中…');
+  playing = true;
+  controls();
+  player.play(text, {
+    speed: +speed.value,
     onKey: highlight,
-    onEnd: () => state('idle', '已完成'),
+    onText: (done, pending) => { status.textContent = done.slice(-15) + pending; },
+    onEnd: () => stop('回放完成，继续输入即可听到键音。'),
   }).catch(soundError);
 }
-
-const reasons = {
-  'not-allowed':'麦克风未获授权。',
-  'service-not-allowed':'浏览器未启用语音识别。',
-  'audio-capture':'未找到可用的麦克风。',
-  'network':'无法连接到浏览器的识别服务。',
-  'no-speech':'没有听到声音，请再试一次。',
-  'language-not-supported':'当前浏览器不支持所选语言。',
-};
-
-function listen() {
-  cancel();
-  toggleEditor(false);
-  const rec = listening = new Recognition();
-  rec.lang = byId('lang').value;
-  rec.continuous = false;
-  rec.interimResults = true;
-  let text = '';
-  function finish() {
-    if (rec !== listening) return;
-    clearTimeout(timeout);
-    listening = null;
-    if (text) type(text);
-    else reset(reasons['no-speech']);
-  }
-  function fail(error) {
-    if (rec !== listening) return;
-    reset((reasons[error] || '识别失败。') + '也可用输入法听写。');
-    if (error !== 'no-speech') toggleEditor(true);
-  }
-  rec.onerror = event => fail(event.error);
-  rec.onend = finish;
-  rec.onstart = () => {
-    if (rec === listening && mode === 'listen') state('listen', '请说话，停顿后自动打字。');
-  };
-  rec.onresult = event => {
-    if (rec !== listening) return;
-    const results = Array.from(event.results);
-    text = results.map(result => result[0].transcript).join('').trim();
-    if (results.length && results.every(result => result.isFinal)) {
-      rec.stop();
-      finish();
+function live(key) {
+  if (playing) stop();
+  highlight(key, 70);
+  status.textContent = '实时键音';
+  byId('led').textContent = 'LIVE';
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    if (!playing) {
+      byId('led').textContent = 'READY';
+      status.textContent = entry.value ? '点击整句回放，听完整的按键声。' : prompt;
     }
-  };
-  state('listen', '正在启动麦克风…');
-  write('');
-  try {
-    player.unlock().catch(() => { if (listening === rec) soundError(); });
-    rec.start();
-    timeout = setTimeout(() => { if (listening === rec) stopListening(); }, 45000);
-  } catch { fail('service-not-allowed'); }
+  }, 850);
 }
 
-function stopListening() {
-  const rec = listening;
-  if (!rec) return;
-  state('wait', '正在结束识别…');
-  clearTimeout(timeout);
-  timeout = setTimeout(() => { if (rec === listening) rec.onend(); }, 3000);
-  rec.stop();
+// A physical key already supplies its own sound. Do not also sonify the
+// text committed by its input event or by the same IME composition.
+entry.addEventListener('pointerdown', () => {
+  if (playing) stop();
+  player.unlock().catch(soundError);
+});
+entry.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !composing) { stop(); return; }
+  if (event.ctrlKey || event.altKey || event.metaKey) return;
+  const key = keyName(event.code);
+  if (!key) return;
+  physical = true;
+  if (composing || event.isComposing) compositionHasKeys = true;
+  live(key);
+  if (!held.has(key)) {
+    held.add(key);
+    player.press(key).catch(soundError);
+  } else if (event.repeat) player.tap(key).catch(soundError);
+});
+entry.addEventListener('keyup', event => {
+  const key = keyName(event.code);
+  if (held.delete(key)) player.release(key).catch(soundError);
+  physical = held.size > 0;
+});
+entry.addEventListener('blur', () => {
+  for (const key of held) player.release(key).catch(soundError);
+  held.clear();
+  physical = false;
+});
+entry.addEventListener('compositionstart', () => {
+  composing = true;
+  compositionHasKeys = physical;
+  if (playing) stop();
+});
+
+// Mobile IMEs and paste can emit only a committed text change. Compare
+// against the last committed value to ignore duplicate composition events.
+function committed(fromKey) {
+  const value = entry.value, old = previous;
+  previous = value;
+  if (value === old) return;
+  controls();
+  if (fromKey) return;
+  let i = 0, a = old.length, b = value.length;
+  while (i < a && i < b && old[i] === value[i]) i++;
+  while (a > i && b > i && old[a - 1] === value[b - 1]) { a--; b--; }
+  const added = value.slice(i, b);
+  const single = added === ' ' ? 'space' : added === '\n' ? 'enter' : added.toLowerCase();
+  if (!added || (single.length === 1 && caps.has(single)) || single === 'space' || single === 'enter') {
+    const key = single || 'backspace';
+    live(key);
+    player.tap(key).catch(soundError);
+  } else sequence(added);
 }
-mic.onclick = () => {
-  if (mode === 'listen') stopListening();
-  else if (mode === 'wait') reset('已取消');
-  else listen();
+entry.addEventListener('compositionend', () => {
+  composing = false;
+  committed(compositionHasKeys);
+  compositionHasKeys = false;
+});
+entry.addEventListener('input', event => {
+  if (!composing && !event.isComposing) committed(physical && event.inputType !== 'insertFromPaste');
+});
+play.onclick = () => {
+  if (playing) stop('已停止');
+  else sequence(entry.value || entry.placeholder);
 };
-play.onclick = () => mode === 'play' ? reset('已停止') : type(last);
-edit.onclick = () => {
-  if (mode !== 'idle') reset('已停止');
-  toggleEditor(editor.hidden);
+byId('clear').onclick = () => {
+  entry.value = previous = '';
+  stop();
+  entry.focus();
 };
-editor.onsubmit = event => { event.preventDefault(); type(entry.value); };
 byId('volume').oninput = event => player.setVolume(+event.target.value / 100);
-window.addEventListener('keydown', event => {
-  if (event.key === 'Escape') { reset('已停止'); toggleEditor(false); }
-});
-window.addEventListener('pagehide', () => { reset('已停止'); player.dispose(); });
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden && listening) reset('已关闭麦克风');
-});
-mic.disabled = !voiceEnabled;
-state('idle', voiceEnabled ? byId('status').textContent : '浏览器语音识别不可用，请在输入框使用输入法听写。');
-if (!voiceEnabled) { editor.hidden = false; edit.setAttribute('aria-expanded', 'true'); }
+window.addEventListener('pagehide', () => { stop(); player.dispose(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+controls();
+if (matchMedia('(pointer: fine)').matches) entry.focus({ preventScroll: true });

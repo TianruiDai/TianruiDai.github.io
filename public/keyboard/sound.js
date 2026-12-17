@@ -11,7 +11,7 @@ Array.from('!@#$%^&*()_+{}|:"<>?').forEach((char, i) => {
 });
 
 // A handful of contextual readings for common words. Original text always
-// comes from the transcript, never by converting the pinyin back to Chinese.
+// comes from the input, never by converting the pinyin back to Chinese.
 const readings = {
   银行:'yin hang', 行业:'hang ye', 发行:'fa xing', 一行:'yi hang', 行列:'hang lie',
   重庆:'chong qing', 重新:'chong xin', 重复:'chong fu', 重试:'chong shi',
@@ -41,7 +41,7 @@ async function load(ctx) {
   return {audio, keys, dictionary};
 }
 
-// Generate strokes lazily so that a long dictation never fills the audio graph.
+// Generate strokes lazily so that a long passage never fills the audio graph.
 function* strokes(text, dictionary, keys) {
   const chars = typeof Intl.Segmenter === 'function'
     ? Array.from(new Intl.Segmenter('zh').segment(text), item => item.segment)
@@ -80,10 +80,11 @@ export class KeyPlayer {
   constructor() {
     this.volume = .75;
     this.sources = new Set();
+    this.held = new Map();
     this.version = 0;
   }
 
-  // Call directly from a button/touch handler, before waiting for recognition.
+  // Call directly from a user gesture to enable Web Audio.
   unlock() {
     if (!this.ctx) {
       const Audio = window.AudioContext || window.webkitAudioContext;
@@ -110,8 +111,64 @@ export class KeyPlayer {
     this.output?.gain.setTargetAtTime(this.volume, this.ctx.currentTime, .008);
   }
 
+  // Offsets are 48 kHz source samples even when the device runs at 44.1 kHz.
+  _strike(audio, when, [offset, length]) {
+    const source = this.ctx.createBufferSource();
+    source.buffer = audio;
+    source.connect(this.output);
+    this.sources.add(source);
+    source.onended = () => {
+      source.disconnect();
+      this.sources.delete(source);
+    };
+    source.start(when, offset / sampleRate, length / sampleRate);
+    return when + length / sampleRate;
+  }
+
+  async _down(key) {
+    const version = this.version;
+    const {audio, keys} = await this.unlock();
+    if (version !== this.version) return;
+    const normalized = key.normalize('NFKC').toLowerCase();
+    const name = key === 'backspace' ? 'enter' : accents[key] || accents[normalized] || normalized;
+    const [down, up] = Object.hasOwn(keys, name) ? keys[name] : keys.space;
+    const when = this.ctx.currentTime;
+    this._strike(audio, when, down);
+    return {version, audio, when, up};
+  }
+
+  _up(note, delay) {
+    if (!note || note.version !== this.version) return;
+    this._strike(note.audio, Math.max(this.ctx.currentTime, note.when + delay), note.up);
+  }
+
+  async press(key) {
+    if (this.held.has(key)) return;
+    // Store the pending press synchronously: keyup may arrive before decoding.
+    const pending = this._down(key);
+    this.held.set(key, pending);
+    try {
+      await pending;
+    } catch (error) {
+      if (this.held.get(key) === pending) this.held.delete(key);
+      throw error;
+    }
+  }
+
+  async release(key) {
+    const pending = this.held.get(key);
+    if (!pending) return;
+    this.held.delete(key);
+    this._up(await pending, .028);
+  }
+
+  async tap(key) {
+    this._up(await this._down(key), .055 + Math.random() * .033);
+  }
+
   stop() {
     ++this.version;
+    this.held.clear();
     clearInterval(this.timer);
     for (const source of this.sources) {
       source.onended = null;
@@ -140,21 +197,6 @@ export class KeyPlayer {
     const queue = [];
     let next = ctx.currentTime + .036, finish = next, done = false;
 
-    // Map offsets are source PCM samples, even when decodeAudioData resamples
-    // for a 44.1 kHz output device. Change inter-key timing, never sample pitch.
-    const strike = (when, [offset, length]) => {
-      const source = ctx.createBufferSource();
-      source.buffer = audio;
-      source.connect(this.output);
-      this.sources.add(source);
-      source.onended = () => {
-        source.disconnect();
-        this.sources.delete(source);
-      };
-      source.start(when, offset / sampleRate, length / sampleRate);
-      finish = Math.max(finish, when + length / sampleRate);
-    };
-
     const tick = () => {
       if (version !== this.version) return;
       const now = ctx.currentTime;
@@ -166,8 +208,8 @@ export class KeyPlayer {
         const event = stroke.value;
         const [press, release] = keys[event.key];
         const hold = Math.max(.028, (.056 + Math.random() * .033) / Math.sqrt(rate));
-        strike(next, press);
-        strike(next + hold, release);
+        finish = Math.max(finish, this._strike(audio, next, press),
+          this._strike(audio, next + hold, release));
         queue.push({...event, when: next, hold});
         next += (.085 + Math.random() * .052 + event.delay) / rate;
       }
