@@ -78,7 +78,7 @@ function* strokes(text, dictionary, keys) {
 
 export class KeyPlayer {
   constructor() {
-    this.volume = .95;
+    this.volume = 1.8;
     this.sources = new Set();
     this.held = new Map();
     this.version = 0;
@@ -91,12 +91,22 @@ export class KeyPlayer {
       if (!Audio) return Promise.reject(new Error('此浏览器不支持 Web Audio'));
       const ctx = this.ctx = new Audio({latencyHint: 'interactive'});
       this.output = ctx.createGain();
-      this.output.gain.value = this.volume;
-      // Bound the sum of overlapping clicks without adding lookahead latency.
+      this.releases = ctx.createGain();
+      this.releases.gain.value = 1.22;
+      this.releases.connect(this.output);
+      // A little extra presence for small speakers. Reserve headroom for
+      // overlapping keys before the shaper (its input is clamped to ±1).
+      const presence = ctx.createBiquadFilter();
+      presence.type = 'peaking';
+      presence.frequency.value = 2800;
+      presence.Q.value = 1;
+      presence.gain.value = 1;
+      this.output.gain.value = this.volume / 4;
       const limit = ctx.createWaveShaper();
-      limit.curve = Float32Array.from({length: 4097}, (_, i) =>
-        .83 * Math.tanh(1.32 * (i / 2048 - 1)));
-      this.output.connect(limit);
+      limit.curve = Float32Array.from({length: 8193}, (_, i) =>
+        .74 * Math.tanh(1.32 * 4 * (i / 4096 - 1)));
+      this.output.connect(presence);
+      presence.connect(limit);
       limit.connect(ctx.destination);
     }
     const ctx = this.ctx;
@@ -112,15 +122,20 @@ export class KeyPlayer {
 
   setVolume(value) {
     if (!Number.isFinite(value)) return;
-    this.volume = Math.max(0, Math.min(1, value));
-    this.output?.gain.setTargetAtTime(this.volume, this.ctx.currentTime, .008);
+    this.volume = Math.max(0, Math.min(2, value));
+    if (!this.output) return;
+    const gain = this.output.gain;
+    const now = this.ctx.currentTime;
+    gain.cancelScheduledValues(now);
+    if (!this.volume) gain.setValueAtTime(0, now);
+    else gain.setTargetAtTime(this.volume / 4, now, .005);
   }
 
   // Offsets are 48 kHz source samples even when the device runs at 44.1 kHz.
-  _strike(audio, when, [offset, length]) {
+  _strike(audio, when, [offset, length], target = this.output) {
     const source = this.ctx.createBufferSource();
     source.buffer = audio;
-    source.connect(this.output);
+    source.connect(target);
     this.sources.add(source);
     source.onended = () => {
       source.disconnect();
@@ -144,7 +159,7 @@ export class KeyPlayer {
 
   _up(note, delay) {
     if (!note || note.version !== this.version) return;
-    this._strike(note.audio, Math.max(this.ctx.currentTime, note.when + delay), note.up);
+    this._strike(note.audio, Math.max(this.ctx.currentTime, note.when + delay), note.up, this.releases);
   }
 
   async press(key) {
@@ -185,9 +200,10 @@ export class KeyPlayer {
 
   dispose() {
     this.stop();
+    this.releases?.disconnect();
     this.output?.disconnect();
     this.ctx?.close().catch(() => {});
-    this.ready = this.output = this.ctx = null;
+    this.ready = this.releases = this.output = this.ctx = null;
   }
 
   async play(text, {onKey, onText, onEnd, speed = 1} = {}) {
@@ -214,7 +230,7 @@ export class KeyPlayer {
         const [press, release] = keys[event.key];
         const hold = Math.max(.028, (.056 + Math.random() * .033) / Math.sqrt(rate));
         finish = Math.max(finish, this._strike(audio, next, press),
-          this._strike(audio, next + hold, release));
+          this._strike(audio, next + hold, release, this.releases));
         queue.push({...event, when: next, hold});
         next += (.085 + Math.random() * .052 + event.delay) / rate;
       }

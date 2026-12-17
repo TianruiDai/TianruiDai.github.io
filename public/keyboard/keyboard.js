@@ -1,4 +1,4 @@
-import { KeyPlayer } from './sound.js?v=blue3';
+import { KeyPlayer } from './sound.js?v=boost4';
 
 const byId = id => document.getElementById(id);
 const player = new KeyPlayer();
@@ -167,7 +167,13 @@ byId('clear').onclick = () => {
   stop();
   entry.focus();
 };
-byId('volume').oninput = event => player.setVolume(+event.target.value / 100);
+function applyVolume() {
+  const volume = byId('volume').valueAsNumber;
+  byId('level').value = volume + '%';
+  player.setVolume(volume / 100);
+}
+byId('volume').oninput = applyVolume;
+applyVolume();
 window.addEventListener('pagehide', () => { stop(); player.dispose(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 controls();

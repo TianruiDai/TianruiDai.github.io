@@ -99,3 +99,5 @@ p { margin: 5px 0; }
 @media (prefers-reduced-motion: reduce) { .cap.down { transform: none; } }
 
 #play { min-width: 145px; }
+
+#level { font: 600 14px var(--mono); color: var(--mint); width: 4ch; text-align: right; }
