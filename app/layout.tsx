@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import Script from "next/script";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { profile } from "@/data/profile";
+import { LanguageProvider } from "@/components/Language";
+import { biographies, profile } from "@/data/profile";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,27 +12,32 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: profile.name,
-  description: profile.role,
+  title: `${profile.name} · ${profile.nameZh}`,
+  description: `${biographies.en.role}. ${biographies.en.research}`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="zh-CN"
       className={`${geistSans.variable} antialiased`}
-      data-theme="night"
+      data-theme="day"
       suppressHydrationWarning
     >
+      <head>
+        {/* Apply a saved preference before the first paint of the static export. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="night")document.documentElement.dataset.theme="night"}catch{}`,
+          }}
+        />
+      </head>
       <body className="site-body">
-        <Script id="theme" strategy="beforeInteractive">
-          {`document.documentElement.dataset.theme=localStorage.getItem("theme")||"night"`}
-        </Script>
-        <div className="site-content">
+        <LanguageProvider>
           <Header />
           {children}
           <Footer />
-        </div>
+        </LanguageProvider>
       </body>
     </html>
   );

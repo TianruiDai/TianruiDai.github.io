@@ -1,54 +1,57 @@
 @import "tailwindcss";
+@import "../css/site.css";
 
 :root {
-  color-scheme: dark;
-  --background: #000000;
-  --foreground: #fafafa;
-  --text-secondary: #e4e4e7;
-  --text-muted: #d4d4d8;
-  --text-subtle: #c4c4cc;
-  --link: #bfdbfe;
-  --header-bg: rgba(0, 0, 0, 0.82);
-  --line: #3f3f46;
-  --line-strong: #71717a;
-  --surface: #27272a;
-  --surface-hover: #3f3f46;
-  --surface-active: #52525b;
-  --highlight: #fbbf24;
-  --card-bg: #18181b;
-  --shadow: rgba(0, 0, 0, 0.85);
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #142536;
+  --text-secondary: #324559;
+  --text-muted: #56697c;
+  --text-subtle: #617285;
+  --link: #1957a7;
+  --accent: #b33b12;
+  --teal: #007269;
+  --header-bg: rgb(255 255 255 / 94%);
+  --line: #d6dfe7;
+  --line-strong: #b5c4d1;
+  --surface: #f6f9fc;
+  --surface-hover: #edf3f9;
+  --surface-active: #e5eefb;
+  --highlight: var(--accent);
+  --serif: "Times New Roman", Times, "Liberation Serif", "Songti SC", SimSun, serif;
 }
 
-html[data-theme="day"] {
-  color-scheme: light;
-  --background: #faf9f7;
-  --foreground: #18181b;
-  --text-secondary: #3f3f46;
-  --text-muted: #52525b;
-  --text-subtle: #71717a;
-  --link: #1d4ed8;
-  --header-bg: rgba(250, 249, 247, 0.92);
-  --line: #e4e4e7;
-  --line-strong: #a1a1aa;
-  --surface: #ffffff;
-  --surface-hover: #f4f4f5;
-  --surface-active: #e4e4e7;
-  --highlight: #b45309;
-  --card-bg: #ffffff;
-  --shadow: transparent;
+html[data-theme="night"] {
+  color-scheme: dark;
+  --background: #101923;
+  --foreground: #f1f6fb;
+  --text-secondary: #d3deeb;
+  --text-muted: #afc0d4;
+  --text-subtle: #a4b6c9;
+  --link: #98c7ff;
+  --accent: #ffa37c;
+  --teal: #71d5c7;
+  --header-bg: rgb(16 25 35 / 94%);
+  --line: #304052;
+  --line-strong: #526881;
+  --surface: #182635;
+  --surface-hover: #203448;
+  --surface-active: #254462;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-geist-sans), "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 }
 
-@import "../css/site.css";
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}

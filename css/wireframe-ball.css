@@ -1,12 +1,98 @@
-.wireframe-ball {
-  display: block;
-  width: 100%;
-  height: 100%;
-  color: var(--foreground);
-  cursor: grab;
-  touch-action: none;
+.skill-map {
+  container-type: inline-size;
+  color: var(--text-secondary);
+  user-select: none;
 }
+.skill-diagram {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 480 / 340;
+}
+.skill-network { width: 100%; color: var(--link); }
+.mesh-surface {
+  fill: var(--surface);
+  stroke: var(--link);
+  stroke-width: 1.3;
+}
+.mesh-drag {
+  fill: transparent;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.mesh-drag:active { cursor: grabbing; }
+.skill-links, .node { pointer-events: none; }
+.skill-links {
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 1.85;
+  opacity: 0.85;
+}
+.node { color: var(--link); fill: currentColor; stroke: var(--background); stroke-width: 1.75; }
+.node path { stroke: currentColor; stroke-width: 1.2; opacity: 0.65; }
+.node.is-active { color: var(--accent); }
+.node.is-related { color: var(--teal); }
 
-.wireframe-ball:active {
-  cursor: grabbing;
+.skill-name {
+  position: absolute;
+  padding: 0;
+  min-height: max(1.5rem, 8.4cqi);
+  font-weight: 500;
+  white-space: nowrap;
+  font-size: clamp(0.8125rem, 3.58cqi, 1.0625rem);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color .16s;
+}
+.skill-name:lang(en) { font-size: clamp(0.75rem, 3.28cqi, 1rem); }
+.skill-name.left { transform: translate(-100%, -50%); }
+.skill-name.right { transform: translateY(-50%); }
+.skill-name.top { transform: translate(-50%, -50%); }
+.skill-name[data-related="true"] { color: var(--teal); }
+.skill-name[data-active="true"] { color: var(--accent); font-weight: 700; }
+.skill-name:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+
+.skill-map figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  min-height: 3.2rem;
+  line-height: 1.6;
+}
+.skill-map figcaption strong {
+  color: var(--accent);
+  font-weight: 650;
+  margin-right: 0.8em;
+}
+.mesh-motion {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  cursor: pointer;
+}
+.mesh-motion svg { width: 1rem; fill: currentColor; }
+.mesh-motion:hover { color: var(--foreground); background: var(--surface-hover); }
+@container (max-width: 425px) {
+  .skill-map figcaption { font-size: 0.875rem; }
+  .skill-map figcaption strong { display: block; margin-right: 0; }
+}
+@container (max-width: 365px) {
+  .skill-map:lang(en) figcaption { min-height: 4.25rem; }
+  .skill-name:lang(en)[data-active="true"] {
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mesh-motion { display: none; }
+  .skill-name { transition: none; }
 }

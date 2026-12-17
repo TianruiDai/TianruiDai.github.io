@@ -3,7 +3,7 @@ import { PublicationItem } from "./PublicationItem";
 
 export function Publications() {
   return (
-    <section id="publications">
+    <section lang="en" id="publications">
       <h2 className="section-title">Selected Publications</h2>
       <div className="publication-list">
         {publications.map((publication) => (
