@@ -12,7 +12,7 @@ export function Header() {
           <a href="/#about">About</a>
           <a href="/#publications">Publications</a>
           <a href="/blog">Blog</a>
-          <a href="/keyboard/" title="磁轴打字机">Keyboard</a>
+          <a href="/keyboard/" title="青轴打字机">Keyboard</a>
           <ThemeToggle />
         </nav>
       </div>

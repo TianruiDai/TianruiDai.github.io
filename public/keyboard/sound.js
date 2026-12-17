@@ -1,4 +1,4 @@
-// Verve68 HE by a1. ☆ (CC BY 4.0), adapted PCM clips. Sources in CREDITS.txt.
+// Cherry MX Blue by EricsSoundschmiede (CC0). Adapted clips and source in CREDITS.txt.
 const sampleRate = 48000;
 const accents = {
   '，': ',', '。': '.', '、': '\\', '！': '1', '？': '/', '；': ';', '：': ';',
@@ -31,8 +31,8 @@ async function asset(name, binary = false) {
 
 async function load(ctx) {
   const [audio, keys, groups] = await Promise.all([
-    asset('bank.wav', true).then(bytes => ctx.decodeAudioData(bytes)),
-    asset('map.json'), asset('pinyin.json'),
+    asset('bank.wav?v=blue3', true).then(bytes => ctx.decodeAudioData(bytes)),
+    asset('map.json?v=blue3'), asset('pinyin.json'),
   ]);
   const dictionary = new Map();
   for (const [syllable, chars] of Object.entries(groups)) {
@@ -78,7 +78,7 @@ function* strokes(text, dictionary, keys) {
 
 export class KeyPlayer {
   constructor() {
-    this.volume = .75;
+    this.volume = .95;
     this.sources = new Set();
     this.held = new Map();
     this.version = 0;
@@ -92,7 +92,12 @@ export class KeyPlayer {
       const ctx = this.ctx = new Audio({latencyHint: 'interactive'});
       this.output = ctx.createGain();
       this.output.gain.value = this.volume;
-      this.output.connect(ctx.destination);
+      // Bound the sum of overlapping clicks without adding lookahead latency.
+      const limit = ctx.createWaveShaper();
+      limit.curve = Float32Array.from({length: 4097}, (_, i) =>
+        .83 * Math.tanh(1.32 * (i / 2048 - 1)));
+      this.output.connect(limit);
+      limit.connect(ctx.destination);
     }
     const ctx = this.ctx;
     const resumed = ctx.state === 'running' ? undefined : ctx.resume();
@@ -130,7 +135,7 @@ export class KeyPlayer {
     const {audio, keys} = await this.unlock();
     if (version !== this.version) return;
     const normalized = key.normalize('NFKC').toLowerCase();
-    const name = key === 'backspace' ? 'enter' : accents[key] || accents[normalized] || normalized;
+    const name = accents[key] || accents[normalized] || normalized;
     const [down, up] = Object.hasOwn(keys, name) ? keys[name] : keys.space;
     const when = this.ctx.currentTime;
     this._strike(audio, when, down);

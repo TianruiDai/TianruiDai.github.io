@@ -1,4 +1,4 @@
-import { KeyPlayer } from './sound.js?v=2';
+import { KeyPlayer } from './sound.js?v=blue3';
 
 const byId = id => document.getElementById(id);
 const player = new KeyPlayer();

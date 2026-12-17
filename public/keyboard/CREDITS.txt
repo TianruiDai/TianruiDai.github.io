@@ -1,12 +1,14 @@
-Verve68 HE · Akko Flash Magnetic Switches
-Recording by a1. ☆ on Mechvibes
-https://mechvibes.com/sound-packs/verve68-he
-Creative Commons Attribution 4.0 International (CC BY 4.0)
-https://creativecommons.org/licenses/by/4.0/
+Mechanical Keyboard 'Cherry Blue Switches'
+Recorded by EricsSoundschmiede, Freesound #382057
+https://freesound.org/people/EricsSoundschmiede/sounds/382057/
+Creative Commons Zero 1.0 (CC0)
+https://creativecommons.org/publicdomain/zero/1.0/
 
-bank.wav and map.json are adapted from the recording and its timing
-data. Selected press and release sounds were trimmed, faded, levelled
-and converted to 48 kHz PCM. The timing table uses sample positions.
+bank.wav contains 19 pairs of press and release samples extracted from
+the recording. The sounds were cropped, equalized, levelled and faded.
+map.json assigns the samples to keys for playback. Assignments are
+illustrative, not identifications of the original physical keys.
+Offsets and lengths refer to 48 kHz mono PCM frames.
 
 Pinyin data
 pinyin.json groups single-character readings by unaccented pinyin
