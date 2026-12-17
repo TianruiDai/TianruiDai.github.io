@@ -160,7 +160,7 @@ function project(yaw: number, pitch: number) {
 const initial = { yaw: 0.38, pitch: -0.3 };
 const still = project(initial.yaw, initial.pitch);
 
-function Globe({ paused }: { paused: boolean }) {
+function Globe() {
   const scene = useRef<SVGGElement>(null);
   const orientation = useRef({ ...initial });
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
@@ -177,7 +177,7 @@ function Globe({ paused }: { paused: boolean }) {
 
   useEffect(() => {
     const element = scene.current;
-    if (!element || paused) return;
+    if (!element) return;
     let frame = 0;
     let last = 0;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -185,17 +185,16 @@ function Globe({ paused }: { paused: boolean }) {
 
     function animate(now: number) {
       if (now - last >= 32) {
-        if (!drag.current) {
-          orientation.current.yaw += Math.min(60, now - last) * 0.00016;
-          paint();
-        }
+        const speed = reduced.matches ? 0.00004 : 0.00016;
+        orientation.current.yaw += Math.min(60, now - last) * speed;
+        paint();
         last = now;
       }
       frame = requestAnimationFrame(animate);
     }
     function update() {
       cancelAnimationFrame(frame);
-      if (visible && !reduced.matches && !document.hidden) {
+      if (visible && !document.hidden) {
         frame = requestAnimationFrame(animate);
       }
     }
@@ -204,15 +203,13 @@ function Globe({ paused }: { paused: boolean }) {
       update();
     });
     observer.observe(element);
-    reduced.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      reduced.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
     };
-  }, [paused]);
+  }, []);
 
   return (
     <>
@@ -249,7 +246,6 @@ export default function WireframeBall() {
   const zh = language === "zh";
   const [selected, setSelected] = useState(0);
   const [preview, setPreview] = useState<number | null>(null);
-  const [paused, setPaused] = useState(false);
   const active = preview ?? selected;
   const source = nodes[active];
   const [name, detail] = skills[active][language];
@@ -259,7 +255,7 @@ export default function WireframeBall() {
       <div className="skill-diagram">
         <svg viewBox="0 0 480 340" className="skill-network" aria-hidden="true">
           <circle className="mesh-surface" cx={cx} cy={cy} r={radius} />
-          <Globe paused={paused} />
+          <Globe />
           <g className="skill-links">
             {skills[active].related.map((i) => (
               <path
@@ -305,14 +301,6 @@ export default function WireframeBall() {
           <strong>{name}</strong>
           <span>{detail}</span>
         </div>
-        <button
-          type="button" className="mesh-motion" onClick={() => setPaused(!paused)}
-          title={paused ? (zh ? "继续旋转" : "Resume rotation") : (zh ? "暂停旋转" : "Pause rotation")}
-        >
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            {paused ? <path d="M4 2.5 13 8 4 13.5Z" /> : <path d="M4 3h2.6v10H4zm5.4 0H12v10H9.4z" />}
-          </svg>
-        </button>
       </figcaption>
     </figure>
   );

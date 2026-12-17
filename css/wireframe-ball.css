@@ -57,7 +57,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
   text-align: center;
   font-size: 0.9rem;
   color: var(--text-muted);
@@ -69,17 +68,6 @@
   font-weight: 650;
   margin-right: 0.8em;
 }
-.mesh-motion {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  width: 2rem;
-  height: 2rem;
-  flex: none;
-  cursor: pointer;
-}
-.mesh-motion svg { width: 1rem; fill: currentColor; }
-.mesh-motion:hover { color: var(--foreground); background: var(--surface-hover); }
 @container (max-width: 425px) {
   .skill-map figcaption { font-size: 0.875rem; }
   .skill-map figcaption strong { display: block; margin-right: 0; }
@@ -93,6 +81,5 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mesh-motion { display: none; }
   .skill-name { transition: none; }
 }
