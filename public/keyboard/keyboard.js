@@ -14,7 +14,44 @@ function createPlayer() {
 }
 let player = createPlayer();
 const entry = byId('entry'), play = byId('play'), speed = byId('speed');
-const status = byId('status'), prompt = status.textContent;
+const status = byId('status'), preview = byId('preview'), clear = byId('clear');
+const volume = byId('volume'), mute = byId('mute'), theme = byId('theme');
+const root = document.documentElement;
+
+function label(button, text) {
+  button.setAttribute('aria-label', text);
+  button.title = text;
+}
+function applyTheme() {
+  const night = root.dataset.theme === 'night';
+  label(theme, night ? '切换到日间' : '切换到夜间');
+  document.querySelector('meta[name="theme-color"]').content = night ? '#18191b' : '#f3f2ee';
+}
+applyTheme();
+theme.onclick = event => {
+  root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch { /* Storage is optional. */ }
+  applyTheme();
+  if (event.detail) focusEditor();
+};
+
+document.addEventListener('pointerdown', event => {
+  if (diagnostics.open && !diagnostics.contains(event.target)) diagnostics.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (diagnostics.open && event.key === 'Escape' && !event.isComposing) {
+    diagnostics.open = false;
+    diagnostics.querySelector('summary').focus();
+  }
+});
+diagnostics.addEventListener('toggle', () => {
+  if (diagnostics.open) return;
+  probe.pause();
+  if (url.searchParams.has('test')) {
+    url.searchParams.delete('test');
+    history.replaceState(null, '', url);
+  }
+});
 const held = new Set();
 let playing = false, composing = false, compositionHasKeys = false;
 let physical = false, previous = '', idleTimer;
@@ -26,6 +63,27 @@ const rows = [
   ['Shift:2.25',...'zxcvbnm,./','Shift:1.75','↑','PgDn'],
   ['Ctrl:1.25','Win:1.25','Alt:1.25','Space:6.25','Alt','Fn','Ctrl','←','↓','→'],
 ];
+// Portrait uses 12.5 units per row. Keep the original keys in the DOM
+// so changing orientation never interrupts a playing sequence.
+const compact = {
+  '-': 0, '=': 0, '⌫:2': 1.5, Del: 0,
+  '[': 0, ']': 0, '\\:1.5': 1, Home: 0,
+  'Caps:1.75': 1.5, ';': 0, "'": 0, 'Enter:2.25': 2, PgUp: 0,
+  'Shift:2.25': 1.5, 'Shift:1.75': 0, PgDn: 0,
+  'Space:6.25': 5.75, Alt: 0, Fn: 0, Ctrl: 0,
+};
+const glyphs = {
+  '⌫': 'M9 5h12v14H9l-7-7z M11 9l6 6m0-6-6 6',
+  Enter: 'M20 5v10H4m6-6-6 6 6 6',
+  Tab: 'M3 12h14m-6-6 6 6-6 6M21 5v14',
+  Caps: 'M4 13l8-9 8 9h-4v3H8v-3zM8 20h8',
+  Shift: 'M3 13l9-10 9 10h-5v7H8v-7z',
+  Win: 'M4 4h16v16H4zM4 12h16M12 4v16',
+  '↑': 'M12 20V4m-6 6 6-6 6 6',
+  '↓': 'M12 4v16m-6-6 6 6 6-6',
+  '←': 'M20 12H4m6-6-6 6 6 6',
+  '→': 'M4 12h16m-6-6 6 6-6 6',
+};
 for (const labels of rows) {
   const row = document.createElement('div');
   row.className = 'row';
@@ -38,10 +96,23 @@ for (const labels of rows) {
     cap.addEventListener('mousedown', event => event.preventDefault());
     cap.addEventListener('click', () => tapCap(key, cap));
     cap.className = 'cap';
-    cap.style.flexGrow = weight;
+    cap.style.setProperty('--weight', weight);
+    const small = compact[spec];
+    if (small === 0) cap.classList.add('compact-hide');
+    else if (small) cap.style.setProperty('--compact', small);
+    const face = document.createElement('span');
+    face.setAttribute('aria-hidden', 'true');
     if (key === 'Space') cap.classList.add('space');
-    else cap.textContent = key.toUpperCase();
-    if (key.length > 1 && key !== 'Space') cap.classList.add('fn');
+    else if (glyphs[key]) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      const path = document.createElementNS(svg.namespaceURI, 'path');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      path.setAttribute('d', glyphs[key]);
+      svg.append(path);
+      face.append(svg);
+    } else face.textContent = key.length === 1 ? key.toUpperCase() : key;
+    cap.append(face);
+    if (key !== 'Space' && (key.length > 1 || glyphs[key])) cap.classList.add('fn');
     if (key === 'Esc' || key === 'Enter') cap.classList.add('accent');
     caps.set(key.toLowerCase(), cap);
     row.append(cap);
@@ -101,20 +172,20 @@ function tapCap(label, cap) {
 }
 
 function controls() {
-  document.body.dataset.mode = playing ? 'play' : 'idle';
-  byId('led').textContent = playing ? 'PLAY' : 'READY';
-  play.querySelector('span').textContent = playing ? '停止' : entry.value ? '整句回放' : '试听示例';
-  play.querySelector('path').setAttribute('d', playing ? 'M5 5h14v14H5z' : 'm6 4 13 8-13 8z');
+  label(play, playing ? '停止' : entry.value ? '回放' : '试听示例');
+  play.querySelector('path').setAttribute('d', playing ? 'M6 6h12v12H6z' : 'm7 5 11 7-11 7z');
   speed.disabled = playing;
-  byId('clear').disabled = !entry.value && !playing;
+  clear.disabled = !entry.value;
 }
-function stop(message = prompt) {
+function stop(message = '') {
   player.stop();
   held.clear();
   clearTimeout(idleTimer);
   for (const cap of caps.values()) cap.classList.remove('down');
   playing = false;
+  document.body.dataset.mode = 'idle';
   controls();
+  preview.textContent = '';
   status.textContent = message;
 }
 function soundError(error, source) {
@@ -138,28 +209,26 @@ function run(task) {
 }
 function sequence(text) {
   if (!text) return;
-  stop('加载中…');
+  stop();
   playing = true;
+  document.body.dataset.mode = 'play';
   controls();
   run(active => active.play(text, {
     speed: +speed.value,
     onKey: highlight,
-    onText: (done, pending) => { status.textContent = done.slice(-15) + pending; },
-    onEnd: () => stop('回放完成，继续输入即可听到键音。'),
+    onText: (done, pending) => {
+      preview.textContent = done + pending;
+      preview.scrollTop = preview.scrollHeight;
+    },
+    onEnd: () => stop(),
   }));
 }
 function live(key) {
   if (playing) stop();
   highlight(key, 70);
-  status.textContent = '实时键音';
-  byId('led').textContent = 'LIVE';
+  document.body.dataset.mode = 'live';
   clearTimeout(idleTimer);
-  idleTimer = setTimeout(() => {
-    if (!playing) {
-      byId('led').textContent = 'READY';
-      status.textContent = entry.value ? '点击整句回放，听完整的按键声。' : prompt;
-    }
-  }, 850);
+  idleTimer = setTimeout(() => { document.body.dataset.mode = 'idle'; }, 600);
 }
 
 // A physical key already supplies its own sound. Do not also sonify the
@@ -226,19 +295,30 @@ entry.addEventListener('input', event => {
 });
 play.onclick = event => {
   if (event.detail) focusEditor();
-  if (playing) stop('已停止');
-  else sequence(entry.value || entry.placeholder);
+  if (playing) stop();
+  else sequence(entry.value || '我是人类');
 };
-byId('clear').onclick = () => {
+clear.onclick = () => {
   entry.value = previous = '';
   stop();
   entry.focus();
 };
+let lastVolume = volume.valueAsNumber;
 function applyVolume() {
-  const volume = byId('volume').valueAsNumber;
-  byId('level').value = volume + '%';
-  player.setVolume(volume / 100);
+  const value = volume.valueAsNumber;
+  if (value) lastVolume = value;
+  label(mute, value ? '静音' : '取消静音');
+  mute.classList.toggle('muted', !value);
+  volume.style.setProperty('--fill', value / volume.max * 100 + '%');
+  volume.setAttribute('aria-valuetext', value + '%');
+  byId('level').value = value + '%';
+  player.setVolume(value / 100);
 }
+mute.onclick = event => {
+  volume.value = volume.valueAsNumber ? 0 : lastVolume;
+  applyVolume();
+  if (event.detail) focusEditor();
+};
 function changePlayer() {
   stop();
   player.dispose();
@@ -248,19 +328,18 @@ function changePlayer() {
   if (engine.value === 'native') url.searchParams.set('audio', 'native');
   else url.searchParams.delete('audio');
   history.replaceState(null, '', url);
-  status.textContent = engine.value === 'native' ? '兼容模式已开启，请打字或点播放。' : prompt;
   if (probe.sinkId && probe.setSinkId) probe.setSinkId('').catch(() => {});
 }
-engine.onchange = () => { changePlayer(); focusEditor(); };
+engine.onchange = changePlayer;
 probe.volume = .55;
 probe.onplay = () => {
   stop();
   signal.textContent = '正在加载青轴原声…';
 };
-probe.onplaying = () => { signal.textContent = '原声正在播放，请确认扬声器是否有声。'; };
-probe.onended = () => { signal.textContent = '原声播放结束。'; };
+probe.onplaying = () => { signal.textContent = '正在播放原声…'; };
+probe.onended = () => { signal.textContent = ''; };
 probe.onpause = () => { if (!probe.ended) signal.textContent = '原声已暂停。'; };
-probe.onerror = () => { signal.textContent = '原声加载失败，请点下方链接检查音频能否打开。'; };
+probe.onerror = () => { signal.textContent = '加载失败，请尝试打开原声。'; };
 
 if (navigator.mediaDevices?.selectAudioOutput && probe.setSinkId) {
   device.hidden = false;
@@ -276,16 +355,16 @@ if (navigator.mediaDevices?.selectAudioOutput && probe.setSinkId) {
     }
   };
 }
-const volume = byId('volume');
 volume.oninput = applyVolume;
 volume.addEventListener('pointerup', focusEditor);
 speed.addEventListener('change', focusEditor);
 // Preserve arrow keys and Tab on the slider. A letter after a keyboard
 // adjustment, or after activating Play with the keyboard, starts typing.
-for (const control of [volume, play, byId('clear'), speed]) {
+for (const control of [volume, play, clear, speed, mute, theme, diagnostics.querySelector('summary')]) {
   control.addEventListener('keydown', event => {
     if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
     if (event.key.length !== 1 || event.key === ' ') return;
+    diagnostics.open = false;
     entry.focus({preventScroll: true});
     if (playing) stop();
     if (keyName(event.code)) run(active => active.unlock());
@@ -298,4 +377,4 @@ window.addEventListener('pageshow', event => {
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { stop(); probe.pause(); } });
 controls();
-focusEditor();
+if (!diagnostics.open) focusEditor();

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "@/data/profile";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -5,13 +6,12 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <a href="/" className="site-logo">
+        <Link href="/" className="site-logo">
           {profile.name}
-        </a>
+        </Link>
         <nav className="site-nav">
-          <a href="/#about">About</a>
-          <a href="/#publications">Publications</a>
-          <a href="/blog">Blog</a>
+          <Link href="/#about">About</Link>
+          <Link href="/#publications">Publications</Link>
           <a href="/keyboard/" title="青轴打字机">Keyboard</a>
           <ThemeToggle />
         </nav>

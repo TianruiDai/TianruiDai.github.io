@@ -1,55 +1,92 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101415">
-  <title>青轴打字机 · Tianrui Dai</title>
-  <meta name="description" content="输入文字，逐键聆听 Cherry MX 青轴按下与回弹的实录。">
+  <meta name="theme-color" content="#18191b">
+  <title>Keyboard · Tianrui Dai</title>
+  <meta name="description" content="打字或粘贴文字，听 Cherry MX 青轴的按下与回弹。">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="./keyboard.css?v=audio6">
-  <script type="module" src="./keyboard.js?v=audio6"></script>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'day') document.documentElement.dataset.theme = 'day';
+    } catch { /* Use the default theme when site storage is disabled. */ }
+  </script>
+  <link rel="stylesheet" href="./keyboard.css?v=studio1">
+  <script type="module" src="./keyboard.js?v=studio1"></script>
 </head>
 <body>
   <header>
-    <a href="/" aria-label="返回 Tianrui Dai 的主页"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Tianrui Dai</a>
-    <h1>青轴打字机</h1>
-  </header>
-  <main>
-    <section class="display" aria-label="文字输入">
-      <label for="entry" class="typebox">
-        <textarea id="entry" rows="1" dir="auto" autocorrect="off" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="在这里打字" maxlength="360" placeholder="我是人类"></textarea>
-      </label>
-      <div id="status" role="status">点上方打字，或点击键帽试听。</div>
-    </section>
-    <div class="instrument">
-      <div class="plate"><span>CHERRY MX <b>BLUE</b></span><span class="indicator"><em></em><span id="led">READY</span></span></div>
-      <div id="keys" role="group" aria-label="点击键帽试听，字母键可输入文字"></div>
-    </div>
-    <div class="actions">
-      <button id="play" class="primary"><svg viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z"/></svg><span>试听示例</span></button>
-      <button id="clear"><svg viewBox="0 0 24 24"><path d="M10 5h11v14H10L3 12zM12 9l6 6m0-6-6 6"/></svg>清空</button>
-    </div>
-    <div class="settings">
-      <label><span>播放模式</span><select id="engine"><option value="web">标准</option><option value="native">兼容</option></select></label>
-      <label><span>回放速度</span><select id="speed" aria-label="回放速度"><option value="0.7">0.7×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></label>
-      <label class="volume"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><input id="volume" aria-label="键盘音量" type="range" min="0" max="200" value="180"><output id="level" for="volume">180%</output></label>
-    </div>
+    <a class="back" href="/" aria-label="返回 Tianrui Dai 的主页">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Tianrui Dai
+    </a>
+    <button id="theme" aria-label="切换到日间">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5Z"/></svg>
+    </button>
     <details id="diagnostics">
-      <summary>没声音？测试扬声器</summary>
-      <div class="testcard">
+      <summary aria-label="声音设置" title="声音设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+      </summary>
+      <div class="panel">
+        <label>播放模式
+          <select id="engine">
+            <option value="web">标准</option><option value="native">兼容</option>
+          </select>
+        </label>
+        <div id="status" role="status"></div>
+        <div class="test">
+          <span>扬声器测试</span>
+          <a href="./bank.wav?v=blue3" target="_blank" rel="noopener">打开原声 ↗</a>
+        </div>
         <audio id="probe" aria-label="直接播放青轴录音" controls preload="none" src="./bank.wav?v=blue3"></audio>
-        <p id="signal" role="status">点播放器左侧的播放键，试听 3 秒青轴原声。</p>
+        <div id="signal" role="status"></div>
         <button id="device" hidden>选择输出设备</button>
-        <p>原声能听见，请将播放模式切换到「兼容」。如果进度条在走却听不到声音，请检查网站是否静音，以及浏览器的输出设备。</p>
-        <a href="./bank.wav?v=blue3" target="_blank" rel="noopener">单独打开原声</a>
+        <a class="credits" href="./CREDITS.txt?v=blue3" target="_blank" rel="noopener">音源与许可 ↗</a>
       </div>
     </details>
+  </header>
+
+  <main>
+    <h1 class="sr-only">青轴打字机</h1>
+    <label class="typebox">
+      <textarea id="entry" rows="1" dir="auto" autocorrect="off" autocomplete="off" spellcheck="false"
+        autocapitalize="off" aria-label="在这里打字或粘贴文字" maxlength="360" placeholder=" "></textarea>
+      <span class="hint" aria-hidden="true">开始打字</span>
+      <span id="preview" aria-hidden="true"></span>
+    </label>
+
+    <div class="instrument">
+      <div id="keys" role="group" aria-label="点击键帽试听，字母键可输入文字"></div>
+    </div>
+
+    <div class="controls" role="group" aria-label="播放控制">
+      <button id="play" aria-label="试听示例" title="试听示例">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 5 11 7-11 7z"/></svg>
+      </button>
+      <div class="volume">
+        <button id="mute" aria-label="静音" title="静音">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="cross" d="m16 10 5 5m0-5-5 5"/></svg>
+        </button>
+        <input id="volume" aria-label="键盘音量" type="range" min="0" max="200" value="180">
+        <output id="level" for="volume">180%</output>
+      </div>
+      <label class="speed">
+        <select id="speed" aria-label="回放速度" title="回放速度">
+          <option value="0.7">0.7×</option><option value="1" selected>1×</option>
+          <option value="1.5">1.5×</option><option value="2">2×</option>
+        </select>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      </label>
+      <button id="clear" aria-label="清空" title="清空">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3m-10 0 1.3 13a2 2 0 0 0 2 1.8h7.4a2 2 0 0 0 2-1.8L19 6m-9 4v7m4-7v7"/></svg>
+      </button>
+    </div>
     <noscript>请开启 JavaScript 使用青轴打字机。</noscript>
   </main>
   <footer>
-    <p>输入内容仅在当前页面处理。中文回放按拼音模拟选词。</p>
-    <p><a href="https://freesound.org/people/EricsSoundschmiede/sounds/382057/">Cherry 青轴实录</a> · EricsSoundschmiede · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · <a href="./CREDITS.txt?v=blue3">音源与处理说明</a></p>
+    <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    Cherry MX Blue
   </footer>
 </body>
 </html>
