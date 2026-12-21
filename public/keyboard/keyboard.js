@@ -25,7 +25,7 @@ function label(button, text) {
 function applyTheme() {
   const night = root.dataset.theme === 'night';
   label(theme, night ? '切换到日间' : '切换到夜间');
-  document.querySelector('meta[name="theme-color"]').content = night ? '#18191b' : '#f3f2ee';
+  document.querySelector('meta[name="theme-color"]').content = night ? '#171116' : '#f3e9d3';
 }
 applyTheme();
 theme.onclick = event => {

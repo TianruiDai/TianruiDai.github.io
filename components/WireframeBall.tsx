@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/Language";
+import { Astrolabe } from "./Astrolabe";
 import "@/css/wireframe-ball.css";
 
 type Vec3 = [number, number, number];
@@ -81,12 +82,12 @@ const skills: Skill[] = [
   },
 ];
 
-const cx = 240, cy = 167, radius = 112;
+const cx = 240, cy = 167, radius = 81, rim = 112;
 const nodes = skills.map((_, i) => {
   const a = 2 * Math.PI * i / skills.length;
   return {
-    x: cx + radius * Math.sin(a),
-    y: cy - radius * Math.cos(a),
+    x: +(cx + rim * Math.sin(a)).toFixed(2),
+    y: +(cy - rim * Math.cos(a)).toFixed(2),
   };
 });
 
@@ -214,13 +215,13 @@ function Globe() {
   return (
     <>
       <g ref={scene} fill="none" stroke="currentColor">
-        <path d={still.back} strokeOpacity=".16" strokeWidth="1" />
-        <path d={still.front} strokeOpacity=".53" strokeWidth="1.25" />
-        <path d={still.dots} strokeLinecap="round" strokeWidth="4.5" />
+        <path d={still.back} strokeOpacity=".14" strokeWidth=".75" />
+        <path d={still.front} strokeOpacity=".56" strokeWidth=".85" />
+        <path d={still.dots} strokeLinecap="round" strokeWidth="3.2" />
       </g>
       <circle
         className="mesh-drag"
-        cx={cx} cy={cy} r={radius}
+        cx={cx} cy={cy} r={rim}
         onPointerDown={(e) => {
           if (!e.isPrimary || e.button !== 0) return;
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -254,7 +255,7 @@ export default function WireframeBall() {
     <figure className="skill-map" aria-label={zh ? "交互式技术栈" : "Interactive skill map"}>
       <div className="skill-diagram">
         <svg viewBox="0 0 480 340" className="skill-network" aria-hidden="true">
-          <circle className="mesh-surface" cx={cx} cy={cy} r={radius} />
+          <Astrolabe />
           <Globe />
           <g className="skill-links">
             {skills[active].related.map((i) => (
@@ -271,7 +272,7 @@ export default function WireframeBall() {
             return (
               <g key={i} className={i === active ? "node is-active" : related ? "node is-related" : "node"}>
                 <path d={`M${x} ${y} L${lx + dx} ${ly + (i === 0 ? 16 : 0)}`} />
-                {i === active && <circle cx={x} cy={y} r="13" opacity=".16" stroke="none" />}
+                {i === active && <circle cx={x} cy={y} r="13" opacity=".36" stroke="none" />}
                 <circle cx={x} cy={y} r={i === active ? 7 : 4.8} />
               </g>
             );

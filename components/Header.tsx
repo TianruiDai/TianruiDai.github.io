@@ -1,37 +1,56 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useLanguage } from "@/components/Language";
+import { BookMark, Engraving } from "./Engraving";
+
+const sections = [
+  ["about", "About", "pen"],
+  ["experience", "Experience", "case"],
+  ["publications", "Publications", "book"],
+] as const;
 
 export function Header() {
   const { language, changeLanguage } = useLanguage();
   const zh = language === "zh";
+  const [current, setCurrent] = useState<string>("about");
+  useEffect(() => {
+    const stops = sections.map(([id]) => document.getElementById(id)).filter(Boolean);
+    function followSection() {
+      const seen = stops.filter((s) => s && s.getBoundingClientRect().top <= 135);
+      setCurrent(seen.at(-1)?.id || "about");
+    }
+    followSection();
+    window.addEventListener("scroll", followSection, { passive: true });
+    window.addEventListener("resize", followSection);
+    return () => {
+      window.removeEventListener("scroll", followSection);
+      window.removeEventListener("resize", followSection);
+    };
+  }, [language]);
   return (
     <header className="site-header">
       <div className="site-header-inner">
         <a href="#top" className="site-logo" aria-label={profile.name}>
-          <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-            <path d="M18 2 33 11v15l-15 8L3 26V11Z" />
-            <path d="m3 11 15 9 15-9M18 20v14M18 2 3 26h30Z" />
-            <circle cx="18" cy="20" r="3.8" fill="var(--accent)" stroke="var(--background)" />
-          </svg>
+          <BookMark />
           <span>{profile.name}</span>
         </a>
         <nav className="site-nav" lang="en" aria-label="Main">
-          <a href="/#about">About</a>
-          <a href="/#experience">Experience</a>
-          <a href="/#publications">Publications</a>
-          <a href="/keyboard/" title={zh ? "青轴打字机" : "Mechanical keyboard"}>Keyboard</a>
+          {sections.map(([id, title, icon]) => (
+            <a key={id} href={`/#${id}`} aria-current={current === id ? "location" : undefined}>
+              <Engraving name={icon}/>{title}
+            </a>
+          ))}
+          <a href="/keyboard/" title={zh ? "青轴打字机" : "Mechanical keyboard"}>
+            <Engraving name="keys"/>Keyboard
+          </a>
         </nav>
         <div className="preferences">
-          <button
-            type="button"
-            className="language-toggle"
+          <button type="button" className="language-toggle" lang={zh ? "en" : "zh-CN"}
             onClick={() => changeLanguage(zh ? "en" : "zh")}
-            lang={zh ? "en" : "zh-CN"}
-            title={zh ? "Switch to English" : "切换到中文"}
-          >
+            title={zh ? "Switch to English" : "切换到中文"}>
             {zh ? "EN" : "中文"}
           </button>
           <ThemeToggle />

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import type { Publication } from "@/data/publications";
 
-export function PublicationItem({ publication }: { publication: Publication }) {
+export function PublicationItem({ publication, onRead }: { publication: Publication; onRead: () => void }) {
   const [abstractOpen, setAbstractOpen] = useState(false);
   const hasThumb = publication.thumbnail.length > 0;
   const abstractId = `${publication.id}-abstract`;
@@ -41,7 +41,13 @@ export function PublicationItem({ publication }: { publication: Publication }) {
             className="publication-poster"
             target="_blank"
             rel="noopener noreferrer"
-            title="Open full-size poster"
+            title="View poster"
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              if (event.shiftKey || event.metaKey || event.ctrlKey || event.altKey) return;
+              event.preventDefault();
+              onRead();
+            }}
           >
             <Image
               src={publication.poster}
@@ -50,6 +56,11 @@ export function PublicationItem({ publication }: { publication: Publication }) {
               height={364}
               unoptimized
             />
+            <span className="magnifier" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                <circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M6 10H14M10 6V14"/>
+              </svg>
+            </span>
           </a>
         ) : null}
         {publication.highlight.length > 0 ? (
@@ -73,7 +84,7 @@ export function PublicationItem({ publication }: { publication: Publication }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {link.label}
+              {link.label} <span aria-hidden="true">↗</span>
             </a>
           ))}
           <button
@@ -83,7 +94,7 @@ export function PublicationItem({ publication }: { publication: Publication }) {
             className={`pub-btn${abstractOpen ? " active" : ""}`}
             onClick={() => setAbstractOpen(!abstractOpen)}
           >
-            Abstract
+            Abstract <span aria-hidden="true">{abstractOpen ? "−" : "+"}</span>
           </button>
         </div>
         <div
