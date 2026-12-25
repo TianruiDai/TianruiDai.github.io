@@ -2,7 +2,7 @@
 
 import { Icon } from "@/components/Instruments";
 import { useLanguage } from "@/components/Language";
-import { root, official, patch, roleNames, type Card, type Guide } from "@/data/ow/model";
+import { guideName, root, official, patch, roleNames, type Card, type Guide } from "@/data/ow/model";
 import { Face, RoleIcon, Sources } from "../common";
 import { useFilters } from "../location";
 
@@ -23,7 +23,7 @@ export default function Detail({ hero: h, adjacent }: { hero: Guide; adjacent: C
   const local = video.bili;
   return <article data-role={h.role} className="ow-detail">
     <div className="ow-breadcrumb">
-      <a href={root + query + "#" + h.slug}><Icon name="arrow"/> Overwatch Knowledge</a>
+      <a href={root + query + "#" + h.slug}><Icon name="arrow"/> {guideName}</a>
       <span>/</span><a href={root+"?role="+h.role}>{roleNames[h.role][lang]}</a>
     </div>
     <header className="ow-profile">

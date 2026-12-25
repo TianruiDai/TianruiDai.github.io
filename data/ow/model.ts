@@ -3,6 +3,7 @@ export type Role = typeof roles[number];
 export const roleNames = {
   tank: ["重装", "Tank"], damage: ["输出", "Damage"], support: ["支援", "Support"],
 };
+export const guideName = "owlab";
 export const root = "/overwatch-knowledge/";
 export const patch = "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/";
 export const official = "https://overwatch.blizzard.com/en-us/heroes/";

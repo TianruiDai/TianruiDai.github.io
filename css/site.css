@@ -354,11 +354,9 @@ html {--nav-h:76px;}
 /* Keep both side projects reachable on a single navigation row. */
 .site-nav {gap:clamp(1.1rem,2.15vw,2.5rem);}
 .site-nav .ow-nav {font-family:var(--display);letter-spacing:-.025em;}
-.site-nav .ow-nav span+span,.site-nav .nav-short {display:none;}
+.site-nav .nav-short {display:none;}
 @media (max-width:1130px) {
   .site-nav,.site-nav:lang(en) {gap:1.35vw;}
-  .site-nav .ow-nav span:first-child {display:none;}
-  .site-nav .ow-nav span+span {display:inline;}
 }
 @media (max-width:940px) {
   .site-nav .nav-name {display:none;}

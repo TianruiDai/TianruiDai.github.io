@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/components/Language";
 import { Icon } from "@/components/Instruments";
-import { roles, roleNames, patch, root, type Card } from "@/data/ow/model";
+import { guideName, roles, roleNames, patch, root, type Card } from "@/data/ow/model";
 import { Face, RoleIcon, Sources } from "./common";
 import { filter, useFilters } from "./location";
 
@@ -30,7 +30,7 @@ export default function Directory({ cards }: {cards: Card[]}) {
         <a href={patch} className="ow-kicker" target="_blank" rel="noreferrer">
           <i/> 2026 S06 <b>/</b> 5V5 <b>/</b> 12.23 <Icon name="external"/>
         </a>
-        <h1>Overwatch <span>Knowledge</span></h1>
+        <h1 aria-label={guideName}>{guideName.slice(0, 2)}<span>{guideName.slice(2)}</span></h1>
         <p>{zh ? "守望先锋英雄手册" : "Hero field guide"}<b> / </b>{zh ? "实战技巧、训练与录像复盘" : "Tactics, drills and VOD review"}</p>
       </div>
       <div className="ow-art" aria-hidden="true">

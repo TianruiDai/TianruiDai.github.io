@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { guideName } from "@/data/ow/model";
 import { guides, cards } from "@/data/ow/guides";
 import Detail from "./detail";
 
@@ -16,7 +17,7 @@ async function getGuide({params}: Props) {
 
 export async function generateMetadata(props: Props) {
   const g = await getGuide(props);
-  const title = [...new Set([g.zh,g.name])].join(" ") + " · Overwatch Knowledge";
+  const title = [...new Set([g.zh,g.name])].join(" ") + " · " + guideName;
   const description = g.focus[0] + " · " + g.focus[1];
   return { title, description, openGraph: { title, description } };
 }

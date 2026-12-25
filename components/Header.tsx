@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { guideName, root as guideRoot } from "@/data/ow/model";
 import { profile } from "@/data/profile";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useLanguage } from "@/components/Language";
@@ -48,9 +49,9 @@ export function Header() {
               <span className="nav-short">{zh ? ["简介", "技术", "经历", "论文"][i] : ["About", "Skills", "Work", "Papers"][i]}</span>
             </a>
           ))}
-          <Link prefetch={false} href="/overwatch-knowledge/" className="ow-nav" aria-label="Overwatch Knowledge"
-            title="Overwatch Knowledge" aria-current={inGuide ? "page" : undefined}>
-            <span>Overwatch Knowledge</span><span>{zh ? "守望先锋" : "Overwatch"}</span>
+          <Link prefetch={false} href={guideRoot} className="ow-nav"
+            aria-current={inGuide ? "page" : undefined}>
+            {guideName}
           </Link>
           <a href="/keyboard/" title={zh ? "青轴键盘" : "Mechanical keyboard"}>
             <Icon name="keys"/>{zh ? "键盘" : "Keyboard"}<Icon name="external"/>
