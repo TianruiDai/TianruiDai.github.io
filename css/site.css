@@ -350,3 +350,24 @@ html {--nav-h:76px;}
   .section-title small {font-size:.6rem;}
   .portrait-axis {right:3%;}
 }
+
+/* Keep both side projects reachable on a single navigation row. */
+.site-nav {gap:clamp(1.1rem,2.15vw,2.5rem);}
+.site-nav .ow-nav {font-family:var(--display);letter-spacing:-.025em;}
+.site-nav .ow-nav span+span,.site-nav .nav-short {display:none;}
+@media (max-width:1130px) {
+  .site-nav,.site-nav:lang(en) {gap:1.35vw;}
+  .site-nav .ow-nav span:first-child {display:none;}
+  .site-nav .ow-nav span+span {display:inline;}
+}
+@media (max-width:940px) {
+  .site-nav .nav-name {display:none;}
+  .site-nav .nav-short {display:inline;}
+}
+@media (max-width:800px) {
+  .site-nav,.site-nav:lang(en) {gap:1.15vw;}
+}
+@media (max-width:740px) {
+  .site-nav,.site-nav:lang(en) {gap:0;}
+  .site-nav:lang(en) a {font-size:clamp(.61rem,2.97vw,.88rem);}
+}

@@ -1,0 +1,1658 @@
+[
+  {
+    "slug": "hudson",
+    "focus": [
+      "看清点上谁孤立，再摆到侧面",
+      "Spot the isolated defender and swing wide"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "占点轮廓落单",
+          "One outline on point"
+        ],
+        "act": [
+          "隔墙看清正在争点的敌人，报出他靠车哪一边。等他转向正面队友，再从车尾绕过去贴近开火。",
+          "Call which side of the cart the lone outline is on. Wrap around the rear when they turn toward your team."
+        ],
+        "avoid": [
+          "轮廓只显示争点者，别把看不见的侧门当成安全区。",
+          "Stakeout only reveals players on the objective. Check side doors separately."
+        ]
+      },
+      {
+        "cue": [
+          "横梁下有侧门",
+          "A doorway below a beam"
+        ],
+        "act": [
+          "把飞檐索挂在侧门上方，沿弧线摆到门侧。落地先借门框挡枪，等敌人经过再用大摆拳减速，接手枪。",
+          "Grapple above a doorway and swing to its edge. Take cover there, then dash to slow a passing target and follow with the handgun."
+        ],
+        "avoid": [
+          "落点暴露在两条枪线下，就改走楼梯保留飞檐索。",
+          "Take the stairs if two enemy angles cover your landing."
+        ]
+      },
+      {
+        "cue": [
+          "近身后对方回头",
+          "Your target turns"
+        ],
+        "act": [
+          "看对方抬枪，朝来火方向撑伞，把近身对手顶开。趁这段距离退到墙后，再决定是否回点。",
+          "Face the incoming fire and open Weatherproof to push the attacker back. Reach a wall before you decide whether to recontest."
+        ],
+        "avoid": [
+          "高处有来火要抬伞对准，平举时头顶可能露出来。",
+          "Tilt the umbrella up to meet threats from above."
+        ]
+      }
+    ],
+    "review": [
+      "每次摆荡落地时，有几次敌人比你更靠近掩体？",
+      "How often was the enemy closer to cover than you when you landed?"
+    ],
+    "drill": [
+      "选两扇侧门各摆五次，至少八次落地一步内能躲进门后。",
+      "Swing to two doors five times each. Land within one step of cover eight times."
+    ],
+    "video": {
+      "title": "哈德逊技能拆解与实战技巧",
+      "url": "https://www.youtube.com/watch?v=sjvJ2J3OGDA",
+      "author": "KarQ",
+      "watch": [
+        "比较不同挂点的摆荡落位，再看撑伞时镜头朝哪边。",
+        "Compare where each grapple lands Hudson and which way he faces when opening the umbrella."
+      ],
+      "en": "Hudson abilities and practical tips"
+    }
+  },
+  {
+    "slug": "anran",
+    "focus": [
+      "步行贴近先点燃，留突进撤退",
+      "Walk in, ignite, and save a dash out"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "侧门能绕到敌后",
+          "A flank opens"
+        ],
+        "act": [
+          "贴墙走到侧门，等辅助忙着看正面再探身用朱雀扇点燃。看见燃烧后接煽火风，把突进留给追击或撤退。",
+          "Walk to a side door. When the support looks away, ignite them with fan shots and use Fan the Flames. Keep a rush in reserve."
+        ],
+        "avoid": [
+          "火还没点着就被发现，先缩回门后，别连冲进人群。",
+          "Duck back if spotted before ignition. Avoid chaining rushes into a group."
+        ]
+      },
+      {
+        "cue": [
+          "两名敌人近身抬手",
+          "Two enemies wind up"
+        ],
+        "act": [
+          "贴近后看对方的爆发动作，在伤害到来的瞬间开熠闪舞。尽量扫到两人回血，结束后朝最近的墙角冲。",
+          "Dodge the burst with Dancing Blaze, catching both players to heal. Rush to the nearest corner as it ends."
+        ],
+        "avoid": [
+          "敌人已拉开就直接找掩体，空放熠闪舞无法靠命中回血。",
+          "Head for cover if they split. Dancing Blaze needs contact to heal."
+        ]
+      },
+      {
+        "cue": [
+          "倒地时队友正在进点",
+          "Your team steps in as you fall"
+        ],
+        "act": [
+          "大招还在时先看队友轮廓。等队友压到身边、敌人背对你时再用朱魂返原地复起，起身先找掩体。",
+          "Check allied outlines when you die with ultimate ready. Revive as teammates reach you and defenders turn away. Move to cover."
+        ],
+        "avoid": [
+          "队友正在撤退就留大招，别单独复活再送一次。",
+          "Save your ultimate during a retreat. A solo revive risks a stagger."
+        ]
+      }
+    ],
+    "review": [
+      "第一次突进之前，目标是否已着火，你是否知道撤向哪扇门？",
+      "Before the first rush, was the target burning and did you know your exit?"
+    ],
+    "drill": [
+      "五次从侧门步行接敌，至少四次做到点燃、接煽火风、突进回门。",
+      "Take five flanks on foot. Ignite, fan, and rush back to the door on four of them."
+    ],
+    "video": {
+      "title": "三分钟上手安燃",
+      "url": "https://www.bilibili.com/video/BV1kdF6zTESi/",
+      "author": "小粉L1tPk",
+      "watch": [
+        "看不用突进如何落位，以及哪次点燃值得贴上去。",
+        "Watch how Anran closes on foot and which ignitions are worth chasing."
+      ],
+      "en": "Anran in three minutes"
+    }
+  },
+  {
+    "slug": "ashe",
+    "focus": [
+      "炸药越过掩体，长枪守住出口",
+      "Airburst over cover and hold the exit"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "多人躲在矮墙后",
+          "A group behind low cover"
+        ],
+        "act": [
+          "从墙侧抛炸药，让抛物线越过墙沿。准星守在炸药即将经过的位置，等它飞到人群上方就开枪引爆。",
+          "Throw Dynamite over the lip. Hold your crosshair on its arc and shoot as it passes above the group."
+        ],
+        "avoid": [
+          "过早引爆只会烧到墙前，先从侧面确认敌人深度。",
+          "Check how far behind the wall they are before detonating."
+        ]
+      },
+      {
+        "cue": [
+          "有人跳上你的高台",
+          "A diver lands on your ledge"
+        ],
+        "act": [
+          "贴着平台内侧开镜，听见跳跃声就松镜看落点。背朝预选的后方平台，对着来人用短筒猎枪把自己弹走。",
+          "Unscope as a diver jumps. Turn your back to the next ledge and fire Coach Gun toward their landing to launch yourself across."
+        ],
+        "avoid": [
+          "本季短筒猎枪推敌距离缩短，别把击退当作唯一退路。",
+          "Coach Gun knocks enemies back less this season. Plan your own escape."
+        ]
+      },
+      {
+        "cue": [
+          "敌人退到车后",
+          "Defenders hide behind the cart"
+        ],
+        "act": [
+          "从车侧朝对面实墙放鲍勃，让他停在能看见车后的位置。自己回原角度架枪，瞄准敌人躲鲍勃的出口。",
+          "Send B.O.B. past the cart toward a wall overlooking its rear. Hold the gap enemies must cross to escape him."
+        ],
+        "avoid": [
+          "先看冲刺尽头，斜坡或敞开的长街容易让鲍勃跑远。",
+          "Check his path. A slope or long street can carry him past the fight."
+        ]
+      }
+    ],
+    "review": [
+      "鲍勃停下时，敌人能否靠同一堵墙同时躲开你们？",
+      "Can the enemy hide from both you and B.O.B. behind one wall?"
+    ],
+    "drill": [
+      "在一段矮墙练十次越墙引爆，至少七次让墙后目标着火。",
+      "Practice ten airbursts over a low wall. Ignite a target behind it seven times."
+    ],
+    "video": {
+      "title": "艾什瞄准、炸药与鲍勃教学",
+      "url": "https://www.youtube.com/watch?v=WvXzlqnJ5vA",
+      "author": "BKAir",
+      "watch": [
+        "看抛出炸药后准星停在哪里，再比较鲍勃和艾什的射角。",
+        "Track the crosshair after each throw and compare B.O.B.’s angle with Ashe’s."
+      ],
+      "en": "Ashe aim, Dynamite and B.O.B."
+    }
+  },
+  {
+    "slug": "bastion",
+    "focus": [
+      "先让敌人走出拐角再变形",
+      "Wait for the crossing before transforming"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "敌人刚从墙边试探",
+          "The enemy shoulder-peeks"
+        ],
+        "act": [
+          "先用侦察模式点射门边，等重装和后排之间拉开距离，再从墙侧切强攻模式，横扫重装撤回拐角的路线。",
+          "Poke the doorway in Recon. When the tank leaves the backline, switch to Assault and track them back toward cover."
+        ],
+        "avoid": [
+          "对手只露半个身位就缩回时，先把变形留在手里。",
+          "Keep Assault ready if the enemy only peeks briefly."
+        ]
+      },
+      {
+        "cue": [
+          "对面卡在直角后",
+          "A defender holds a blind corner"
+        ],
+        "act": [
+          "找一面斜对着门内的墙，让战术榴弹先撞墙再落到敌人脚边。提前架住门边，等对方躲爆炸时补枪。",
+          "Bank the grenade off a wall into the doorway. Aim at the door edge to catch whoever dodges the blast."
+        ],
+        "avoid": [
+          "落地就会爆炸，弹道先碰地板时要抬高瞄点。",
+          "It detonates on ground contact. Aim higher if it clips the floor."
+        ]
+      },
+      {
+        "cue": [
+          "敌人要穿过窄门",
+          "Enemies funnel through an exit"
+        ],
+        "act": [
+          "先在队友能照看的实墙后开炮。首发封靠近出口的一侧，观察对方转向后，把后续炮弹沿退路错开放。",
+          "Start Artillery behind a wall near teammates. Shell one side of the exit, read the turn, and stagger the rest down the retreat path."
+        ],
+        "avoid": [
+          "附近有绕后脚步就先转身自保，开炮后本体无法走动。",
+          "Clear a nearby flanker first. Bastion cannot move during Artillery."
+        ]
+      }
+    ],
+    "review": [
+      "每次切强攻后，目标多久就躲回墙后，剩余时间还能打到谁？",
+      "How quickly did the target reach cover? Who else was visible in Assault?"
+    ],
+    "drill": [
+      "选五波进攻，只在目标离开墙角后变形，记录几次逼出了防御技能。",
+      "Wait for a crossing in five fights and count how many transformations force a defensive cooldown."
+    ],
+    "video": {
+      "title": "堡垒分段复盘与变形时机",
+      "url": "https://www.youtube.com/watch?v=Qkrr0t4BGPg",
+      "author": "Spilo Coaching",
+      "watch": [
+        "对比不同段位的第一轮变形，观察目标离掩体有多远。",
+        "Compare the first transformation across ranks and note each target’s distance from cover."
+      ],
+      "en": "Bastion coaching across ranks"
+    }
+  },
+  {
+    "slug": "cassidy",
+    "focus": [
+      "守住辅助身侧，等突进再交闪",
+      "Guard your support and punish the dive"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "侧门传来连续脚步",
+          "Footsteps at the side door"
+        ],
+        "act": [
+          "站到能同时看见辅助和门框的拐角，先架好出门高度。等突进者交掉第一段位移，再用闪光弹封住下一段。",
+          "Hold a corner overlooking the support and the door. Pre-aim the exit. Flash the diver after their first dash to deny the next."
+        ],
+        "avoid": [
+          "闪光弹限制移动，对手还能射击，扔完继续贴墙。",
+          "Hindered enemies can still fire. Stay near the wall after flashing."
+        ]
+      },
+      {
+        "cue": [
+          "左轮只剩两发",
+          "Two rounds left"
+        ],
+        "act": [
+          "先看近处是否还有威胁。能安全缩回就手动装弹，敌人已贴脸则斜滚到门框后，利用翻滚装弹再探身。",
+          "Reload normally behind cover if safe. If rushed, roll diagonally behind the doorframe to reload and then peek again."
+        ],
+        "avoid": [
+          "别正对敌人向前滚，落点要能切断至少一条枪线。",
+          "Roll across the threat toward cover that cuts off a firing angle."
+        ]
+      },
+      {
+        "cue": [
+          "队友即将推过路口",
+          "Your team is crossing"
+        ],
+        "act": [
+          "挑一处能看见路口、旁边又有墙的侧台。等队友起步再开午时，盯着能拦截子弹的技能，路口清空就收枪。",
+          "Find a ledge overlooking the crossing with a wall beside you. Activate Deadeye as allies move, watch for projectile denial, and cancel once the lane clears."
+        ],
+        "avoid": [
+          "对方手里还有控制技能时，别在路中央等全员锁定。",
+          "Avoid waiting for every lock in the open against crowd control."
+        ]
+      }
+    ],
+    "review": [
+      "每次闪光弹投出时，敌人刚交了什么位移，身后哪位队友能补枪？",
+      "Which movement ability preceded each flash, and who could follow up?"
+    ],
+    "drill": [
+      "连续防守五次侧门，记录几次闪光弹命中后自己仍在墙边。",
+      "Defend a side door five times. Count flashes landed while still beside cover."
+    ],
+    "video": {
+      "title": "卡西迪实战站位逐帧复盘",
+      "url": "https://www.youtube.com/watch?v=rUlgr6GTgA8",
+      "author": "Liath",
+      "watch": [
+        "视频暂停时先自己选一个能照看辅助的射角，再对照解说。",
+        "At each pause, choose an angle that protects a support before hearing the explanation."
+      ],
+      "en": "Cassidy positioning in ranked play"
+    }
+  },
+  {
+    "slug": "echo",
+    "focus": [
+      "先用黏弹压血线，再用光束收尾",
+      "Soften with stickies and finish with beam"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "对手正沿墙后退",
+          "A target backs along a wall"
+        ],
+        "act": [
+          "从屋檐侧面探出，黏弹沿对方后退方向扫过去，补一轮三角射击。看见血条低于一半再开聚焦光线。",
+          "Peek past a roof edge. Sweep Sticky Bombs along the retreat and add a Tri-Shot. Beam once the target drops below half health."
+        ],
+        "avoid": [
+          "敌人已被抬回血线就停光束，先回墙边重新消耗。",
+          "If healing pushes them back over half, end the beam and poke from cover."
+        ]
+      },
+      {
+        "cue": [
+          "高台下有侧窗",
+          "A window below high ground"
+        ],
+        "act": [
+          "从高墙背面起飞，接近窗沿时收飞行，短按滑翔稳住准星。打完一轮松开跳跃，让自己掉回窗下。",
+          "Fly up the back of the wall. Cut Flight near the sill and glide briefly to steady your aim. Release jump after the volley to drop below the window."
+        ],
+        "avoid": [
+          "对面长枪在等你时，持续滑翔会让下降路线太好猜。",
+          "Long glides make your descent predictable for a waiting hitscan."
+        ]
+      },
+      {
+        "cue": [
+          "正面队友正在后撤",
+          "Your front line backs up"
+        ],
+        "act": [
+          "开复制前先找能立刻提供保护的敌人。例如复制莱因哈特后转向敌方举盾，陪队友倒退到下个拐角。",
+          "Pick a copy with immediate utility. Copy Reinhardt, face the enemy with your barrier, and escort allies back to the next corner."
+        ],
+        "avoid": [
+          "提前看复制结束时本体在哪，别为攒大走到空地。",
+          "Plan where Echo will reappear before chasing a copied ultimate."
+        ]
+      }
+    ],
+    "review": [
+      "逐次暂停光束起手画面，目标低于半血的比例是多少？",
+      "What fraction of beams started on a target below half health?"
+    ],
+    "drill": [
+      "对训练靶做十轮黏弹接普攻，至少八次确认半血以下再用光束。",
+      "Run ten sticky and Tri-Shot combos. Confirm sub-half health before beaming at least eight times."
+    ],
+    "video": {
+      "title": "回声飞行、光束连招与复制目标",
+      "url": "https://www.youtube.com/watch?v=YOrkMXTTM3g",
+      "author": "BKAir",
+      "watch": [
+        "观察黏弹爆开后血条的变化，再看光束何时起手。",
+        "Watch the health bar after the stickies burst and note when the beam starts."
+      ],
+      "en": "Echo flight, beam combos and Duplicate"
+    }
+  },
+  {
+    "slug": "emre",
+    "focus": [
+      "开镜稳住三连发，弹墙逼人离角",
+      "Steady the burst and bank the grenade"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "敌人横穿远处路口",
+          "A long crossing"
+        ],
+        "act": [
+          "在掩体边先把准星放到路口胸口高度，开镜后跟着敌人横移打完一组三连发。每组结束再做一次小修正。",
+          "Pre-aim chest height from cover. Scope and track through all three rounds, then correct between bursts."
+        ],
+        "avoid": [
+          "别在第一发命中后立刻甩向下一人，后两发还在路上。",
+          "Stay on the target through the last two shots of each burst."
+        ]
+      },
+      {
+        "cue": [
+          "对手退进门框内侧",
+          "An enemy slips inside"
+        ],
+        "act": [
+          "朝门内侧墙投赛博手雷，利用反弹后的短延时，让爆炸落在对手藏身处。退回一步，开镜架他要走的出口。",
+          "Bounce Cyber Frag off the inside wall so the delayed blast reaches the hiding spot. Step back and scope the exit."
+        ],
+        "avoid": [
+          "墙面斜向自己时容易把雷弹回来，先换一个投掷角。",
+          "Change the throwing angle if the wall sends the grenade back toward you."
+        ]
+      },
+      {
+        "cue": [
+          "换血后双方都残",
+          "Both sides are low"
+        ],
+        "act": [
+          "松镜绕到墙后，避开持续伤害，等被动提前启动回血。看到血条开始回升，再从另一侧探头打第一组。",
+          "Unscope and break line of sight to let Altered Vitals trigger. As health begins to return, peek the other side for the next burst."
+        ],
+        "avoid": [
+          "身上还在掉血时别来回露头，先退到队友能接应处。",
+          "If damage is still ticking, retreat toward teammates before peeking."
+        ]
+      }
+    ],
+    "review": [
+      "每次换血后再露头时，被动回血开始了吗，还是又被第一枪打断？",
+      "Had regeneration started before each re-peek, or did the next shot interrupt it?"
+    ],
+    "drill": [
+      "选两个直角门框各练五次弹墙雷，争取七次命中自己看不见的门后目标。",
+      "Bank five grenades at each of two doors. Hit a hidden target seven times total."
+    ],
+    "video": {
+      "title": "新手英雄教学 · 埃姆雷",
+      "url": "https://www.bilibili.com/video/BV1Jm876FEJ6/",
+      "author": "守望先锋",
+      "watch": [
+        "看远距离什么时候开镜，再看手雷落点和后续架枪方向。",
+        "Notice when Emre scopes at range and which exit he covers after the grenade."
+      ],
+      "en": "Emre beginner guide"
+    }
+  },
+  {
+    "slug": "freja",
+    "focus": [
+      "瞄准箭先出手，横移刷新再射",
+      "Fire first, then dash for a fresh bolt"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "敌人正横穿空地",
+          "A target crosses open ground"
+        ],
+        "act": [
+          "从墙边先射一发瞄准箭，观察对方往哪里躲。向侧面的掩体疾冲刷新瞄准，再把第二箭打向落脚处。",
+          "Fire Take Aim from a corner and read the dodge. Quick Dash sideways to cover to refresh Take Aim, then place the next bolt on the new path."
+        ],
+        "avoid": [
+          "本季爆炸不再击退，第二箭按对方真实走位修正。",
+          "The blast no longer knocks targets back. Read their actual movement."
+        ]
+      },
+      {
+        "cue": [
+          "矮墙挡住后排",
+          "A low wall hides the backline"
+        ],
+        "act": [
+          "贴着矮墙用上升气流越过墙沿，看到目标才拉瞄准减缓移动，射完松开，让身体自然落回墙后。",
+          "Use Updraft beside the wall. Slow your momentum with Take Aim only once the target appears, then release and drop behind cover."
+        ],
+        "avoid": [
+          "敌方狙击手正盯墙沿就改从侧面出箭，别原地滞空。",
+          "Use a side angle if a sniper is holding the crest."
+        ]
+      },
+      {
+        "cue": [
+          "敌人挤过门口",
+          "A group crowds the door"
+        ],
+        "act": [
+          "找门中间移动最直的敌人发射流星索，确认周围敌人被拉近，再把爆炸箭送进聚拢处并提醒队友跟伤害。",
+          "Aim Bola Shot at the most predictable enemy in the doorway. Once others are pulled in, fire an explosive bolt and call the group to teammates."
+        ],
+        "avoid": [
+          "流星索没有命中人就重选目标，别朝预想的中心盲射。",
+          "If the bola misses, reacquire a target before firing the next bolt."
+        ]
+      }
+    ],
+    "review": [
+      "每次疾冲前瞄准箭是否已出手，疾冲结束时能否看见第二箭目标？",
+      "Did you fire before dashing, and could you see the target again afterward?"
+    ],
+    "drill": [
+      "左右各练五次先射、横向疾冲、再射，数一数两箭都命中的组数。",
+      "Practice five bolt–dash–bolt sequences per side. Count pairs where both bolts hit."
+    ],
+    "video": {
+      "title": "弗蕾娅从入门到进阶",
+      "url": "https://www.youtube.com/watch?v=Sm3TIFzFyiQ",
+      "author": "Asydix",
+      "watch": [
+        "对比基础与进阶示范，观察疾冲前后准星如何跟住目标。",
+        "Compare the beginner and advanced examples for crosshair placement across a dash."
+      ],
+      "en": "Freja from beginner to advanced"
+    }
+  },
+  {
+    "slug": "genji",
+    "focus": [
+      "爬墙省下影，收掉残血再撤",
+      "Climb in and save Swift Strike for the finish"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "敌方辅助站在高台边",
+          "A support holds the ledge"
+        ],
+        "act": [
+          "从高台盲区爬墙上去，用一轮扇形手里剑打近身。对方交位移才考虑跟进，先看下一次冲刺会停在哪里。",
+          "Climb from below the ledge and open with a close fan of shuriken. If they dash, check where Swift Strike would end before following."
+        ],
+        "avoid": [
+          "目标跳回人群时留在台上，别穿过整排敌人追击。",
+          "Hold the ledge if they retreat into the team."
+        ]
+      },
+      {
+        "cue": [
+          "门边有人举枪瞄你",
+          "A shooter holds your exit"
+        ],
+        "act": [
+          "沿门框试探，看到对手要打出关键射弹再开闪，准星对准想反打的人。侧移回墙后，结束时再探身出镖。",
+          "Peek the jamb. Deflect a committed projectile toward the target under your crosshair. Strafe back to cover and re-peek with shuriken."
+        ],
+        "avoid": [
+          "对方换成光束就立刻退到墙后断视野，别靠闪硬接。",
+          "Break line of sight against beams. Deflect cannot stop them."
+        ]
+      },
+      {
+        "cue": [
+          "队友刚把后排压残",
+          "An ally softens the backline"
+        ],
+        "act": [
+          "先确认对方的保命技能已经交掉，再从侧面拔刀贴近最近的残血。击杀后看影是否刷新，优先找安全落点。",
+          "Check for defensive cooldowns before drawing Blade near the weakest enemy. After an elimination, check the dash reset and find a safe landing."
+        ],
+        "avoid": [
+          "第一刀没收掉就看退路，别按必定刷新来安排连招。",
+          "Plan an exit if the first slash fails to secure a reset."
+        ]
+      }
+    ],
+    "review": [
+      "把每次影的终点定格，有几次不靠击杀刷新也能走到掩体？",
+      "At each dash endpoint, could you reach cover without an elimination reset?"
+    ],
+    "drill": [
+      "选五次高台接敌，至少四次用爬墙到位并保留影到第一轮手里剑之后。",
+      "Approach five ledges. Climb and keep Swift Strike through the opening volley four times."
+    ],
+    "video": {
+      "title": "源氏进场时机与拔刀决策",
+      "url": "https://www.youtube.com/watch?v=7CX53XKh2Kw",
+      "author": "BKAir",
+      "watch": [
+        "看第一目标怎么选，击杀后先转头找谁。",
+        "Watch the choice of first target and where Genji turns after an elimination."
+      ],
+      "en": "Genji engagements and Dragonblade"
+    }
+  },
+  {
+    "slug": "hanzo",
+    "focus": [
+      "声波探转角，预瞄第二个身位",
+      "Scout the bend and lead the crossing"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "看不清门后的队形",
+          "A blind doorway"
+        ],
+        "act": [
+          "将音波箭钉在门内侧墙面，观察轮廓是贴门停下还是继续横走。站在门外蓄力，把箭送到下一步的位置。",
+          "Stick Sonic Arrow just inside the door. Read whether the outline stops or keeps moving, then lead the crossing from cover."
+        ],
+        "avoid": [
+          "敌人已经停下就别按原速度预判，等重新起步。",
+          "If the outline stops, wait for movement before leading again."
+        ]
+      },
+      {
+        "cue": [
+          "敌人拐进短走廊",
+          "An enemy takes a short hall"
+        ],
+        "act": [
+          "先看走廊对墙的角度，开岚向对墙打一箭，让反弹路径穿过藏身处。听到命中反馈再沿同一角度补射。",
+          "Check the far wall. Bank one Storm Arrow through the hidden angle, then repeat the line if you get a hit marker."
+        ],
+        "avoid": [
+          "墙面凹凸会改变反弹方向，没反馈就改守出口。",
+          "Uneven walls can spoil the bounce. Hold the exit if the bank misses."
+        ]
+      },
+      {
+        "cue": [
+          "车边双方正在拉扯",
+          "Both teams fight around the cart"
+        ],
+        "act": [
+          "从侧巷沿车道纵向放龙，让它顺着对方回撤的长街前进。随后爬上旁边的窗台，架住敌人横向避让的缺口。",
+          "Send Dragonstrike lengthwise down the retreat lane from a side alley. Climb to a window and cover the gap enemies cross to escape."
+        ],
+        "avoid": [
+          "敌人已有宽阔侧路时先等队友封住一边再放龙。",
+          "Wait for allies to close one side if the enemy has a wide exit."
+        ]
+      }
+    ],
+    "review": [
+      "音波箭照出横移后，你的下一箭射在敌人身后、身上还是前方？",
+      "After Sonic Arrow reveals movement, does the next arrow land behind, on, or ahead of the target?"
+    ],
+    "drill": [
+      "找一处门框向横移靶射十支蓄力箭，分别记录打早和打晚的次数。",
+      "Shoot ten charged arrows at a moving target through a doorway. Tally early and late releases."
+    ],
+    "video": {
+      "title": "半藏音波箭、岚与预瞄技巧",
+      "url": "https://www.youtube.com/watch?v=iKfHmYcI8eI",
+      "author": "Arrge",
+      "watch": [
+        "先看音波箭选哪面墙，再看岚的第一发从哪里反弹。",
+        "Compare the wall used for Sonic Arrow with the bank chosen for the first Storm Arrow."
+      ],
+      "en": "Hanzo scouting, Storm Arrows and aim"
+    }
+  },
+  {
+    "slug": "junkrat",
+    "focus": [
+      "榴弹弹墙封路，地雷留作退路",
+      "Bank grenades and keep a mine for escape"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "狭道尽头有人架枪",
+          "A shooter holds a choke"
+        ],
+        "act": [
+          "藏在门框后找对面的平墙，打一颗榴弹看反弹落点。略调高度，让第二颗落到对方躲第一颗时要走的位置。",
+          "From behind the jamb, test a flat wall with one grenade. Adjust the height to land the next where the defender dodges."
+        ],
+        "avoid": [
+          "本季榴弹击退减弱，别靠第一发把人推到预设点。",
+          "Frag knockback is weaker this season. Follow the dodge manually."
+        ]
+      },
+      {
+        "cue": [
+          "侧翼经常摸到身后",
+          "Flankers keep appearing"
+        ],
+        "act": [
+          "把夹子放在侧梯最后一级的背面，自己站到看得见夹子的位置。听见触发就转身补榴弹，留地雷拉开距离。",
+          "Hide Steel Trap behind the top stair and keep the landing in view. Turn on the trigger sound, fire a grenade, and save a mine to disengage."
+        ],
+        "avoid": [
+          "夹子离你太远时队友也难补枪，换到有人照看的过道。",
+          "Move a distant trap to a lane someone can actually cover."
+        ]
+      },
+      {
+        "cue": [
+          "敌人都在看正门",
+          "Enemies watch the main door"
+        ],
+        "act": [
+          "先把本体藏在侧房深处，再从另一扇门送出轮胎。沿外墙爬上窗沿，从上方接近正忙着交火的目标。",
+          "Hide in a side room. Drive RIP-Tire out a different door, climb the outside wall, and approach a distracted target from above."
+        ],
+        "avoid": [
+          "听见身边有敌人就先清侧房，别把本体留给绕后者。",
+          "Clear nearby flankers before leaving your body unattended."
+        ]
+      }
+    ],
+    "review": [
+      "夹子每次触发后，有几次你或队友能立即看见被夹的人？",
+      "On how many trap triggers did you or a teammate have a shot?"
+    ],
+    "drill": [
+      "同一扇门练十次隔墙反弹，目标七次命中门后靶且不露出身体。",
+      "Try ten banks through one doorway. Hit the hidden target seven times without peeking."
+    ],
+    "video": {
+      "title": "狂鼠基础讲解与录像复盘",
+      "url": "https://www.bilibili.com/video/BV1TRuozLEqB/",
+      "author": "凸包里的毛线",
+      "watch": [
+        "在录像复盘部分，留意地雷是用于补伤害还是撤回高台。",
+        "During the replay section, track mines spent on damage versus returning to high ground."
+      ],
+      "en": "Junkrat fundamentals and replay review"
+    }
+  },
+  {
+    "slug": "mei",
+    "focus": [
+      "冰墙落在身后，把先头切出来",
+      "Wall behind the lead enemy to isolate them"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "重装先穿过门框",
+          "The tank crosses first"
+        ],
+        "act": [
+          "等敌方重装双脚过门、辅助还在另一侧时，把冰墙横放在两者之间。报出被隔开的人，贴近喷射减速。",
+          "Wait for the tank to cross while supports are still outside. Wall between them, call the isolated target, and close in with the slowing spray."
+        ],
+        "avoid": [
+          "墙挡住己方补枪或救援路线时，尽快主动拆墙。",
+          "Drop the wall early if it blocks allied fire or rescue."
+        ]
+      },
+      {
+        "cue": [
+          "被多人追到角落",
+          "Several enemies corner you"
+        ],
+        "act": [
+          "先贴到能挡住一侧来火的墙边再开急冻，回血时转动视角找队友。等敌人转火，提前解冻沿墙撤回。",
+          "Reach a wall that blocks one angle before Cryo-Freeze. Scan for allies while healing and exit early when enemies switch targets."
+        ],
+        "avoid": [
+          "空地解冻后容易被包围，留冰墙封住追兵的一侧。",
+          "If caught in the open, keep Ice Wall to seal one side on exit."
+        ]
+      },
+      {
+        "cue": [
+          "加时敌人挤在车边",
+          "Overtime on the cart"
+        ],
+        "act": [
+          "从车侧把暴雪投向敌人必须站的那一边，再用冰墙堵住最近的安全出口，自己架冰锥瞄准逃离范围的人。",
+          "Cast Blizzard on the contested side of the cart. Wall the safest exit and aim icicles at enemies leaving the field."
+        ],
+        "avoid": [
+          "有拦截射弹的技能正对你时，先等它结束再出手。",
+          "Wait out projectile denial before throwing the drone."
+        ]
+      }
+    ],
+    "review": [
+      "每堵冰墙升起后，哪边有更多队友能立刻打到被隔开的人？",
+      "Which team had more players with a shot on the isolated target when the wall rose?"
+    ],
+    "drill": [
+      "复看五堵门口冰墙，统计几次切断敌方治疗且没有挡住己方主枪线。",
+      "Review five doorway walls. Count those cutting enemy healing while keeping allied shots clear."
+    ],
+    "video": {
+      "title": "Backbone 的小美控场与冰墙教学",
+      "url": "https://www.youtube.com/watch?v=4N21tt1XCH8",
+      "author": "Spilo",
+      "watch": [
+        "重点看墙升起前后，敌方辅助和己方输出各能看见谁。",
+        "Watch what enemy supports and allied damage players can see before and after each wall."
+      ],
+      "en": "Backbone on Mei walls and space"
+    }
+  },
+  {
+    "slug": "pharah",
+    "focus": [
+      "起飞先找落脚点，贴墙打火箭",
+      "Pick a landing before taking off"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "目标靠着矮墙",
+          "An enemy hugs a low wall"
+        ],
+        "act": [
+          "沿楼体背面用推进背包升到屋檐，刚看见敌人脚下就朝墙根发射火箭。松开悬浮，让身体降回屋檐背面。",
+          "Rise behind a building with Jump Jet. As their feet appear, rocket the base of the wall. Release hover to drop behind the roof."
+        ],
+        "avoid": [
+          "敌人离墙横移后改瞄前方地面，别把火箭继续送进墙。",
+          "If they move off the wall, lead the shot along the floor."
+        ]
+      },
+      {
+        "cue": [
+          "燃料见底仍被追枪",
+          "Low fuel under fire"
+        ],
+        "act": [
+          "起飞前挑好能站人的阳台。燃料见底时用疾冲背包横移进阳台，真正落地恢复燃料，再从另一侧起飞。",
+          "Choose a walkable balcony before takeoff. Jet Dash sideways to land there as fuel runs low. Refuel on the ground and rise from the other edge."
+        ],
+        "avoid": [
+          "空中松开悬浮也不会补充燃料，别在斜屋顶上等待。",
+          "Fuel only regenerates on the ground. Avoid waiting on a sliding roof."
+        ]
+      },
+      {
+        "cue": [
+          "高台敌人背靠边缘",
+          "A defender backs up to a ledge"
+        ],
+        "act": [
+          "先瞄好平台下方的落地区域，向敌人靠平台内侧的地面发射震荡冲击，把人推下高台，再朝落点补火箭。",
+          "Check the landing zone. Fire Concussive Blast on the platform side of the defender to push them off, then rocket the landing."
+        ],
+        "avoid": [
+          "队友已包围目标时别把人推离火力，改封他退路。",
+          "Avoid pushing a surrounded enemy out of allied fire."
+        ]
+      }
+    ],
+    "review": [
+      "每次燃料用完时，最近的可站立平台在哪，疾冲还能到吗？",
+      "When fuel ran out, which surface could you land on with Jet Dash?"
+    ],
+    "drill": [
+      "在同一段街区练五次起飞、打一轮、横移落地，至少四次落在预定阳台。",
+      "Practice five launch, volley, and dash sequences on one street. Land on your chosen balcony four times."
+    ],
+    "video": {
+      "title": "法老之鹰技能与排位实战",
+      "url": "https://www.youtube.com/watch?v=f6BNAfjGRVs",
+      "author": "Joacocho",
+      "watch": [
+        "实战段跟着看起飞前的落脚点和落地补燃料的时机。",
+        "Follow the ranked example for landing choices and refueling between flights."
+      ],
+      "en": "Pharah abilities and ranked play"
+    }
+  },
+  {
+    "slug": "reaper",
+    "focus": [
+      "暗影步进侧房，幽灵形态撤出",
+      "Teleport into cover and Wraith out"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "敌人盯住主路",
+          "The main lane is watched"
+        ],
+        "act": [
+          "把暗影步落点选在侧房的实墙后，听到正面开火再走出门。贴近第一名背对你的敌人，用霰弹枪打躯干。",
+          "Shadow Step behind a side-room wall. Walk out as the main fight starts, close on an exposed back, and aim center mass."
+        ],
+        "avoid": [
+          "看得见你的落点就可能提前架枪，别传到门口正中。",
+          "Avoid telegraphing a landing in the middle of a doorway."
+        ]
+      },
+      {
+        "cue": [
+          "目标刚脱离近距离",
+          "The target opens a gap"
+        ],
+        "act": [
+          "敌人刚交位移拉开时，靠拐角用副射击补一发中距离伤害，利用射后间隔缩回，再决定是否绕近。",
+          "When they dash away, take one midrange Dire Triggers shot from a corner. Duck back during recovery before choosing whether to close again."
+        ],
+        "avoid": [
+          "本季即使选了相关威能，换弹也不会刷新副射击。",
+          "Reloading no longer refreshes Dire Triggers, even with Trigger Finger."
+        ]
+      },
+      {
+        "cue": [
+          "两人同时转火你",
+          "Two enemies turn on you"
+        ],
+        "act": [
+          "血量还能撑住第一轮时就朝队友方向开幽灵形态，斜着穿过门口切断视野。确认身后没有追兵再结束。",
+          "Use Wraith Form toward teammates before the second volley lands. Cross the doorway diagonally to break sight and check for pursuit before exiting."
+        ],
+        "avoid": [
+          "幽灵形态下不能开枪，别为追残血把撤退技能交掉。",
+          "You cannot shoot in Wraith. Keep it available for the exit."
+        ]
+      }
+    ],
+    "review": [
+      "暗影步落地后的第一枪打出时，有几名敌人已把枪口转向你？",
+      "How many enemies were already facing you when you fired after Shadow Step?"
+    ],
+    "drill": [
+      "选五次传送，争取四次落在墙后，并在幽灵形态结束前回到队友视野。",
+      "Test five teleports. Land out of sight and Wraith back into allied view on four."
+    ],
+    "video": {
+      "title": "死神对位拆解",
+      "url": "https://www.youtube.com/watch?v=qwJ4z0TKsME",
+      "author": "ChoiceOW",
+      "watch": [
+        "挑最难打的一个对位，看对手交出哪个技能后死神才贴近。",
+        "Pick a tough matchup and identify which enemy cooldown lets Reaper close in."
+      ],
+      "en": "Reaper matchup guide"
+    }
+  },
+  {
+    "slug": "shion",
+    "focus": [
+      "摩托送进门，自己留在门侧",
+      "Send the bike through and stay by the door"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "对手堵在直走廊",
+          "A straight hall is blocked"
+        ],
+        "act": [
+          "在拐角后启动纵情狂飙，对正走廊后再次激活跳车，把摩托送进门里。自己落到门侧，用双枪追打躲车的人。",
+          "Start Joyride around a corner. Line up the hall, dismount to launch the bike through, and fire from beside the door as opponents dodge."
+        ],
+        "avoid": [
+          "本季摩托爆炸击退减弱，第二轮跟枪按实际走位修正。",
+          "Joyride knocks enemies back less now. Track the actual dodge."
+        ]
+      },
+      {
+        "cue": [
+          "目标只露半个身位",
+          "Only a narrow target shows"
+        ],
+        "act": [
+          "藏在门框后长按交叉枪决，等弹道收紧后探头齐射，接牙罗双枪。目标若已贴到面前，就利用宽散布抢先出手。",
+          "Hold Execution in cover to tighten the spread. Peek, release, and follow with Kira Pistols. Fire the wider volley early at point-blank range."
+        ],
+        "avoid": [
+          "对方已经冲到面前时，继续蓄力容易错过出手机会。",
+          "Avoid holding the charge through a close rush."
+        ]
+      },
+      {
+        "cue": [
+          "对方抬枪准备反打",
+          "A countershot is coming"
+        ],
+        "act": [
+          "在对方即将打出爆发时斜向机动闪避，借短暂过量生命值换到车侧。绕车身露出另一边，继续用双枪跟枪。",
+          "Evade diagonally as the burst comes in. Use the brief overhealth to reach the cart and resume tracking from the opposite edge."
+        ],
+        "avoid": [
+          "闪避提供额外血量但仍会受伤，别直冲第二条枪线。",
+          "Evade grants overhealth. You still take damage from crossfire."
+        ]
+      }
+    ],
+    "review": [
+      "跳车落地时暂停，有几次你和摩托同时冲到了敌人正面？",
+      "How often did you land directly in enemy fire alongside your launched bike?"
+    ],
+    "drill": [
+      "找一段直廊练十次跳车，至少八次让摩托穿门而自己停在墙侧。",
+      "Try ten dismounts in a straight hall. Send the bike through and land by cover eight times."
+    ],
+    "video": {
+      "title": "死怨双枪与机动入门",
+      "url": "https://www.youtube.com/watch?v=PyhTdXLDlQ8",
+      "author": "Mykho",
+      "watch": [
+        "看双枪开火距离，以及跳车后与队友之间隔着几堵墙。",
+        "Check pistol range and how many walls separate Shion from help after dismounting."
+      ],
+      "en": "Shion pistols and mobility"
+    }
+  },
+  {
+    "slug": "sierra",
+    "focus": [
+      "先放撤退锚点，再追踪开火",
+      "Set an escape anchor before tracking"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "高台边有落脚处",
+          "A ledge is within reach"
+        ],
+        "act": [
+          "开枪前把锚点无人机送往身侧高台，再从低处露头。对面开始压近时二次激活，借抓钩回高台继续射击。",
+          "Send Anchor Drone toward a side ledge before peeking low. Reactivate as enemies close in and resume firing from above."
+        ],
+        "avoid": [
+          "先看无人机位置和抓钩路径，别把自己拉到墙外空地。",
+          "Check the drone and grapple path before committing to the pull."
+        ]
+      },
+      {
+        "cue": [
+          "敌人正横穿长街",
+          "An enemy crosses a long street"
+        ],
+        "act": [
+          "先对离掩体最远的人打追踪弹，确认标记后持续开火，边横移边留出射击通道，利用螺旋步枪逐渐收紧的弹道。",
+          "Mark the enemy farthest from cover. Confirm Tracking Shot, then strafe to keep the lane open as sustained fire tightens the spiral."
+        ],
+        "avoid": [
+          "标记目标已经绕到实墙后就停火，别对着墙耗弹。",
+          "Stop firing once solid cover cuts off the marked target."
+        ]
+      },
+      {
+        "cue": [
+          "对手贴墙守门",
+          "An enemy holds the jamb"
+        ],
+        "act": [
+          "让震地手雷打在门口靠敌人的地形上，观察冲击波扫向哪边。准星放在门的另一侧，接住对手躲避的横移。",
+          "Hit terrain beside the defender with Tremor Charge. Read the shockwave and hold the opposite edge for the sidestep."
+        ],
+        "avoid": [
+          "别把手雷当作追踪弹瞄人，关键是先找合适的碰撞面。",
+          "Choose the surface that will send the wave toward the target."
+        ]
+      }
+    ],
+    "review": [
+      "看每次追踪弹命中的瞬间，目标离最近的实墙还有几步？",
+      "On each Tracking Shot hit, how many steps separate the target from hard cover?"
+    ],
+    "drill": [
+      "连续五次先放锚点再探头，至少四次在敌人压近时抓回预定高台。",
+      "Place an anchor before five peeks. Grapple back to the planned ledge under pressure four times."
+    ],
+    "video": {
+      "title": "新手英雄教学 · 西拉",
+      "url": "https://www.bilibili.com/video/BV1Cz876eEg8/",
+      "author": "守望先锋",
+      "watch": [
+        "看持续射击时弹道如何收紧，再看无人机两次激活之间做了什么。",
+        "Watch the spiral tighten and identify what happens between the two drone inputs."
+      ],
+      "en": "Sierra beginner guide"
+    }
+  },
+  {
+    "slug": "sojourn",
+    "focus": [
+      "主射攒能量，副射找侧身",
+      "Build charge up front and rail the flank"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "后排从重装身边探头",
+          "A support peeks past the tank"
+        ],
+        "act": [
+          "用主射击跟住前排攒能量，余光看后排常走的门缝。看见对方探头就把准星移过去，等准星停稳再用副射击。",
+          "Track the front line to charge Railgun while watching a backline gap. Move the crosshair to the peek and settle before firing the rail."
+        ],
+        "avoid": [
+          "门缝一直没人就把能量用于眼前能收掉的目标。",
+          "If nobody peeks, spend the charge on a visible finish."
+        ]
+      },
+      {
+        "cue": [
+          "对手正在退向拐角",
+          "An enemy retreats to a bend"
+        ],
+        "act": [
+          "把干扰弹打在对方退路的内侧墙脚，让伤害范围覆盖最近的安全路线。自己瞄住外侧，等他绕开范围时开炮。",
+          "Place Disruptor Shot at the inside corner of the retreat. Aim the rail at the outside route to catch the detour."
+        ],
+        "avoid": [
+          "干扰弹靠区域伤害逼走位，别预设对手一定会减速。",
+          "Disruptor Shot pressures movement through damage. Track at normal speed."
+        ]
+      },
+      {
+        "cue": [
+          "侧面有人跳你",
+          "A diver lands beside you"
+        ],
+        "act": [
+          "先沿地面机动滑铲到车后。如果侧面阳台安全，再在滑铲途中起跳登台，从上方重新瞄准追击者。",
+          "Slide toward the back of the cart. If the side balcony is safe, jump during the slide to take it and reacquire the diver from above."
+        ],
+        "avoid": [
+          "头顶有长枪架着时留在地面，别习惯性滑铲接高跳。",
+          "Stay low if a sniper holds the air above the cart."
+        ]
+      }
+    ],
+    "review": [
+      "每次副射击打向前排时，画面里还有没有能直接看见的低血量目标？",
+      "When you railed the front line, was a low-health target also visible?"
+    ],
+    "drill": [
+      "对两个训练靶做十次主射攒能换靶开炮，记录换靶后首发命中数。",
+      "Build charge on one bot and rail another ten times. Count first-shot hits after switching."
+    ],
+    "video": {
+      "title": "索杰恩站位、充能与目标选择",
+      "url": "https://www.youtube.com/watch?v=FTp2_zvSII8",
+      "author": "BKAir",
+      "watch": [
+        "看什么时候停止对前排跟枪，把准星交给后排。",
+        "Notice when Sojourn stops tracking the tank and moves the rail to a new target."
+      ],
+      "en": "Sojourn positioning, charge and targeting"
+    }
+  },
+  {
+    "slug": "soldier-76",
+    "focus": [
+      "打完一梭就跑到下个射角",
+      "Sprint to a fresh angle between magazines"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "正面火力都在打盾",
+          "Both teams fire down main"
+        ],
+        "act": [
+          "沿侧楼梯疾跑到能看见盾后的位置，贴门框打完第一轮。对手转身时边换弹边疾跑，转去相邻窗户再探头。",
+          "Sprint up side stairs to see past the shield. Fire from a doorway. When enemies turn, reload while sprinting to the next window."
+        ],
+        "avoid": [
+          "侧路太深看不到队友就缩短路线，别跑完整张地图。",
+          "Shorten the route if the flank takes you out of allied sight."
+        ]
+      },
+      {
+        "cue": [
+          "对手跳下平台",
+          "An enemy drops from a ledge"
+        ],
+        "act": [
+          "先用脉冲步枪跟住下落轨迹，瞄准他即将落地的位置发射螺旋飞弹，趁对方还没拐进门里再补一轮。",
+          "Track the fall with the rifle, send Helix Rockets to the landing, and follow with a burst before the target reaches the door."
+        ],
+        "avoid": [
+          "对方还有空中位移时先等转向，别急着猜落点。",
+          "Wait for an aerial dodge before committing the rockets."
+        ]
+      },
+      {
+        "cue": [
+          "侧角被两人回头压制",
+          "Two players challenge your angle"
+        ],
+        "act": [
+          "退半步把生物力场放在墙后，让治疗范围刚好覆盖探头位。沿墙边打边退，队友经过也能一起恢复。",
+          "Step back and place Biotic Field behind the wall with its edge covering the peek. Strafe along the wall so passing allies can heal too."
+        ],
+        "avoid": [
+          "对面冲到墙角时直接疾跑撤离，别为了吃满治疗站死。",
+          "Sprint out if enemies reach the corner, even if the field is still active."
+        ]
+      }
+    ],
+    "review": [
+      "敌人第一次转向你之后，你花了多久才从另一个角度重新开火？",
+      "How long after drawing attention did you reopen fire from a different angle?"
+    ],
+    "drill": [
+      "一局选五次换弹，练习疾跑换窗，至少三次从新角度打出下一轮。",
+      "Use five reloads to sprint between windows. Reopen fire from a fresh angle at least three times."
+    ],
+    "video": {
+      "title": "士兵：76 的交火距离与站位",
+      "url": "https://www.youtube.com/watch?v=15WbRB38oP4",
+      "author": "Spilo",
+      "watch": [
+        "看选定射程后，离下一个能打到同一目标的窗口还有多远。",
+        "Check the chosen range and the distance to another window covering the same target."
+      ],
+      "en": "Soldier: 76 range and positioning"
+    }
+  },
+  {
+    "slug": "symmetra",
+    "focus": [
+      "先选安全出口，再带队穿门",
+      "Choose a safe exit before teleporting"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "队友卡在狭口",
+          "Teammates stall at a choke"
+        ],
+        "act": [
+          "先标记侧台出口，等队友靠近再把传送面板入口放在墙后。自己先过去确认落点，报出出口旁最近的掩体。",
+          "Ping the side ledge, gather allies, and place the entrance behind cover. Go first and call the nearest safe wall at the exit."
+        ],
+        "avoid": [
+          "出口正对敌方枪口就换到平台内侧，别把全队送到边缘。",
+          "Move the exit inward if enemies are watching the lip of the ledge."
+        ]
+      },
+      {
+        "cue": [
+          "门后经常有人绕侧",
+          "A flank keeps opening"
+        ],
+        "act": [
+          "在门内侧上沿和转角两面分开放哨戒炮，让进门的人必须回头处理。自己守在能看见减速目标的位置补伤害。",
+          "Split sentries across the inside lintel and side walls. Force entrants to turn and keep the slowed target in your own line of fire."
+        ],
+        "avoid": [
+          "炮台全贴在一起容易被一次范围伤害同时清掉。",
+          "Separate the turrets so a single blast cannot clear them all."
+        ]
+      },
+      {
+        "cue": [
+          "敌人从两侧射向据点",
+          "Crossfire covers the point"
+        ],
+        "act": [
+          "旋转光子屏障，让长墙斜穿据点，切掉其中一侧枪线。贴屏障边缘左右换边，用持续光束压住近身者。",
+          "Angle Photon Barrier through the objective to cut off one firing lane. Weave across it and build beam damage on a nearby enemy."
+        ],
+        "avoid": [
+          "敌人能直接走过屏障，近身威胁还在时要留出后路。",
+          "Enemies can walk through the barrier. Keep an exit against close threats."
+        ]
+      }
+    ],
+    "review": [
+      "每次传送面板建好时，队友离入口几步，出口又有几人架枪？",
+      "How far were teammates from the entrance, and how many enemies watched the exit?"
+    ],
+    "drill": [
+      "自定义选三处高台，各放两次传送面板，保证六次出口旁都有可退的墙。",
+      "Place two teleporters on each of three ledges. Aim for a usable wall beside all six exits."
+    ],
+    "video": {
+      "title": "秩序之光传送面板教学",
+      "url": "https://www.bilibili.com/video/BV1fXPfzdExB/",
+      "author": "驼叽咪",
+      "watch": [
+        "分别看入口能否在掩体后使用，出口能否一步退回墙边。",
+        "Check whether allies can enter from cover and reach a wall in one step at the exit."
+      ],
+      "en": "Symmetra Teleporter setups"
+    }
+  },
+  {
+    "slug": "torbjorn",
+    "focus": [
+      "炮台盯侧门，自己守住交叉口",
+      "Cover the side door with a turret and hold the crossing"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "侧翼绕到辅助身后",
+          "Flankers reach your supports"
+        ],
+        "act": [
+          "把炮台放在主路看不到、却能看见侧门的斜角。自己站到另一侧，听见炮台开火就朝同一目标补铆钉。",
+          "Hide the turret from main while keeping the side door in view. Hold the other angle and add rivets as soon as it opens fire."
+        ],
+        "avoid": [
+          "修炮台需要走进主路时就让它掉，下一轮换点重建。",
+          "Let the turret go if repairing it would expose you to main."
+        ]
+      },
+      {
+        "cue": [
+          "敌人跳到脚边",
+          "A diver lands close"
+        ],
+        "act": [
+          "等对手落地再开热力过载，利用额外生命值贴掩体横移，近处用副射击打躯干，拉开后换单发铆钉。",
+          "Pop Overload as the diver lands. Strafe near cover with the extra health, use secondary fire up close, and return to rivets as distance opens."
+        ],
+        "avoid": [
+          "还没接敌就过载赶路，真被切入时容易失去保命手段。",
+          "Save Overload for contact if a dive is likely."
+        ]
+      },
+      {
+        "cue": [
+          "加时有人轮流踩点",
+          "Enemies take turns contesting"
+        ],
+        "act": [
+          "先把熔火核心铺在车边必踩的位置，再把剩余熔浆分给两个入口。把准星留在对手绕开熔浆的窄缝。",
+          "Cover the contest spot beside the cart first. Spread the remaining pools across two entrances and hold the narrow route around them."
+        ],
+        "avoid": [
+          "别把所有熔浆叠在车底，留意实际能走到的地面。",
+          "Spread pools across walkable ground on both sides of the cart."
+        ]
+      }
+    ],
+    "review": [
+      "炮台第一次开火时，你自己能否看见并立即打到同一个目标？",
+      "When the turret first fired, could you immediately shoot the same target?"
+    ],
+    "drill": [
+      "一张图试三个炮台位置，各看两次首次开火，统计能同步补枪的次数。",
+      "Try three turret positions. Check two first contacts at each and count immediate follow-up shots."
+    ],
+    "video": {
+      "title": "托比昂基础讲解",
+      "url": "https://www.bilibili.com/video/BV1gbfbYXE6i/",
+      "author": "凸包里的毛线",
+      "watch": [
+        "观察炮台第一眼能看见谁，托比昂站在哪里接枪。",
+        "Check the turret’s first sightline and where Torbjörn stands to follow up."
+      ],
+      "en": "Torbjörn fundamentals"
+    }
+  },
+  {
+    "slug": "tracer",
+    "focus": [
+      "走到侧翼等开团，闪现留给交火",
+      "Walk to the flank and Blink in the fight"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "你比正面队友先到",
+          "You arrive before the team"
+        ],
+        "act": [
+          "沿墙步行摸到侧门，听见队友第一轮交火再探出打后排。对方转头瞄你时才横向闪现，贴下一块掩体换弹。",
+          "Walk to the side door. Open on the backline as the front lines clash. Blink across the return fire and reload at the next piece of cover."
+        ],
+        "avoid": [
+          "正面还在集结时先忍住，第一枪太早会引来全队。",
+          "Wait if teammates are still gathering. An early shot can draw everyone."
+        ]
+      },
+      {
+        "cue": [
+          "刚从安全角落出发",
+          "You leave a safe corner"
+        ],
+        "act": [
+          "进场前记住身后的墙角，贴近打一轮后看血量。需要闪回就趁回溯位置还在墙后按下，落地先辨认方向。",
+          "Remember your starting corner. Fire a close volley and check health. Recall while the return point is still safe, then reorient before firing."
+        ],
+        "avoid": [
+          "在敌群里绕得太久，闪回也可能把你送回敌群。",
+          "Stay in the crowd too long and Recall may put you back inside it."
+        ]
+      },
+      {
+        "cue": [
+          "辅助交掉保命位移",
+          "A support spends their escape"
+        ],
+        "act": [
+          "先看对手落地后的走向，从侧面闪到他要经过的位置。准星对准躯干扔脉冲炸弹，马上闪离爆炸范围。",
+          "Read the landing and Blink across the target’s path. Aim Pulse Bomb at the torso and Blink clear of the blast."
+        ],
+        "avoid": [
+          "对手还有净化或无敌支援时，先用双枪逼出再贴。",
+          "Pressure with pistols first if a cleanse or immunity is available."
+        ]
+      }
+    ],
+    "review": [
+      "第一枪打出时正面开战了吗，手里还剩几次闪现？",
+      "Had the front line engaged when you first fired, and how many Blinks remained?"
+    ],
+    "drill": [
+      "连续看五次侧翼第一枪，争取四次在队友交火后开枪且还留两次闪现。",
+      "Review five flank openers. Start four after allies engage with at least two Blinks ready."
+    ],
+    "video": {
+      "title": "猎空侧翼站位与进场时机",
+      "url": "https://www.youtube.com/watch?v=nYH1ZtXkkOI",
+      "author": "BKAir",
+      "watch": [
+        "留意第一枪前队友在哪里，第一段闪现用来躲了什么。",
+        "Find the allies before the opening shot and identify what the first Blink avoids."
+      ],
+      "en": "Tracer positioning and timing"
+    }
+  },
+  {
+    "slug": "vendetta",
+    "focus": [
+      "飞剑抢侧台，留疾步接劈斩",
+      "Take a ledge with the sword and save the dash"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "敌人占住侧面阳台",
+          "A defender owns the balcony"
+        ],
+        "act": [
+          "从侧下方瞄准阳台内沿打出飞空斩击，跟剑落到靠墙的一边。看清敌人和出口，再决定旋风疾步追人还是回撤。",
+          "Aim Soaring Slice at the inner balcony edge and follow the blade toward cover. Check the defender and exit before spending Whirlwind Dash."
+        ],
+        "avoid": [
+          "剑落在多人中间时先找退路，别再往纵深追加位移。",
+          "If the blade lands in a group, dash out before committing deeper."
+        ]
+      },
+      {
+        "cue": [
+          "对手横移躲开横斩",
+          "An enemy sidesteps a swing"
+        ],
+        "act": [
+          "连击前段跟着对手脚步横移，观察他往哪边退。最后竖劈前把准星收回躯干中线，用脚步对齐狭窄的攻击路径。",
+          "Mirror the target during the opening swings. Read the retreat and center the final overhead slash with both movement and aim."
+        ],
+        "avoid": [
+          "对手已经离开剑距就停追，别为打完连击冲出掩体。",
+          "Break off if they leave sword range and chasing would expose you."
+        ]
+      },
+      {
+        "cue": [
+          "拐角前有一轮集火",
+          "Burst fire holds the bend"
+        ],
+        "act": [
+          "面朝主要来火方向举剑招架，借减伤退到拐角。看剩余能量，足够时从招架姿态发出锋锐剑气再缩回。",
+          "Face the main burst in Warding Stance and step back to the corner. Check energy before firing Projected Edge from the stance."
+        ],
+        "avoid": [
+          "格挡和剑气都消耗能量，被两面夹击时优先切断一侧。",
+          "Both actions cost energy. Break one sightline first under crossfire."
+        ]
+      }
+    ],
+    "review": [
+      "飞空斩击落地的一刻，旋风疾步还在吗，能往哪条路撤？",
+      "When Soaring Slice landed, was Whirlwind Dash ready and which exit could it reach?"
+    ],
+    "drill": [
+      "对横移靶练十轮连击，只记录最后竖劈，争取命中七次。",
+      "Practice ten combos against a strafing bot. Count only the overhead strike and aim for seven hits."
+    ],
+    "video": {
+      "title": "斩仇机制、连招与对位",
+      "url": "https://www.youtube.com/watch?v=Wr4jQtlSAiM",
+      "author": "Aero",
+      "watch": [
+        "看接近目标时先用哪段位移，竖劈前准星怎样调整。",
+        "Watch the first gap closer and the aim adjustment before the overhead slash."
+      ],
+      "en": "Vendetta mechanics and combos"
+    }
+  },
+  {
+    "slug": "venture",
+    "focus": [
+      "钻地绕过正面，突刺改变落点",
+      "Burrow past the front and redirect with Drill Dash"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "门口火力太密",
+          "A doorway is under heavy fire"
+        ],
+        "act": [
+          "先在门外实墙后钻地，确认进入地下再过门。绕到目标身侧，观察退路，蓄力出土时把人和退路一起纳入视野。",
+          "Burrow behind cover and wait until underground before crossing. Emerge beside the target with both them and your exit in view."
+        ],
+        "avoid": [
+          "钻地起手仍可能挨打，残血时别站在门中央启动。",
+          "Start behind cover. The Burrow windup leaves you vulnerable."
+        ]
+      },
+      {
+        "cue": [
+          "敌人贴着出口等你",
+          "A defender watches your exit"
+        ],
+        "act": [
+          "在地下先往出口方向走，等对方跟过来，再用钻头突刺横向转到另一侧。借地下加快的冷却恢复，重新选出土点。",
+          "Bait the defender toward one exit, then Drill Dash sideways underground. Use the faster cooldown recovery to choose a new emergence point."
+        ],
+        "avoid": [
+          "出土前看突刺是否真的转好，别预设一定能立刻再冲。",
+          "Check the actual cooldown before relying on another dash."
+        ]
+      },
+      {
+        "cue": [
+          "敌人沿走廊后撤",
+          "Enemies fall back down a hall"
+        ],
+        "act": [
+          "敌人还没退进门时用钻头突刺把人推向侧墙，拉开身位。再沿走廊释放地壳震击，跟着横移路线修正。",
+          "Use Drill Dash to push the retreating enemy against a side wall before they reach the door. Step back and send Tectonic Shock along their escape route."
+        ],
+        "avoid": [
+          "本季普攻爆炸不再击退，需要推人时用钻头突刺。",
+          "Primary explosions no longer displace enemies. Use Drill Dash for a push."
+        ]
+      }
+    ],
+    "review": [
+      "每次出土画面里能看到几个敌人，钻头突刺还差多久可用？",
+      "How many enemies were visible at each emergence and how long until Drill Dash was ready?"
+    ],
+    "drill": [
+      "在同一扇门练五次地下变向，每次标记一个不同出土点，记录突刺剩余冷却。",
+      "Change direction underground five times at one doorway. Mark a different exit each time and log dash cooldown on emergence."
+    ],
+    "video": {
+      "title": "新手英雄教学 · 探奇",
+      "url": "https://www.bilibili.com/video/BV1f6HD6YEBC/",
+      "author": "哔哩哔哩",
+      "watch": [
+        "观察钻地从哪里开始，突刺在地上和地下各改变了什么。",
+        "Compare where Burrow starts and how Drill Dash changes position above and below ground."
+      ],
+      "en": "Venture beginner guide"
+    }
+  },
+  {
+    "slug": "widowmaker",
+    "focus": [
+      "先定下一枪的位置，再开镜",
+      "Plan the next perch before scoping"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "长街第一波接敌",
+          "First contact down a long street"
+        ],
+        "act": [
+          "选一个侧移半步就能缩回的窗口，开镜前先把准星放到敌人出门时的头线。等目标走入准星再做小幅修正。",
+          "Choose a window half a step from cover. Set head height before scoping. Wait for the target to cross and make a small correction."
+        ],
+        "avoid": [
+          "盯住同一出口太久会丢掉侧面信息，每轮后松镜扫一眼。",
+          "Unscope between attempts to check the flank."
+        ]
+      },
+      {
+        "cue": [
+          "侧梯通往你的高台",
+          "Stairs lead to your perch"
+        ],
+        "act": [
+          "把剧毒诡雷贴在楼梯最后一个弯的内墙，抓钩留给身后的阳台。诡雷触发就松镜转身，先拉开再找角度。",
+          "Place Venom Mine inside the last stair turn. Keep Grappling Hook for a rear balcony. Unscope on the alert and create distance before re-aiming."
+        ],
+        "avoid": [
+          "诡雷只顾得到一个入口，另一侧还要靠脚步和报点。",
+          "Listen for footsteps and calls on the entrance your mine cannot cover."
+        ]
+      },
+      {
+        "cue": [
+          "红外侦测看到两路人",
+          "Infra-Sight reveals a split"
+        ],
+        "act": [
+          "开红外后先报绕后人数和方向，再看谁即将穿出掩体。提前把准星架在墙外，第一枪后换到相邻窗口。",
+          "Call the flank count and direction first. Pre-aim just outside the wall where a target will emerge. Move to the next window after firing."
+        ],
+        "avoid": [
+          "敌人停在墙后时别跟着轮廓乱甩枪，守住出口即可。",
+          "Hold the exit if the outline stops behind the wall."
+        ]
+      }
+    ],
+    "review": [
+      "第一次暴露枪线到被绕后之间，有没有松镜检查过侧梯？",
+      "Between revealing your angle and being flanked, did you ever unscope to check the stairs?"
+    ],
+    "drill": [
+      "选两个相邻窗口交替射十枪，统计开镜前准星已在头线的次数。",
+      "Alternate windows for ten shots and count how often you had head height before scoping."
+    ],
+    "video": {
+      "title": "黑百合基础讲解",
+      "url": "https://www.bilibili.com/video/BV1RbQYYXE1q/",
+      "author": "凸包里的毛线",
+      "watch": [
+        "看每次开镜前的准星高度，开枪后观察下一处站位。",
+        "Track crosshair height before the scope and the next position after firing."
+      ],
+      "en": "Widowmaker fundamentals"
+    }
+  }
+]

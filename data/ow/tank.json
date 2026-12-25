@@ -1,0 +1,1022 @@
+[
+  {
+    "slug": "dmon",
+    "focus": [
+      "横移留油，举盾把人推离门口",
+      "Save fuel for the exit and push enemies off the doorway"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "门口只露出半个身位",
+          "An enemy peeks the doorway"
+        ],
+        "act": [
+          "贴着门框用机枪压对面露出的半身。对方走出门时，横移到他靠门的一侧，举盾接突进刺击，把人推离门框再用等离子剑追击。",
+          "Fire your repeater from the doorframe. When the enemy steps out, dash to their door side, raise Power Barrier and use Surging Strike to push them away from cover. Close with the saber."
+        ],
+        "avoid": [
+          "正对门口出刺会把人送回掩体，角度没到就先用枪压制。",
+          "A head-on strike sends them back to safety. Keep shooting until you have the angle."
+        ]
+      },
+      {
+        "cue": [
+          "侧面枪线亮起来",
+          "A second firing angle opens"
+        ],
+        "act": [
+          "先找能挡住侧枪的墙角，盾面朝向正面火力，横向推进回墙边。用墙切断一条枪线，再转身处理另一边。",
+          "Pick a corner that blocks the flank. Face your barrier toward the main push and dash sideways to the wall. Once the wall cuts off one angle, turn to handle the other."
+        ],
+        "avoid": [
+          "助推器只能水平冲刺。燃料快见底时别冲出高台边缘。",
+          "Propulsors move horizontally. Avoid going over a ledge when fuel is low."
+        ]
+      },
+      {
+        "cue": [
+          "队友已能打到对面两人",
+          "Two enemies are in your team's sight"
+        ],
+        "act": [
+          "从侧面看准敌人交错的一刻，用无极斩扫过两人。提前报出集火目标，趁对方承受额外伤害时用机枪跟上。",
+          "Line up Limit Break from the side as two enemies cross paths. Call one target before the swing, then follow with the repeater while they take amplified damage."
+        ],
+        "avoid": [
+          "队友还在绕墙时先等一拍，额外生命也撑不住独自深追。",
+          "Wait if your team is still behind cover. The extra health won't sustain a solo chase."
+        ]
+      }
+    ],
+    "review": [
+      "最近五次突进刺击里，有几次把敌人推到了队友看得见的地方？",
+      "Of your last five Surging Strikes, how many pushed the enemy into allied sight?"
+    ],
+    "drill": [
+      "在训练场选一根柱子，左右两侧各练五次横移举盾接刺击，八次把目标推出柱后且留够燃料撤回。",
+      "Pick a pillar in the practice range. Drill five dash–barrier–strike sequences from each side. Aim to expose the target and keep enough fuel to return on eight attempts."
+    ],
+    "video": {
+      "title": "How to Play D.Mon in Overwatch | A Complete Guide",
+      "url": "https://www.youtube.com/watch?v=SW1gfD2lBX4&t=293s",
+      "author": "Winton_OW2",
+      "watch": [
+        "看连招和地图章节，观察出刺前的朝向与撤退时剩下的燃料。",
+        "In the combos and maps sections, watch the approach angle and fuel left for the exit."
+      ]
+    }
+  },
+  {
+    "slug": "dva",
+    "focus": [
+      "高台先赶人，矩阵留给爆发",
+      "Clear high ground and save Matrix for the burst"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "高台只有一名枪手",
+          "A lone shooter holds high ground"
+        ],
+        "act": [
+          "沿高台侧壁起飞，快过台沿时再对准枪手开微型飞弹。落在能遮住地面火力的一侧，逼他跳下后就接管这个角度。",
+          "Boost along the side wall. Aim Micro Missiles at the shooter as you clear the lip. Land where the ledge blocks fire from below and hold that angle if the shooter drops."
+        ],
+        "avoid": [
+          "看见两名支援正对台沿就提前转向，别把整台机甲送上去。",
+          "Turn away early if two supports are watching the ledge."
+        ]
+      },
+      {
+        "cue": [
+          "队友被控在开阔地",
+          "A teammate is stuck in the open"
+        ],
+        "act": [
+          "把防御矩阵伸到队友和敌方枪口之间，朝正在爆发的敌人短按。队友移回掩体就收手，接着看敌方安娜有没有抬手扔瓶。",
+          "Project Defense Matrix between your teammate and the enemy muzzle. Tap it during the burst, release as your ally reaches cover, then watch for Ana's grenade."
+        ],
+        "avoid": [
+          "光束和近战穿过矩阵。遇到这两种伤害就用机甲挡线或撤开。",
+          "Beams and melee pass through Matrix. Body-block or help your ally disengage."
+        ]
+      },
+      {
+        "cue": [
+          "敌人躲在车后拖时间",
+          "The enemy stalls behind the payload"
+        ],
+        "act": [
+          "先看对方躲自毁时会往哪扇门跑。让机甲从车的侧上方飞过，迫使敌人离车，再让队友提前瞄住那扇门。",
+          "Identify the doorway enemies will use to escape Self-Destruct. Launch the mech above one side of the payload to force them off it and have teammates pre-aim that exit."
+        ],
+        "avoid": [
+          "先给驾驶员选好落脚点。自毁后站在车前容易来不及回机甲。",
+          "Choose pilot cover first. Ejecting in front of the cart can cost you the remech."
+        ]
+      }
+    ],
+    "review": [
+      "回看三次掉机甲，矩阵耗尽前最后挡的是关键爆发还是零散消耗？",
+      "Review three demechs. Did the last of your Matrix stop a burst or just chip damage?"
+    ],
+    "drill": [
+      "找一处双层高台，从左右各飞五次。要求落地看得见目标、看不见地面正门，并至少保留半条矩阵。",
+      "Make five approaches from each side of a high ledge. Land with the target visible, the main door below out of sight and at least half your Matrix left."
+    ],
+    "video": {
+      "title": "How to Actually Play D.Va (Top 300 Guide)",
+      "url": "https://www.youtube.com/watch?v=8xD2v2C7Nw4&t=80s",
+      "author": "PepperHimselfPlays",
+      "watch": [
+        "对照推进器和矩阵两段，留意接近时何时开飞弹、什么时候松开矩阵。",
+        "Compare the Boosters and Matrix chapters. Watch when missiles start on approach and when Matrix drops."
+      ]
+    }
+  },
+  {
+    "slug": "domina",
+    "focus": [
+      "跟稳最后一枪，侧推撞墙",
+      "Track the finishing shot and line up a wall stun"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "对手在掩体边反复探头",
+          "The opponent keeps shoulder-peeking"
+        ],
+        "act": [
+          "把光子马格南的光束贴着目标横移。接近末尾那发重击时，收小鼠标动作，预瞄他退回门框前最后会露出的位置。",
+          "Strafe with the target to keep Photon Magnum on them. As the heavy shot approaches, make smaller corrections and aim at the last point they'll expose before reaching the doorframe."
+        ],
+        "avoid": [
+          "已经退进墙后的目标就放掉，别为追这一枪跨出自己的屏障。",
+          "Let the target go once they're behind the wall. Keep your own barrier between you and the lane."
+        ]
+      },
+      {
+        "cue": [
+          "阵列中间破了一块",
+          "A center panel breaks"
+        ],
+        "act": [
+          "先看敌方长枪的方向，沿屏障阵列横移到完好的那块后面。把爆能水晶打到对面掩体边，等他探头补枪时再引爆。",
+          "Check the sniper's angle and sidestep behind an intact panel of Barrier Array. Place Crystal Charge at the edge of their cover and detonate as they peek again."
+        ],
+        "avoid": [
+          "破口正对己方支援时先报方向，别把整片阵列当作完整的盾。",
+          "Call out the gap if it exposes your supports. A standing array can still have a clear firing lane through it."
+        ]
+      },
+      {
+        "cue": [
+          "突进英雄落在侧墙旁",
+          "A diver lands beside a wall"
+        ],
+        "act": [
+          "朝侧边挪一步，让自己、来人和实墙排成直线。用音速斥力场把他推向墙面，趁眩晕把准星稳在碰撞点上补枪。",
+          "Sidestep until you, the diver and a solid wall line up. Use Sonic Repulsors to knock them into the wall and center your follow-up on the impact point during the stun."
+        ],
+        "avoid": [
+          "背后是空地时只按击退来算，别在原地等一个不会出现的眩晕。",
+          "With open ground behind them, expect only displacement. Move with the push instead of waiting for a stun."
+        ]
+      }
+    ],
+    "review": [
+      "近五次使用斥力场，出手前能从自己视角看到目标背后的实墙吗？",
+      "On your last five Repulsors uses, could you see a solid wall behind the target before firing?"
+    ],
+    "drill": [
+      "在训练场沿同一面墙换五个角度，每个角度试两次侧推，记录撞墙且补中下一发的次数。",
+      "Try two pushes from each of five angles on the same wall. Count how many wall stuns you convert into a follow-up hit."
+    ],
+    "video": {
+      "title": "The Complete Domina Guide (Gold to Grandmaster)",
+      "url": "https://www.youtube.com/watch?v=Ke3YI-bopPs&t=410s",
+      "author": "Spilo Coaching",
+      "watch": [
+        "对比黄金和大师的复盘段，分别在屏障放下和第一块破掉时暂停，看下一步站位。",
+        "Compare the Gold and Masters reviews. Pause on barrier placement and the first panel break to check the next position."
+      ]
+    }
+  },
+  {
+    "slug": "doomfist",
+    "focus": [
+      "进场只花一招，撞墙再补枪",
+      "Commit one movement skill and shoot the wall hit"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "敌方后排挤在转角",
+          "The backline stacks on a corner"
+        ],
+        "act": [
+          "先标记落点旁的出口。用裂地重拳砸到人群边缘，落地用手炮点最近的目标，看到多人转头就向出口打火箭重拳撤出。",
+          "Mark an exit beside the landing spot. Seismic Slam the edge of the group and fire Hand Cannon at the closest target. Punch toward the exit as multiple enemies turn."
+        ],
+        "avoid": [
+          "落点到出口之间站着敌方重装时先换角度，撤退拳会被截住。",
+          "If their tank stands between you and the exit, change the approach. They can catch your escape punch."
+        ]
+      },
+      {
+        "cue": [
+          "对手横穿窄巷",
+          "An opponent crosses a narrow lane"
+        ],
+        "act": [
+          "从侧面瞄准目标身后的平墙，出拳把人撞上去。位移结束时把准星停在撞点，等看清目标再打手炮前两发。",
+          "Aim across the lane at the flat wall behind your target. Punch them into it and settle your crosshair at the impact point. Confirm the target before spending the first two Hand Cannon shots."
+        ],
+        "avoid": [
+          "本季手炮装填更慢，别在出拳前把弹药全打在远处的重装身上。",
+          "Hand Cannon reloads more slowly this season. Save rounds instead of spending them on a distant tank."
+        ]
+      },
+      {
+        "cue": [
+          "正面开火，侧面有人绕后",
+          "Fire comes from the front and flank"
+        ],
+        "act": [
+          "退到门框让墙挡住侧面，再朝正面开悍猛格挡。看到强化拳亮起，先看对手身后的墙和队友位置，再决定追击还是撤走。",
+          "Use a doorframe to close the flank before facing Power Block into the main lane. Once Punch is empowered, check the wall behind the enemy and your allies' positions before committing."
+        ],
+        "avoid": [
+          "对面还捏着睡眠针或链钩时贴紧墙角，格挡挡不住这些控制。",
+          "Stay close to cover if Sleep Dart or Hook is available. Block won't stop those disables."
+        ]
+      }
+    ],
+    "review": [
+      "五次阵亡中，有几次在手炮打空、两段位移都用完时还留在敌阵？",
+      "Across five deaths, how often were you still in the enemy team with no ammo or movement skills?"
+    ],
+    "drill": [
+      "找靠墙移动的机器人做十次撞墙补枪，争取八次命中前两发且留着裂地重拳离开。",
+      "Punch a moving bot into a wall ten times. Aim to land both opening shots and retain Slam for the exit on eight attempts."
+    ],
+    "video": {
+      "title": "Start Carrying on Doomfist NOW (Beginner Guide)",
+      "url": "https://www.youtube.com/watch?v=cGWLAAft9AU&t=68s",
+      "author": "Mikaël",
+      "watch": [
+        "重点看伤害与冷却管理两节，分别记下第一发手炮和第二个位移的使用时机。",
+        "In the damage and cooldown sections, note when the first Hand Cannon shot and the second movement ability are spent."
+      ]
+    }
+  },
+  {
+    "slug": "hazard",
+    "focus": [
+      "翻墙省下狂跃，封路再斩",
+      "Vault in, wall off the exit and save Leap for the slash"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "低墙后面能接近高台",
+          "A low wall leads onto high ground"
+        ],
+        "act": [
+          "利用翻越爬上矮墙，再抓住台沿。从平台侧边露头打一枪，先看有几个人回头，把狂跃留给追到侧门或跳回掩体。",
+          "Vault up the low wall and grab the ledge. Peek from the side of the platform, fire once and count who turns. Keep Violent Leap for the side door or a retreat to cover."
+        ],
+        "avoid": [
+          "翻上去就会正对多名敌人时先留在低处，等队友正面接火。",
+          "Stay on the lower level if the upper ledge faces several enemies. Wait for your team to draw fire."
+        ]
+      },
+      {
+        "cue": [
+          "对手准备沿窄门后退",
+          "An enemy backs toward a narrow door"
+        ],
+        "act": [
+          "把尖刺墙放在目标背后的退路，先开枪再狂跃，接近时二次按键把人斩向墙面。落地对准被阻住的位置补枪。",
+          "Place Jagged Wall across the escape behind your target. Shoot, leap and reactivate to slash them toward the wall. Land with your crosshair on the blocked exit for the next shot."
+        ],
+        "avoid": [
+          "本季骨刺单发伤害下调。墙若挡住了队友的子弹，就别单靠连射硬追。",
+          "Bonespur now hits less hard. Avoid chasing on weapon fire alone if the wall also cuts off your team's shots."
+        ]
+      },
+      {
+        "cue": [
+          "近身打空，正面有人追",
+          "Your magazine runs dry with a pursuer close"
+        ],
+        "act": [
+          "面向追兵开尖刺护体，沿墙退回转角，让自动尖刺继续压近身目标。看弹药回上来，等敌方这轮爆发停下再松手反打。",
+          "Face your pursuer with Spike Guard and back along the wall to the corner. Let the spikes pressure them while ammo returns. Release and shoot as their burst ends."
+        ],
+        "avoid": [
+          "背后也有人时先用狂跃拉开，防御正面不能同时照顾后方。",
+          "Leap out first if someone has your back. Guard only protects the front."
+        ]
+      }
+    ],
+    "review": [
+      "回看最近五次尖刺墙，几次封了敌方退路，几次反而隔开了己方火力？",
+      "For five Jagged Walls, count how often each blocked an escape or blocked allied fire."
+    ],
+    "drill": [
+      "在自定义地图选三扇门，每扇练三次翻越接封门。落地时要能看到目标，还要留着狂跃。",
+      "Choose three doors in a custom game. Practice a vault into a wall placement three times each. Land with the target in sight and Leap still available."
+    ],
+    "video": {
+      "title": "Hazard Tutorial by the #1 OWCS Stat Pro Tank [Overwatch Heeseong]",
+      "url": "https://www.youtube.com/watch?v=6sH85ukSpuU",
+      "author": "owheesung",
+      "watch": [
+        "记录上高台时用的是翻越还是狂跃，再看下一次斩击留给了谁。",
+        "Note whether each climb uses Vault or Leap, then check who gets the next slash."
+      ]
+    }
+  },
+  {
+    "slug": "junker-queen",
+    "focus": [
+      "飞刀拉回拐角，斧头扫两人",
+      "Pull around the corner and cleave two targets"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "飞刀扎中门口的敌人",
+          "Your knife sticks someone at the door"
+        ],
+        "act": [
+          "先退半步靠近己方掩体，保持和目标之间没有障碍，再召回锯齿利刃。枪口盯住他被拉近的落脚点，补霰弹后顺势接斧。",
+          "Step toward your cover while keeping a clear path, then recall Jagged Blade. Aim at the landing spot and follow the pull with a shotgun blast and Carnage if they're in range."
+        ],
+        "avoid": [
+          "目标贴着柱子时先修正拉回角度。人没到斧头范围就别空挥。",
+          "Adjust the pull around pillars. Hold the axe if the target stops outside its reach."
+        ]
+      },
+      {
+        "cue": [
+          "两个近战目标挤成一排",
+          "Two enemies overlap at close range"
+        ],
+        "act": [
+          "贴转角起手血斩，挥下时侧移让两人都落进正面范围。多命中一人就能更早再挥斧，利用伤口回血的时间退回墙边。",
+          "Wind up Carnage at the corner and sidestep to catch both enemies in the swing. Each hit brings the next axe closer. Return to cover as wound damage heals you."
+        ],
+        "avoid": [
+          "对方散开后跟住离墙最近的一人，别为了多砍一个走到空地中央。",
+          "If they split, stay on the target nearest cover. Avoid walking into the open for one extra wound."
+        ]
+      },
+      {
+        "cue": [
+          "队友和你都卡在同一扇门",
+          "Your team bunches up at the same door"
+        ],
+        "act": [
+          "报出要去的下一个墙角，等身边队友准备好再开命令怒吼，一起加速贴近。看到敌方交出净化后，再找穿过后排的大招路线。",
+          "Call the next corner, wait for nearby allies to be ready and use Commanding Shout to cross together. Look for a Rampage line through the backline once their cleanse is spent."
+        ],
+        "avoid": [
+          "冲锋终点要有掩体。敌方还留着净化时，先靠伤口和霰弹施压。",
+          "Plan a sheltered endpoint. Pressure with wounds and shotgun fire while the enemy still has a cleanse."
+        ]
+      }
+    ],
+    "review": [
+      "上局的命令怒吼里，有几次让至少一名队友跟你一起跨过危险路口？",
+      "How many Shouts let at least one teammate cross a dangerous lane with you last game?"
+    ],
+    "drill": [
+      "在训练场选两个相邻机器人，从掩体后起斧十次，目标七次双中，挥完立刻回到墙后。",
+      "Choose two nearby bots. Start ten Carnage swings behind cover, hit both at least seven times and return behind the wall after each swing."
+    ],
+    "video": {
+      "title": "1 JUNKER QUEEN TIP for EVERY HERO (2026)",
+      "url": "https://www.youtube.com/watch?v=zyUPu_Zr__I&t=47s",
+      "author": "Misha",
+      "watch": [
+        "重点看血斩和怒吼两段。作者已标记早期飞刀技巧失效，直接跳过那一段。",
+        "Focus on the Carnage and Shout sections. Skip the early knife trick the creator marked as patched."
+      ]
+    }
+  },
+  {
+    "slug": "mauga",
+    "focus": [
+      "远处单枪点火，贴脸再双开",
+      "Ignite with one gun and use both up close"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "对面隔着长街探头",
+          "An enemy peeks across a long street"
+        ],
+        "act": [
+          "在街角单开燃火链式机枪，盯住同一个目标，看到燃烧再换另一把枪打暴击。对手压到门口、准星能罩住身体时再双开。",
+          "Use the Incendiary Chaingun alone from cover. Stay on one target until they ignite, then switch guns for critical hits. Fire both once they're close enough to fill the spread."
+        ],
+        "avoid": [
+          "本季点燃重装需要更多命中。别按旧节奏提前切枪，先看火焰。",
+          "Tanks take more hits to ignite this season. Watch for flames before switching guns."
+        ]
+      },
+      {
+        "cue": [
+          "队友已经贴近，敌方矩阵还在",
+          "Your team closes in against Matrix"
+        ],
+        "act": [
+          "先短点射逼出防御矩阵，等矩阵收起且队友有目标可打，再开心脏过载持续输出。开之前扫一眼弹量，留够这一轮扫射。",
+          "Use a short burst to draw Defense Matrix. Start Cardiac Overdrive when Matrix drops and nearby allies have a target they can hit. Check your magazine first so you can sustain fire."
+        ],
+        "avoid": [
+          "队友隔墙或正在装填就延后。打不到人时，他们无法靠伤害回血。",
+          "Wait if allies are reloading or behind a wall. They need to deal damage to heal."
+        ]
+      },
+      {
+        "cue": [
+          "对方两人冲到了车侧",
+          "Two enemies rush the side of the cart"
+        ],
+        "act": [
+          "先绕车确认隔离哪一边能让队友安全补枪，把人留在车外开笼中斗。提前报出同一个脆皮目标，靠车身挡住另一人的枪线。",
+          "Check which side of the cart your team can shoot into. Cage the divers on that side, call one squishy target and use the cart to break the other's sightline."
+        ],
+        "avoid": [
+          "笼子也会困住自己。没弹药或队友过不了弯时，留蛮力冲撞撤离。",
+          "The cage traps you too. If ammo or help is missing, keep Overrun for the exit."
+        ]
+      }
+    ],
+    "review": [
+      "回放三次心脏过载，启动后有多少时间花在装填、打矩阵或找目标上？",
+      "Review three Overdrives. How much of each went into reloading, firing into Matrix or looking for a target?"
+    ],
+    "drill": [
+      "在训练场对重装和非重装各做五轮点燃换枪练习。每轮等看到燃烧再换，记录提前切枪次数。",
+      "Practice five ignition cycles each on a tank and a non-tank. Wait for flames before swapping guns and count early swaps."
+    ],
+    "video": {
+      "title": "The Complete Mauga Guide (Gold to Grandmaster)",
+      "url": "https://www.youtube.com/watch?v=_K9QF2TXA2Y",
+      "author": "Spilo Coaching",
+      "watch": [
+        "对照不同段位的走位，注意双枪齐开时的距离和过载前的剩余弹量。",
+        "Compare positioning across ranks. Check the range for dual fire and the ammo count before Overdrive."
+      ]
+    }
+  },
+  {
+    "slug": "orisa",
+    "focus": [
+      "旋击过路口，金身防控制",
+      "Spin across gaps and save Fortify for control"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "正面火力封住路口",
+          "Incoming fire covers the crossing"
+        ],
+        "act": [
+          "看准下一处墙角，面朝来火开标枪旋击，利用前进加速穿过空地。到墙边先停火降温，把强固防御留给对方下一次控制。",
+          "Pick the next corner. Face incoming fire with Javelin Spin and use its forward speed to cross the gap. Cool the gun behind cover and reserve Fortify for the next disable."
+        ],
+        "avoid": [
+          "光束正对路口时换路线。旋击挡不住光束，双防齐交也很难撤回。",
+          "Reroute against beams. Spin cannot stop them and spending both defenses leaves little for retreat."
+        ]
+      },
+      {
+        "cue": [
+          "敌人贴着侧墙向前冲",
+          "An enemy advances along a wall"
+        ],
+        "act": [
+          "横移到能看见敌人背后墙面的位置，等他离开护盾再投能量标枪。准星跟到撞墙点，趁他停下的时间集中补枪。",
+          "Strafe until the wall sits behind your target. Wait for them to clear the shield before throwing Energy Javelin. Track to the impact point and focus fire through the stun."
+        ],
+        "avoid": [
+          "本季旋击首次接触的击退变短。需要推远时先找投枪角度。",
+          "Spin's initial push is shorter this season. Line up a javelin if you need distance."
+        ]
+      },
+      {
+        "cue": [
+          "目标已用位移进点",
+          "A target spends mobility to contest"
+        ],
+        "act": [
+          "站到目标与最近出口之间再开撼地猛刺，把人拉离出口。观察目标脚下和队友火力，对手快走出范围时提前释放，配合队友收掉。",
+          "Step between the target and the nearest exit before Terra Surge. Pull them away from the doorway. Watch their feet and allied fire, then release early as they near the edge."
+        ],
+        "avoid": [
+          "还有位移的人很容易脱身。看见他们先交技能，再决定是否蓄力。",
+          "Mobile enemies can escape quickly. Check which movement skills are still available before charging."
+        ]
+      }
+    ],
+    "review": [
+      "上局每次旋击和金身重叠时，具体挡了哪一个控制？有几次只是习惯性连按？",
+      "Each time Spin and Fortify overlapped last game, which disable did you stop? How often was it a reflex?"
+    ],
+    "drill": [
+      "选两个有间隙的墙角，练十次用旋击穿越。争取八次到达后仍有金身，且武器没有过热。",
+      "Find two corners separated by a gap. Cross ten times with Spin. Aim to arrive eight times with Fortify ready and your weapon below overheat."
+    ],
+    "video": {
+      "title": "The ULTIMATE Orisa Guide – How to Dominate Every Game in Overwatch",
+      "url": "https://www.youtube.com/watch?v=9yEib7EIQJY",
+      "author": "BKAir",
+      "watch": [
+        "留意第一次交防御技能后，奥丽莎怎么借墙等下一轮进攻。",
+        "After the first defensive cooldown, watch how Orisa uses cover before the next push."
+      ]
+    }
+  },
+  {
+    "slug": "ramattra",
+    "focus": [
+      "先盾后拳，把人留在门里",
+      "Shield the approach and keep enemies in punching range"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "前排刚走出窄门",
+          "The frontline steps through a choke"
+        ],
+        "act": [
+          "把虚空屏障放在敌方前排与远处支援之间，自己贴门边用法杖射击。看见后排绕盾找角度，再向前一步卡住门口。",
+          "Place Void Barrier between their frontline and distant supports. Fire your staff from the doorframe. As their backline moves to see around the barrier, step up to claim the choke."
+        ],
+        "avoid": [
+          "侧面有人能绕开屏障直打队友时，第一面盾就优先封住那条枪线。",
+          "If a side angle threatens your teammates, aim the initial barrier at that lane instead."
+        ]
+      },
+      {
+        "cue": [
+          "对方开始后退上坡",
+          "The enemy backs up a ramp"
+        ],
+        "act": [
+          "把吞噬漩涡投向斜坡上的退路，利用地面减速留人。走到拳风能打中的距离再切成天罚形态，挪到侧面让每拳尽量穿过前后两人。",
+          "Throw Ravenous Vortex onto the ramp along their retreat. Get within Pummel range before switching to Nemesis Form. Sidestep to line up two enemies in each wave."
+        ],
+        "avoid": [
+          "球落在身后空地就别跟着深追。留在坡口，等对手再下来。",
+          "If Vortex lands behind the action, hold the foot of the ramp instead of chasing uphill."
+        ]
+      },
+      {
+        "cue": [
+          "开大后敌人分头绕柱",
+          "Enemies split around a pillar during your ult"
+        ],
+        "act": [
+          "选靠近队友的那一侧绕，贴着最近的敌人让大招持续造成伤害。多人回头时朝火力方向格挡，等爆发停下再继续出拳。",
+          "Take the side of the pillar nearest your allies. Stay close enough to keep Annihilation dealing damage. Block toward concentrated fire, then resume punching as it eases."
+        ],
+        "avoid": [
+          "敌人全跑远时就守住目标点，别绕柱一圈把自己带出治疗视野。",
+          "If everyone runs, hold the objective. A full lap can take you out of healing sightlines."
+        ]
+      }
+    ],
+    "review": [
+      "最近五次变身，从按下技能到第一拳命中各走了多久？有几次全程在追人？",
+      "Across five transformations, how long did it take to land the first punch? How many turned into a chase?"
+    ],
+    "drill": [
+      "在训练场挑一对前后站的机器人，从五个侧向起点接近。每处变身两次，争取第一拳八次穿中两人。",
+      "Approach two lined-up bots from five starting angles. Transform twice at each spot and aim to hit both with eight of ten opening punches."
+    ],
+    "video": {
+      "title": "Champion 1 Pro Q Ramattra Guide | Tank Role and Positioning",
+      "url": "https://www.youtube.com/watch?v=Yw8McBklRiQ&t=408s",
+      "author": "투유 Toyou",
+      "watch": [
+        "看进攻与守隘口的站位，暂停判断哪一步之后才能不靠追赶就打到人。",
+        "Study the attack and choke-positioning chapters. Pause at the step that brings the enemy into reach without a chase."
+      ]
+    }
+  },
+  {
+    "slug": "reinhardt",
+    "focus": [
+      "借墙存盾，冲锋先选终点",
+      "Bank barrier health and plan where Charge ends"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "队友准备穿过长街",
+          "Allies prepare to cross a long street"
+        ],
+        "act": [
+          "用墙挡住远程消耗，转头确认最后一名队友跟到拐角，再举盾护送大家走最短路线。到下一个墙角就收盾，让屏障恢复。",
+          "Use cover against poke. Check that the last teammate has reached your corner, then shield the shortest crossing. Lower Barrier Field at the next corner to let it recover."
+        ],
+        "avoid": [
+          "队友还在换弹或绕路时别提前举盾站在街上，过街时才需要盾量。",
+          "Keep the barrier in reserve while teammates reload or rotate. You'll need it during the crossing."
+        ]
+      },
+      {
+        "cue": [
+          "有人沿墙压近",
+          "An enemy advances beside a wall"
+        ],
+        "act": [
+          "先横移，让目标身后出现近墙，再短距离冲锋把人钉住。撞完转身看队友，敌方准备反打时先举盾挡掉第一轮控制。",
+          "Strafe to put a nearby wall behind your target, then take a short pin. Turn back toward your team after impact and shield the first disable if the enemy responds."
+        ],
+        "avoid": [
+          "沿长街冲锋会把自己带出支援视野。没对准短墙就继续守角。",
+          "A charge down the street can lose your supports. Hold the corner until a short pin opens."
+        ]
+      },
+      {
+        "cue": [
+          "敌方屏障刚收起",
+          "An enemy barrier drops"
+        ],
+        "act": [
+          "贴拐角挥锤逼对手回应，看见敌方屏障离开地面、又没有地形挡住时再拍地。对准倒地最密的一线补烈焰打击，随后近身挥锤。",
+          "Swing from cover to force a response. Shatter when the shield leaves the path and the floor is clear. Fire Strike down the densest line of fallen enemies, then close with the hammer."
+        ],
+        "avoid": [
+          "本季普攻已移除击退，别指望一锤把人推出门口来铺大招。",
+          "Hammer swings no longer knock enemies back. Avoid planning a Shatter around nudging someone out of a doorway."
+        ]
+      }
+    ],
+    "review": [
+      "回看五次冲锋，在撞墙那一帧，有几次己方支援能直接看到你？",
+      "Freeze five Charges at impact. In how many could your supports see you directly?"
+    ],
+    "drill": [
+      "在自定义地图选三道窄门，左右各找一面近墙练短冲。六次里至少五次撞完仍看得到起点。",
+      "Pick three narrow doors in a custom game. Practice one short pin to each side. Keep the starting spot in view after at least five of six pins."
+    ],
+    "video": {
+      "title": "[OW] For Beginners! The \"Reinhardt Textbook\" Taught by a Reinhardt Main [Guide]",
+      "url": "https://www.youtube.com/watch?v=bSnvFrI0MHc&t=30s",
+      "author": "あめけん -ラインハルトCH-",
+      "watch": [
+        "对比技能和打法两段，先看举盾开始的位置，再看每次冲锋的终点离队友多远。",
+        "Compare the ability and playstyle sections. Check where the shield goes up and how far each pin ends from allies."
+      ]
+    }
+  },
+  {
+    "slug": "roadhog",
+    "focus": [
+      "钩回队友枪口，跟稳两段枪",
+      "Hook into allied fire and track both bursts"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "侧门有敌人露头",
+          "An enemy peeks a side door"
+        ],
+        "act": [
+          "先退到队友能看见的墙角，确保钩子路径不被门框挡住。命中后盯住拉回的位置，用爆裂枪跟稳两段射击，再决定要不要追。",
+          "Set up at a corner your team can see. Keep the doorframe clear of your hook. On a hit, aim at the landing spot and track through both bursts of Scrap Gun before chasing."
+        ],
+        "avoid": [
+          "第一段命中就转身找人，会让第二段子弹偏离目标。",
+          "The reworked shot fires in two bursts. Flicking away after the first hit can cost you the second."
+        ]
+      },
+      {
+        "cue": [
+          "敌方弹幕正穿过窄口",
+          "Projectiles flood the choke"
+        ],
+        "act": [
+          "站到队友身前，用废品压缩器迎向密集投射物。吸收时先找对方撤退的门框，瞄住门边或地面，把压缩后的爆炸弹送过去。",
+          "Step in front of your team and face Trash Compactor into the projectile burst. During absorption, find the enemy's exit and aim the returning explosive at the frame or floor."
+        ],
+        "avoid": [
+          "本季爆炸击退变弱。优先拦下打向队友的伤害，别赌远距离推人下崖。",
+          "The blast has less knockback this season. Prioritize blocking damage over a long-range environmental kill."
+        ]
+      },
+      {
+        "cue": [
+          "链钩落空，对面开始往前压",
+          "The hook misses and enemies push"
+        ],
+        "act": [
+          "立刻斜退到之前挑好的墙角，挨打时用呼吸器减伤回血。断开枪线就停用，绕到另一侧，让下一钩从不同的方向出来。",
+          "Back diagonally to your chosen corner. Use Take a Breather to mitigate and heal under fire. Stop once cover breaks the sightline and threaten the next hook from another angle."
+        ],
+        "avoid": [
+          "被禁疗时呼吸器只能帮你减伤，尽快退回墙后等禁疗结束。",
+          "While anti-healed, Breather can still reduce damage. Reach cover and wait out the anti-heal."
+        ]
+      }
+    ],
+    "review": [
+      "回放近十次命中链钩，有几次拉回点在队友视野里，又有几次第二段枪打空？",
+      "For ten landed hooks, count how often allies saw the landing spot and how often the second burst missed."
+    ],
+    "drill": [
+      "对移动机器人做十次钩后跟枪，每次都等第二段命中再移开准星。目标八次两段全中。",
+      "Hook a moving bot ten times. Keep tracking until the second burst lands and aim for eight double hits."
+    ],
+    "video": {
+      "title": "Reworked Roadhog, A Beginner's Guide!",
+      "url": "https://www.youtube.com/watch?v=6TwG7g5J9s0&t=455s",
+      "author": "Bowser the OW",
+      "watch": [
+        "按主武器、链钩和新压缩器三段看，比较出钩前站位与钩回后的准星移动。",
+        "Watch the primary fire, Hook and Trash Compactor chapters. Compare pre-hook positioning with aim after the pull."
+      ]
+    }
+  },
+  {
+    "slug": "sigma",
+    "focus": [
+      "盾切侧线，双球绕角落点",
+      "Screen the flank and bank shots around corners"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "敌方长枪占侧面高台",
+          "A sniper holds a side balcony"
+        ],
+        "act": [
+          "把实验屏障送到高台枪线中间，松手让它悬停。自己靠地面转角向正面打球，队友经过危险区域或枪手转点后立刻收盾。",
+          "Send Experimental Barrier into the sniper's sightline and release to park it. Fire from ground-level cover. Recall the barrier once allies cross or the shooter rotates."
+        ],
+        "avoid": [
+          "别把屏障一路送到高台深处，枪手往前一步就能绕到盾前。",
+          "Avoid parking it deep on the balcony. The shooter can step in front of it."
+        ]
+      },
+      {
+        "cue": [
+          "对手躲在门框内侧",
+          "An opponent hides just inside a door"
+        ],
+        "act": [
+          "先找门对面的平墙，用一轮超能之球试反弹角度。观察爆炸离门后目标多远，前后挪半步调落点，让两颗球在拐角里炸开。",
+          "Bank a pair of Hyperspheres off the flat wall opposite the door. Check where they burst. Adjust your distance half a step at a time until both detonate around the corner."
+        ],
+        "avoid": [
+          "本季双球爆炸不再击退。瞄准对方实际落脚点，别预留被推开的距离。",
+          "Hypersphere explosions no longer knock enemies back. Aim for their actual position without adding knockback."
+        ]
+      },
+      {
+        "cue": [
+          "敌方近身时开始扫射",
+          "A close opponent starts unloading"
+        ],
+        "act": [
+          "正面弹药密集时用动能俘获吸收，边吸边朝有掩体的一侧退。对方停枪后再用质量吸附击倒，顺着倒地位置补一轮双球。",
+          "Use Kinetic Grasp against the burst and back toward cover. As the firing stops, throw Accretion to knock them down and follow with a pair of spheres at the landing spot."
+        ],
+        "avoid": [
+          "遇到光束或近战就提前找墙，别靠俘获原地硬接这两种伤害。",
+          "Seek cover early against beams or melee. Grasp doesn't protect you against either."
+        ]
+      }
+    ],
+    "review": [
+      "看上局五次破盾前的画面，盾后当时是否还有队友需要过路？提前多久能收回？",
+      "Before five barrier breaks, was anyone still crossing behind the shield? How early could you have recalled it?"
+    ],
+    "drill": [
+      "在自定义地图选一处直角门，从近中远三处各反弹四轮。记录人在门外却能打中门后目标的轮数。",
+      "Choose a right-angle doorway. Bank four volleys from each of three distances and count hits on a target behind the door without exposing yourself."
+    ],
+    "video": {
+      "title": "Sigma Guide by a Pro Tank | Practical Game Sense",
+      "url": "https://www.youtube.com/watch?v=SZznA3LOdVA&t=31s",
+      "author": "투유 Toyou",
+      "watch": [
+        "比较防守与进攻片段，先跟踪悬停屏障挡的是谁，再看本体借了哪一处掩体。",
+        "Compare attack and defense. Track who the parked barrier screens, then identify the cover Sigma uses himself."
+      ]
+    }
+  },
+  {
+    "slug": "winston",
+    "focus": [
+      "走上高台，留一跳回家",
+      "Walk to high ground and keep Jump for the exit"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "多拉多车队刚过拐弯",
+          "The payload rounds a bend on Dorado"
+        ],
+        "act": [
+          "沿侧路接近能俯视车道的高台，先用蓄力电击试探后排。等队友能打到同一目标时，从台沿直接落下，把喷射背包留给撤离。",
+          "Take a side route to a ledge overlooking the cart and poke the backline with charged shots. When allies can shoot the same target, drop from the lip and keep Jump Pack for the exit."
+        ],
+        "avoid": [
+          "侧路太远时先帮队友过弯。独自绕到高台却错过整场团战不划算。",
+          "Help your team round the bend first if the flank would take you out of the fight."
+        ]
+      },
+      {
+        "cue": [
+          "落地后敌方安娜转身",
+          "Ana turns as you land"
+        ],
+        "act": [
+          "让屏障边缘落在自己和安娜之间，借罩沿拦住睡眠针。敌人跨进罩子时你就退到另一侧，保持在电击范围内继续输出。",
+          "Place the bubble edge between you and Ana to catch Sleep Dart. If the target steps through the dome, cross the rim the other way and keep them in Tesla range."
+        ],
+        "avoid": [
+          "本季罩子更脆、冷却更长。看到多人拆罩就提前看好下一跳落点。",
+          "The bubble is weaker and its cooldown is longer this season. Pick your next landing as soon as several enemies focus it."
+        ]
+      },
+      {
+        "cue": [
+          "开大后目标身后有侧墙",
+          "A side wall is available during Primal"
+        ],
+        "act": [
+          "先走到目标与出口之间，把第一拳朝墙打。看清对方落点后再用短跳跟上，落地转身让第二拳继续沿墙压住同一个人。",
+          "Get between the target and the exit. Punch toward the wall, read the landing and follow with a short leap. Turn as you land to keep the next punch along the same wall."
+        ],
+        "avoid": [
+          "把人拍出队友枪线时就收住，转身卡住回场路线也能让他脱离战斗。",
+          "Stop if the next punch would knock them out of allied fire. Guard their route back instead."
+        ]
+      }
+    ],
+    "review": [
+      "回放五次第一跳，落地那一帧队友能打谁？罩子破之前你是否看过撤退落点？",
+      "Freeze five opening jumps at landing. Who could your team shoot? Had you checked the exit before the dome broke?"
+    ],
+    "drill": [
+      "在多拉多自定义对局找三处高台，各练两次步行接近、落下电人、跳回掩体。六次都要让撤退落点避开正门枪线。",
+      "Choose three Dorado ledges and practice two walk-ups, drops and jump-outs on each. Finish all six outside the main lane's sightline."
+    ],
+    "video": {
+      "title": "The Ultimate Winston Guide for Season 1 of Overwatch",
+      "url": "https://www.youtube.com/watch?v=jo6DZZLOn9o",
+      "author": "Winton_OW2",
+      "watch": [
+        "观察每次起跳之前镜头先看哪里，再暂停检查落点附近的掩体和第二跳方向。",
+        "Watch the camera before each leap. Pause to check cover beside the landing and the direction of the next jump."
+      ]
+    }
+  },
+  {
+    "slug": "wrecking-ball",
+    "focus": [
+      "先滚一趟骗控，再回头砸",
+      "Roll through for cooldowns, then return to slam"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "对方控制技能都没交",
+          "Enemy disables are still available"
+        ],
+        "act": [
+          "先在球形态借掩体观察，找一条能从侧面撞穿队形、直通血包的路线。第一趟高速滚过就走，回头看哪些人交了控制。",
+          "Scout from cover in Roll and trace a side route through the formation to a health pack. Make one high-speed pass without stopping. Look back to see which disables came out."
+        ],
+        "avoid": [
+          "出口被堵时先换挂点。没骗到控制就别在五个人中间砸地停住。",
+          "Change the grapple point if the exit is blocked. Avoid slamming into five players who still have their disables."
+        ]
+      },
+      {
+        "cue": [
+          "队友准星已经朝向后排",
+          "Allies have the backline in sight"
+        ],
+        "act": [
+          "从高台边缘落下接重力坠击，把目标弹到队友看得见的空中。落地后按附近敌人数开感应护盾，再展开机甲追枪。",
+          "Drop from a ledge into Piledriver and lift the target into allied sight. Trigger Adaptive Shield near enemies, then unfold and track with Quad Cannons."
+        ],
+        "avoid": [
+          "敌人散开时护盾收益低。落地只剩一个人且打不死就挂钩撤走。",
+          "Shield grants less health against scattered targets. Grapple out if only one remains and the kill is unlikely."
+        ]
+      },
+      {
+        "cue": [
+          "加时敌人必须从窄门回点",
+          "Enemies must cross a doorway in overtime"
+        ],
+        "act": [
+          "先找门口与目标点之间必经的一小块地，靠近那里撒雷，再从侧面高速撞人，逼他们停下清雷或绕远路回点。",
+          "Find the patch of ground everyone must cross between the door and the objective. Deploy Minefield there, then roll in from the side to force a clear or a detour."
+        ],
+        "avoid": [
+          "门口上方太高会让地雷铺得过散。想封小门就降低释放高度。",
+          "High releases spread mines farther apart. Deploy lower to seal a small doorway."
+        ]
+      }
+    ],
+    "review": [
+      "五次重力坠击里，有几次落地时队友能直接打到被弹起的人？又有几次出口被堵？",
+      "For five Piledrivers, count how often allies could shoot the airborne target and how often your exit was blocked."
+    ],
+    "drill": [
+      "在常玩的地图选两个血包，各设计一条穿过目标点的滚动路线。每条连跑五遍，记录撞墙失速次数。",
+      "Choose two health packs on a familiar map. Plan a roll-through route to each via the objective. Run each five times and count collisions that kill your speed."
+    ],
+    "video": {
+      "title": "The Advanced Wrecking Ball Guide 2026 | Elite Ball Knowledge",
+      "url": "https://www.youtube.com/watch?v=Qv9bDSz7feE&t=825s",
+      "author": "redeznt",
+      "watch": [
+        "重点对照试探与强开的章节，再看侦察、选位、切入和撤离四步如何衔接。",
+        "Compare soft and hard engages, then follow the sequence from scouting and setup through the strike and reset."
+      ]
+    }
+  },
+  {
+    "slug": "zarya",
+    "focus": [
+      "看见伤害再交泡，留泡过角",
+      "Bubble visible damage and keep one for the corner"
+    ],
+    "tips": [
+      {
+        "cue": [
+          "对方隔墙试探射击",
+          "The enemy pokes from cover"
+        ],
+        "act": [
+          "贴拐角短暂露身，看到火箭、榴弹或密集子弹已经飞来再开粒子屏障。吸到第一轮伤害后回墙边，等下一次推进。",
+          "Peek briefly from the corner and use Particle Barrier once rockets, grenades or sustained shots are already coming. Take the first burst, then return to the corner for the next push."
+        ],
+        "avoid": [
+          "对手已经停火时别继续送第二个泡。能量高也要给撤退留资源。",
+          "Avoid spending another bubble into silence. Even at high energy, keep protection for the retreat."
+        ]
+      },
+      {
+        "cue": [
+          "队友即将落进敌阵",
+          "An ally is about to land in the enemy team"
+        ],
+        "act": [
+          "镜头跟着突进队友，等他落地、对手转枪时再给投射屏障。趁注意力都在他身上，自己从另一侧靠近，用光束集火同一人。",
+          "Track your diving ally and project a barrier as they land and enemy guns turn. While attention is split, move in from another angle and beam the same target."
+        ],
+        "avoid": [
+          "队友仍在掩体后或正开自身防御时先等，两个保护同时结束很危险。",
+          "Wait while your ally is behind cover or using their own defense. Stacking both leaves them exposed afterward."
+        ]
+      },
+      {
+        "cue": [
+          "几名敌人退到同一面墙边",
+          "Several enemies retreat along one wall"
+        ],
+        "act": [
+          "先确认队友看得到这面墙，再用榴弹逼对方交矩阵或吸收技能。看准拦截结束，把重力喷涌打向人群脚边，跟上范围伤害。",
+          "Confirm your team sees the wall. Pressure with grenades to draw Matrix or Grasp. Once interception ends, fire Graviton Surge at the group's feet and follow with splash damage."
+        ],
+        "avoid": [
+          "队友正在回场时先留大。只吸住一人也要确保有人能补伤害。",
+          "Save Grav while teammates respawn. Even a single-target Grav needs enough follow-up damage."
+        ]
+      }
+    ],
+    "review": [
+      "复盘十个屏障，分别记下挡到爆发、和队友防御重叠、完全没受伤的次数。",
+      "Review ten barriers. Count burst damage blocked, overlaps with allied defenses and bubbles that took no damage."
+    ],
+    "drill": [
+      "下一局只练第一轮交泡。连续五场团战，记下开泡前看到的具体来火，目标至少四次挡住伤害。",
+      "In your next game, track the first bubble of five fights. Name the incoming attack before casting and aim to block damage at least four times."
+    ],
+    "video": {
+      "title": "Zarya Educational Unranked To Champion (Full Series)",
+      "url": "https://www.youtube.com/watch?v=HYbYyoLRa8s",
+      "author": "qrxu",
+      "watch": [
+        "在每次给队友套泡时暂停，看对方枪口、自己的能量，以及下一次能安全前压的时机。",
+        "Pause on ally bubbles. Check enemy aim, current energy and the next safe opportunity to advance."
+      ]
+    }
+  }
+]

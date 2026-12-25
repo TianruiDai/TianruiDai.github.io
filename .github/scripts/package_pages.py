@@ -19,6 +19,10 @@ def package(root):
             continue
         if path.is_symlink():
             raise ValueError(f"Expected static files only: {rel}")
+        # Next emits an optional prefetch fragment with "$" in its name.
+        # Mirror paths exclude "$". Guide links use full HTML navigation.
+        if rel.parts[0] == "overwatch-knowledge" and path.name == "__next.overwatch-knowledge.$d$hero.__PAGE__.txt":
+            continue
         if path.is_file():
             files.append(rel)
 
