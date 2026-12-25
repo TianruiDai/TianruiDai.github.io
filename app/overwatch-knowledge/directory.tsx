@@ -2,8 +2,8 @@
 
 import { useLanguage } from "@/components/Language";
 import { Icon } from "@/components/Instruments";
-import { guideName, roles, roleNames, patch, root, type Card } from "@/data/ow/model";
-import { Face, RoleIcon, Sources } from "./common";
+import { guideName, roles, roleNames, root, type Card } from "@/data/ow/model";
+import { Face, RoleIcon } from "./common";
 import { filter, useFilters } from "./location";
 
 const options = ["all", ...roles] as const;
@@ -27,11 +27,9 @@ export default function Directory({ cards }: {cards: Card[]}) {
   return <>
     <header className="ow-banner">
       <div className="ow-intro">
-        <a href={patch} className="ow-kicker" target="_blank" rel="noreferrer">
-          <i/> 2026 S06 <b>/</b> 5V5 <b>/</b> 12.23 <Icon name="external"/>
-        </a>
+        <div className="ow-kicker"><i/> OVERWATCH <b>/</b> 5V5</div>
         <h1 aria-label={guideName}>{guideName.slice(0, 2)}<span>{guideName.slice(2)}</span></h1>
-        <p>{zh ? "守望先锋英雄手册" : "Hero field guide"}<b> / </b>{zh ? "实战技巧、训练与录像复盘" : "Tactics, drills and VOD review"}</p>
+        <p>{zh ? "守望先锋英雄手册" : "Overwatch hero guide"}</p>
       </div>
       <div className="ow-art" aria-hidden="true">
         <i/><span/><span/><span/>
@@ -61,8 +59,6 @@ export default function Directory({ cards }: {cards: Card[]}) {
       return <section className="ow-group" key={key} data-role={key}>
         <div className="ow-section">
           <h2><RoleIcon role={key} />{roleNames[key][lang]}{zh && <small>{roleNames[key][1]}</small>}</h2>
-          {key === "tank" && matches.some(h=>h.slug==="winston") && <a href={root+"winston/"+query+"#film"}>
-            {zh ? "温斯顿录像复盘" : "Winston VOD review"}<Icon name="arrow"/></a>}
         </div>
         <ul className="ow-cards">
           {matches.filter(h => h.role === key).map(h => <li key={h.slug} id={h.slug}>
@@ -80,6 +76,5 @@ export default function Directory({ cards }: {cards: Card[]}) {
         </ul>
       </section>;
     })}
-    <Sources zh={zh}/>
   </>;
 }

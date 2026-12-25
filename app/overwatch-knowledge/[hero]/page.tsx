@@ -18,7 +18,7 @@ async function getGuide({params}: Props) {
 export async function generateMetadata(props: Props) {
   const g = await getGuide(props);
   const title = [...new Set([g.zh,g.name])].join(" ") + " · " + guideName;
-  const description = g.focus[0] + " · " + g.focus[1];
+  const description = g.basics[0];
   return { title, description, openGraph: { title, description } };
 }
 

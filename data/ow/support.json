@@ -2,1205 +2,1009 @@
   {
     "slug": "ana",
     "focus": [
-      "先找队友能补枪的禁疗角度",
-      "Land anti-nades your team can follow up on"
+      "队友能补枪时再扔禁疗瓶",
+      "Time anti-nades for follow-up"
+    ],
+    "basics": [
+      "开镜射击适合远处横移的目标。近处不开镜，瞄准移动方向稍微提前开枪，打完还能看见两侧的动静。",
+      "Scope in to track distant targets moving across open ground. Up close, lead unscoped shots slightly to keep the flanks in view."
+    ],
+    "plan": [
+      "开局站在能看到前排和侧门的墙角。重装过弯，安娜提前横移找下一条治疗视线。有人绕后时，沿墙往另一名支援身边退。",
+      "Start at a corner overlooking the frontline and a side door. Shift to the next sightline before the tank turns the bend. Against a flank, back up along the wall toward the other support."
     ],
     "tips": [
       {
         "cue": [
-          "敌方重装刚绕过拐角",
-          "Their tank has just rounded the corner"
+          "两边重装贴身时往哪儿扔瓶",
+          "Nading both tanks"
         ],
         "act": [
-          "先看己方输出的枪线。等对手走出屏障、和己方重装贴身时，往两人脚边扔瓶，一次爆炸同时给队友增疗、给对手禁疗。",
-          "Check your damage heroes’ sightlines. When their tank steps past a barrier to brawl with yours, splash both at the feet to amplify healing on one and deny it on the other."
+          "等对面重装走出屏障，往两人脚下扔瓶。对面吃禁疗，自家重装同时获得治疗和增疗。",
+          "Once the enemy tank steps past the barrier, splash the ground between both tanks. The same nade denies enemy healing and boosts healing on the friendly tank."
         ],
         "avoid": [
-          "队友还在换弹或转点，就留到下一次贴身再扔。",
-          "If your team is reloading or rotating, save the nade for the next clash."
+          "队友还在换弹或绕路，禁疗往往没人能跟。",
+          "If teammates are reloading or rotating, they may miss the chance to shoot a purple tank."
         ]
       },
       {
         "cue": [
-          "听到侧门有脚步",
-          "Footsteps at the side door"
+          "侧门的睡针",
+          "Covering the side door"
         ],
         "act": [
-          "关镜贴住门框，准星放在来人落地的高度。等对手交完位移、走直线贴近时再打麻醉镖，命中后先标记再挪到另一侧掩体。",
-          "Unscope and hug the doorframe. Aim where the flanker will land. Dart them as they close in a straight line after using mobility, ping the sleeper and move to fresh cover."
+          "听到脚步就关镜贴住门框。来人交完位移，沿直线逼近时再出针。",
+          "Unscope at the sound of footsteps and hug the doorframe. Dart the flanker on the straight approach after their movement ability ends."
         ],
         "avoid": [
-          "没人能跟伤害时别急着补枪，先把距离拉开。",
-          "If nobody can follow up, get clear before you risk waking them."
+          "对方还在空中变向，准星先放在预计的落点。",
+          "While the flanker can still change direction in the air, aim at the likely landing spot."
         ]
       },
       {
         "cue": [
-          "队友准备越过矮墙",
-          "An ally is about to vault a wall"
+          "睡到人以后",
+          "After a sleep"
         ],
         "act": [
-          "提前横移到能看见落点的窗口，开镜跟住队友。等他落进敌阵、能立即出手时再给纳米激素，让减伤覆盖第一轮集火。",
-          "Move to a window overlooking the landing and track your ally through the scope. Nano as they make contact so the damage reduction covers the first volley."
+          "标记睡着的敌人，挪到附近另一处掩体，等队友到位再一起打醒。",
+          "Ping the sleeping target, move to fresh cover and coordinate the wake-up with a teammate."
         ],
         "avoid": [
-          "对方已经撤出攻击范围时，先等队友追到攻击范围内。",
-          "If the enemy has backed out of reach, wait for your ally to catch up."
+          "没人来补枪时，留他睡着能多争取几秒撤退。",
+          "Leaving an isolated target asleep buys extra time to get away."
         ]
       }
     ],
-    "review": [
-      "回看最近五次进攻瓶，几次禁疗后队友马上打中了同一目标？",
-      "On your last five offensive nades, how often did an ally immediately hit the purple target?"
-    ],
-    "drill": [
-      "连续五波交战，扔瓶前先说出能补枪的队友，争取三次在同一目标上形成集火。",
-      "For five fights, name the ally who can follow up before throwing. Aim for three coordinated hits on the same target."
-    ],
-    "video": {
-      "title": "Support Guide · Ana (13:10)",
-      "url": "https://www.youtube.com/watch?v=hX-eiEjf8mw&t=790s",
-      "author": "Spilo",
-      "watch": [
-        "看安娜站位的变化，暂停找出她能同时看见前排和侧门的位置。",
-        "Pause on Ana’s rotations and look for a spot that covers both the frontline and the side entrance."
-      ],
-      "bili": {
-        "id": "BV1nopv6hEUC",
-        "author": "守望先锋",
-        "date": "2026.10",
-        "topic": [
-          "官方新手教学",
-          "Official starter guide"
-        ]
-      }
-    }
+    "ultimate": [
+      "队友准备越墙进场时，提前找好能看见落点的位置。等他落地能打到人、对面也开始集火时给纳米激素，增伤和减伤都用得上。对方已经退远，等队友追进射程再给。",
+      "Move to a spot overlooking the landing before an ally dives over a wall. Nano as they reach their target and draw fire to get value from both the damage boost and damage reduction. If the enemy backs away, wait for the diver to close the gap."
+    ]
   },
   {
     "slug": "baptiste",
     "focus": [
-      "灯藏墙后，榴弹和点射穿插",
-      "Hide the lamp and weave bursts between heals"
+      "队友看得见灯，对手拆不到",
+      "Keep the lamp out of enemy sight"
+    ],
+    "basics": [
+      "治疗榴弹瞄队友脚边，三连发跟着敌人上半身走。队友血量稳定时，在两发榴弹之间穿插一轮点射。",
+      "Aim healing grenades at allied feet and track the enemy’s upper body through each burst. Weave a burst between grenades while teammates are stable."
+    ],
+    "plan": [
+      "蹲跳上车旁高台，靠台沿往下打。前排推进时跟到下一处能俯视车道的位置，被人逼近就从高台背面落到队友身边。",
+      "Use Exo Boots to reach high ground beside the cart. Move between ledges overlooking its route as the tank advances. If pressured, drop off the back toward teammates."
     ],
     "tips": [
       {
         "cue": [
-          "队友守在车边",
-          "Your tank is holding the cart"
+          "高台上的准星位置",
+          "Vertical aim on high ground"
         ],
         "act": [
-          "蹲下蓄力跳上车侧高台，把队友脚边和敌方胸口放在同一条竖线上。榴弹落向地面后抬枪打一轮，再压回队友脚下。",
-          "Charge Exo Boots and take the ledge beside the cart. Line up your teammate’s feet below an enemy’s chest. Lob a heal, lift for a burst, then drop your aim back down."
+          "调整站位，让队友的脚刚好在对手胸口下方。打完一发榴弹，准星往上抬就能接点射。",
+          "Line up a teammate’s feet just below an enemy’s chest on screen. A small upward flick takes the crosshair from a heal to a burst."
         ],
         "avoid": [
-          "队友血量连续下滑时，先用榴弹把血线稳住。",
-          "If health keeps dropping, prioritize consecutive healing shots."
+          "队友血量还在往下掉，就连续打治疗弹。",
+          "Chain healing grenades when health keeps dropping."
         ]
       },
       {
         "cue": [
-          "拐角有人被集火",
-          "An ally is pinned at a corner"
+          "把灯藏进拐角",
+          "Lamp around a corner"
         ],
         "act": [
-          "把维生力场扔在拐角内侧，让装置看得见队友、对枪的敌人却打不到它。趁保护还在，往队友脚下补榴弹并示意他退进来。",
-          "Place Immortality Field inside the corner. Keep the drone in sight of your ally but hidden from the shooter. Send heals at their feet and call them back while protected."
+          "维生力场往墙角内侧扔，让队友能直接看见装置，对面的射手却得绕出来才能拆。",
+          "Tuck the lamp inside a corner. The teammate needs a clear line to the drone while the shooter should have to step out to break it."
         ],
         "avoid": [
-          "装置和队友隔着实墙时，光圈看似覆盖也要换落点。",
-          "If a wall cuts the drone’s sightline, move the throw even if the ring seems to reach."
+          "地上的圈能越过墙角，隔着实墙的队友却吃不到保护。",
+          "The ring can extend around a wall even when the protection can’t."
         ]
       },
       {
         "cue": [
-          "两名队友同时掉到半血以下",
-          "Two allies fall below half health"
+          "两人同时掉到半血以下",
+          "Two allies below half"
         ],
         "act": [
-          "沿掩体靠到两人中间，开愈合冲击吃到低血量时更强的即时治疗，再把下一发榴弹给正被追打的队友。",
-          "Move between them using cover. Trigger Regenerative Burst for the stronger instant heal on low targets, then put the next grenade on whoever is still taking fire."
+          "贴着掩体靠到两人中间开愈合冲击。半血以下的目标能吃到双倍即时治疗，下一发榴弹再给仍在挨打的人。",
+          "Move within range of both allies and use Regenerative Burst. The instant heal doubles below half health. Follow up on the ally still under fire."
         ],
         "avoid": [
-          "敌方还有致命爆发时，别为了同时奶到两人走进火线。",
-          "If another lethal burst is coming, avoid stepping into the open to catch both."
+          "两人离得太远，先救不用走进枪线就能奶到的那个。",
+          "If they’re split, prioritize the ally within safe reach."
         ]
       }
     ],
-    "review": [
-      "最近三盏灯里，有几盏敌人站在原来的位置就能直接拆掉？",
-      "Of your last three lamps, how many could the enemy shoot without moving?"
-    ],
-    "drill": [
-      "自定义地图选三个墙角，各投两次灯，换到敌方视角确认装置藏好、队友仍能看见它。",
-      "In a custom game, try two throws at each of three corners. Check both sightlines in replay. The drone should be hidden from enemies and visible to allies."
-    ],
-    "video": {
-      "title": "《守望先锋》新手英雄教学-巴蒂斯特",
-      "url": "https://www.bilibili.com/video/BV15Gpi6nE7T/",
-      "author": "守望先锋",
-      "watch": [
-        "对照榴弹的落点和维生力场的位置，找出哪些投掷需要预留飞行时间。",
-        "Compare grenade and lamp landings. Notice how early you need to throw each one."
-      ],
-      "en": "Baptiste · Beginner guide",
-      "date": "2026.10"
-    }
+    "ultimate": [
+      "队友已经装好弹，对面正穿过窄门或长直道时，把增幅矩阵放在己方枪口前。站在矩阵后也能用治疗榴弹救前排。敌人退回拐角，或队友马上要穿过矩阵往前冲，开大能打到的时间就很短。",
+      "Place Amplification Matrix in front of loaded allies as enemies cross a choke or long lane. Healing grenades fired through it can also save the frontline. Hold it if enemies are ducking behind a corner or allies are about to rush past the window."
+    ]
   },
   {
     "slug": "brigitte",
     "focus": [
-      "先用飞锤拦人，盾击留着撤",
-      "Whip them away and keep Bash for the exit"
+      "飞锤拦人，盾击留着撤",
+      "Keep Bash for the way out"
+    ],
+    "basics": [
+      "流星飞锤命中就能触发鼓舞。先找门边容易打中的目标，出锤后退回墙边，留意身后队友离自己有多远。",
+      "Whip Shot triggers Inspire on hit. Look for an exposed target at the doorway, then tuck back into cover and check the distance to nearby allies."
+    ],
+    "plan": [
+      "站在另一位支援斜前方，守住对面最容易绕进来的门。敌人起跳时往回收，两人一起处理落地的目标。守不住门就退到下个墙角。",
+      "Stand a step ahead of the other support, offset toward the flank entrance. Fall back as a diver jumps in and fight the landing together. Give up the door for the next corner if needed."
     ],
     "tips": [
       {
         "cue": [
-          "温斯顿起跳扑向后排",
-          "Winston leaps for your backline"
+          "温斯顿还在半空",
+          "Catching Winston mid-jump"
         ],
         "act": [
-          "站在另一名支援斜前方，等温斯顿越过屋檐、飞行路线确定后再甩飞锤。把他推离预定落点，随即退回队友身旁。",
-          "Stand diagonally ahead of your other support. Once Winston clears the roofline and commits to his arc, Whip Shot him off course and fall back to your teammate."
+          "等温斯顿飞过屋檐、能看出落点了，再用飞锤把他抽偏，让他落地时离后排远一点。",
+          "Wait until Winston clears the roof and his jump arc is clear. Whip him off course so he lands short of the backline."
         ],
         "avoid": [
-          "他已落地开罩时先绕到罩外，别隔着屏障空甩。",
-          "If the bubble is already down, step outside and wait for a clear whip."
+          "他已经落地交罩，就得绕到能直接打到他的一侧。",
+          "Once the bubble is down, find a clear angle on Winston before using Whip Shot."
         ]
       },
       {
         "cue": [
-          "侧路队友准备探头",
-          "A teammate is peeking a flank"
+          "侧翼快要拐出视野",
+          "Packing a flanker"
         ],
         "act": [
-          "留意侧路队友第一次掉血，在他绕出视野前给一个恢复包。回头用飞锤命中前排触发鼓舞，让身边队友也获得治疗。",
-          "Pack your flanker as they take the first hit, before they break sight. Turn back and whip the frontline to trigger Inspire for nearby allies."
+          "队友第一次掉血、还没拐出视野时给一包。随后转回正面，用飞锤触发鼓舞。",
+          "Pack the flanker on the first hit before they break sight. Turn back to the frontline for a Whip Shot to trigger Inspire."
         ],
         "avoid": [
-          "恢复包回得更慢了，别对轻伤队友连丢两包。",
-          "Packs take longer to come back. Avoid spending two on minor chip damage."
+          "恢复包现在要六秒才能回一层，轻伤时一包就够。",
+          "Packs take six seconds to replenish. One usually covers chip damage."
         ]
       },
       {
         "cue": [
-          "盾量见底，敌人还在压",
-          "Your barrier is about to break"
+          "盾快碎了怎么退",
+          "Escaping on low shield health"
         ],
         "act": [
-          "先找身后的门或楼梯，趁盾还没碎转身盾击回掩体，再面向追兵架盾。等对手穿门时，用近战打出鼓舞。",
-          "Pick a doorway or stairway behind you. Turn and Bash into cover while your shield is intact, then face the chase. Swing to trigger Inspire as they enter."
+          "趁盾还在，转身盾击进身后的门或楼梯间，落位后回头举盾。",
+          "Turn and Bash through a doorway or into a stairwell before the shield breaks. Face the chase with the shield up."
         ],
         "avoid": [
-          "退路上的敌人可能挡住冲刺，先看清路线再转身。",
-          "Check that an enemy won’t block the dash before you commit."
+          "盾击撞到人会停，转身前先看哪条路没人堵。",
+          "An enemy can stop Bash short. Check the exit lane first."
         ]
       }
     ],
-    "review": [
-      "第一次交盾击后，你离另一名支援更近了还是更远了？",
-      "After your first Bash, did you end up closer to your other support or farther away?"
-    ],
-    "drill": [
-      "记录五次敌人突进，争取三次先用飞锤改变对方落点，盾击仍能带你回到掩体。",
-      "Track five dives. Aim to disrupt three landings with Whip Shot while keeping Bash available to escape."
-    ],
-    "video": {
-      "title": "Support Guide · Brigitte (1:31:00)",
-      "url": "https://www.youtube.com/watch?v=hX-eiEjf8mw&t=5460s",
-      "author": "Spilo",
-      "watch": [
-        "看布丽吉塔和另一位支援的间距，留意何时守门、何时回身。",
-        "Watch the distance between supports and when Brigitte turns back from guarding a doorway."
-      ],
-      "bili": {
-        "id": "BV1hhoNYjE71",
-        "author": "凸包里的毛线",
-        "date": "2025.04",
-        "topic": [
-          "基础讲解",
-          "Fundamentals"
-        ]
-      }
-    }
+    "ultimate": [
+      "对面几个人同时跳后排，或双方即将在窄门贴身时，靠近队友开集结号令。强化后的盾能挡住正面火力，身边的队友也能获得额外生命。队友还散在两侧，或敌人已经撤走，就留到下次接战。",
+      "Use Rally near teammates as several divers commit or a brawl starts at a choke. Face the reinforced shield into the main threat while nearby allies gain overhealth. Save it if the team is spread across both flanks or the enemy has already disengaged."
+    ]
   },
   {
     "slug": "doctrine",
     "focus": [
-      "先选灌注用途，再按下一招",
-      "Decide what to infuse before you press it"
+      "用灌注打穿透弹、强化无人机或飞上高台",
+      "Infuse a piercing shot, boost both players or fly to high ground"
+    ],
+    "basics": [
+      "灌注会强化紧接着用的技能。先找好目标和角度，再接永生权杖、焕生无人机或迅影疾行，避免临时赶路把强化用掉。",
+      "Infuse empowers the next ability. Set up the angle before activating it so a last-second dash won’t consume a charge meant for a shot or drones."
+    ],
+    "plan": [
+      "跟在前排侧后方，保持权杖能打到人的中距离。队友探头时一起打同一个目标。侧面有人逼近，沿墙疾行撤进门内或飞上高台。",
+      "Play just behind the tank and off to one side, within scepter range. Focus the same target when allies peek. If flanked, dash through a doorway or fly to higher ground."
     ],
     "tips": [
       {
         "cue": [
-          "两边前排挤在门口",
-          "Both frontlines crowd a doorway"
+          "穿透弹怎么对齐",
+          "Lining up the piercing shot"
         ],
         "act": [
-          "往侧面挪半步，让受伤队友和敌人排成一线。确认角度后灌注，紧接着用永生权杖打出穿透弹，一发兼顾治疗和压血。",
-          "Sidestep until a wounded ally and an enemy line up. Infuse, then fire the piercing Eternal Scepter shot immediately to heal one and pressure the other."
+          "两边前排挤在门口时横移半步，让受伤队友和敌人在准星里重叠，再打灌注权杖，一枪同时治疗和造成伤害。",
+          "Sidestep until a wounded ally and an enemy line up in the doorway. The infused scepter shot can heal one and damage the other."
         ],
         "avoid": [
-          "灌注后别顺手开位移，否则强化会用在位移上。",
-          "Moving with Shrouded Momentum first will spend the infusion on the dash."
+          "目标已经分开，穿透弹就很难同时打到两人。",
+          "Once they split, it’s hard to get both effects from one shot."
         ]
       },
       {
         "cue": [
-          "你和输出都在对枪",
-          "You and a damage hero are trading shots"
+          "两人一起探头",
+          "Drones for a shared peek"
         ],
         "act": [
-          "等队友换好弹、准备再次探头时开灌注，再把焕生无人机给他。这样两人都能获得治疗和攻速，趁同一轮探头压一个目标。",
-          "Wait for your damage hero to reload and peek again. Infuse the drones and send them to that ally. Both of you get healing and attack speed for a coordinated peek."
+          "等队友换好弹，先开灌注，再把焕生无人机给他。两人都能带着治疗和攻速加成出去对枪。",
+          "Wait out the reload, then send infused drones to the ally. Both players can take the peek with healing and extra attack speed."
         ],
         "avoid": [
-          "只有队友在受压时可用普通无人机，把灌注留给转场。",
-          "If only your ally is exposed, use regular drones and save Infuse to reposition."
+          "只有队友在外面挨打，普通无人机就能照顾他。",
+          "Regular drones are enough when only the ally is exposed."
         ]
       },
       {
         "cue": [
-          "对手绕过楼梯逼近",
-          "A flanker reaches the stairs"
+          "楼梯口有人绕后",
+          "A flank up the stairs"
         ],
         "act": [
-          "先看平台边缘。能沿平地进门就直接迅影疾行，需要越过高差才灌注起飞，落到栏墙后立刻回头找队友的血条。",
-          "Check the ledge. Dash normally for a level doorway. Infuse for flight only when you need the height, land behind a solid rail and check your allies."
+          "同一层有门就直接疾行进去。需要越过高差才灌注起飞，落在台沿后再转身找队友。",
+          "Use a regular dash to reach a door on the same floor. Infuse for flight to clear a ledge, land behind cover and turn back to the team."
         ],
         "avoid": [
-          "疾行的持续时间已缩短，别照旧从远处起步横穿空地。",
-          "The dash is shorter now. Start closer to cover before crossing open ground."
+          "起步离台沿太远，容易在飞到高台之前落地。",
+          "Starting too far from the ledge can leave you short of the high ground."
         ]
       }
     ],
-    "review": [
-      "回看三次灌注，下一招实际强化的技能和当时最需要的技能一致吗？",
-      "For three infusions, did the ability that used the charge match what the fight needed?"
-    ],
-    "drill": [
-      "靶场轮流练穿透弹、双人无人机和上高台各三次，九次里争取零次误用灌注。",
-      "Rotate through piercing shots, double drones and flights to high ground three times each. Aim for nine correct infusions."
-    ],
-    "video": {
-      "title": "Overwatch - EVERY DOCTRINE ABILITY | Full Breakdown Guide & Tips",
-      "url": "https://www.youtube.com/watch?v=w-LEVZbx7dM&t=35s",
-      "author": "KarQ",
-      "watch": [
-        "比较普通和灌注状态下三种技能的变化，注意按键先后。",
-        "Compare all three abilities with and without Infuse and check the input order."
-      ],
-      "bili": {
-        "id": "BV1k5YY6mEDG",
-        "author": "MINSEA最小的海",
-        "date": "2026.09",
-        "topic": [
-          "技能与威能详解",
-          "Abilities and perks"
-        ]
-      }
-    }
+    "ultimate": [
+      "双方在车边或门口贴身交火时，朝人群最密的地方放救赎恩典。十米范围内，敌人的生命上限会降低，队友则获得额外生命。趁这时和队友集火同一个目标。",
+      "Use Deliverance when both teams close in around the cart or a doorway. Within ten meters, enemies lose maximum health and allies gain overhealth. Focus the same target as your teammates while the effect lasts."
+    ]
   },
   {
     "slug": "illari",
     "focus": [
-      "光塔照住队友，自己另找角度",
-      "Let the pylon heal while you take a second angle"
+      "光塔照住前排，自己从侧面架枪",
+      "Heal the frontline from a second angle"
+    ],
+    "basics": [
+      "阳焰步枪开火后会自动充能。远处对枪时等充满再打，队友突然掉血就转身用治疗光束，注意光束能量还剩多少。",
+      "Solar Rifle recharges between shots. Wait for full charge in a long-range duel and switch to the healing beam for sudden damage. Watch the energy meter."
+    ],
+    "plan": [
+      "先放塔，再去相邻的窗口架枪。对面回头看窗口，就得暂时放开正面。有人贴近时往墙角撤，用烈日冲击拉开距离。",
+      "Set the pylon before taking a nearby window. Turning to contest the window takes pressure off the frontline. Back toward a corner and use Outburst to escape a dive."
     ],
     "tips": [
       {
         "cue": [
-          "队伍刚站稳拐角",
-          "Your team settles on a corner"
+          "门框上方的塔位",
+          "A pylon above the door"
         ],
         "act": [
-          "把治疗光塔贴在己方门框上方的内墙，退两步确认光束能接到前排。再从相邻窗口架枪，迫使敌人在你和正面之间转身。",
-          "Place the pylon high on the inside wall above your doorway. Step back to check the beam reaches your tank. Peek a nearby window so enemies have to turn away from main to face you."
+          "把光塔贴在门框上方的内墙，确认光束能接上前排，对面的射手从正面又看不见塔。",
+          "Place the pylon high on the inside wall. Check that it reaches the tank while staying hidden from the enemy approach."
         ],
         "avoid": [
-          "前排一过弯就检查覆盖，趁塔还安全及时换位置。",
-          "Check coverage as your tank turns the corner. Move the pylon while it’s still safe."
+          "重装一拐弯，原来的塔位就可能奶不到了。",
+          "A single turn around the corner can put the tank out of reach."
         ]
       },
       {
         "cue": [
-          "对方射手反复探同一扇窗",
-          "A shooter keeps peeking the same window"
+          "对面长枪总从同一扇窗露脸",
+          "They keep peeking the same window"
         ],
         "act": [
-          "开枪后缩回墙内让步枪自动充能，把准星放回窗沿的头线。充好再横移露出枪口，打完一发就收身，逼对手重新瞄准。",
-          "Duck behind cover to recharge after each shot. Keep your crosshair at head height on the window. Strafe out with a charged shot and tuck back in before they can adjust."
+          "打一枪就缩回墙后，等步枪自己充好。准星一直放在窗口齐头的位置，充满再横拉出去打一枪，打完收回来。",
+          "Duck behind the wall while your rifle recharges. Keep your crosshair at head level on the window, strafe out on a full charge and tuck back in after the shot."
         ],
         "avoid": [
-          "队友正在吃爆发就先用光束救人，别指望单靠塔扛住。",
-          "Switch to the beam for burst damage. The pylon may fall behind."
+          "队友突然掉了一大截血，先用治疗光束把人抬起来。光塔单独奶不过来。",
+          "If a teammate takes a big hit, switch to your healing beam. The pylon can fall behind fast."
         ]
       },
       {
         "cue": [
-          "多个敌人退向同一个门洞",
-          "Several enemies retreat to one doorway"
+          "被贴脸时往哪儿弹",
+          "Choosing an Outburst exit"
         ],
         "act": [
-          "等能吞弹或净化的技能交过，朝敌人退路打出桎梏灼日。标记最难进掩体的那个人，和队友一起补伤害触发爆炸。",
-          "Wait out projectile denial or cleanse, then fire Captive Sun across the retreat. Ping whoever is farthest from cover and focus them together to trigger the explosion."
+          "烈日冲击会沿移动方向弹出。先朝掩体走再按技能，能把近身的敌人推开，自己也能退到墙后。",
+          "Outburst follows the direction of movement. Move toward cover before activating it to knock the attacker away and land behind the wall."
         ],
         "avoid": [
-          "队友看不到门后时，别飞过墙独自追着印记打。",
-          "If allies lose sight of the doorway, avoid flying over the wall to chase a mark alone."
+          "要越过矮墙就按住跳跃。头顶有长枪在架时，贴地撤更安全。",
+          "Hold jump for extra height over a low wall. Stay low under a sniper’s sightline."
         ]
       }
     ],
-    "review": [
-      "最近三座光塔失效前，是敌人拆掉了它，还是队友早就走出了视线？",
-      "For your last three pylons, did enemies destroy them or did allies leave their sight first?"
-    ],
-    "drill": [
-      "在一张推车图上选三个拐角，每处找一个能照到车边、从敌方正面看不见的塔位。",
-      "Pick three cart corners on one escort map. Find a pylon spot at each that reaches the cart while hidden from the enemy approach."
-    ],
-    "video": {
-      "title": "The BEST Illari Guide: Advanced Tips, Tricks, & More!",
-      "url": "https://www.youtube.com/watch?v=EDmmyt0Oph4&t=160s",
-      "author": "Spilo",
-      "watch": [
-        "看光塔章节时切换到敌方视角思考，哪条路线能最先看见光塔？",
-        "In the pylon section, imagine the enemy approach. Which route exposes the pylon first?"
-      ],
-      "bili": {
-        "id": "BV1MPcfeuE7L",
-        "author": "凸包里的毛线",
-        "date": "2025.01",
-        "topic": [
-          "基础讲解",
-          "Fundamentals"
-        ]
-      }
-    }
+    "ultimate": [
+      "几名敌人正往同一扇门退，队友还能跟枪时，往退路上打桎梏灼日。标记离掩体最远的人，集火触发爆炸。先等矩阵或净化铃交过，免得大招被吃掉或标记被解掉。",
+      "Fire Captive Sun across a crowded retreat while allies still have an angle. Ping the marked enemy farthest from cover and focus them to trigger the explosion. Wait out Defense Matrix and Suzu if either could deny the shot or cleanse the mark."
+    ]
   },
   {
     "slug": "jetpack-cat",
     "focus": [
-      "接人前先找屋檐和返程燃料",
-      "Plan the roofline and fuel for the trip back"
+      "接人上高台，先找好下车点",
+      "Pick a safe drop-off before takeoff"
+    ],
+    "basics": [
+      "生物猫爪弹有散布，贴近受伤队友、瞄准躯干更容易打足治疗。普通飞行时观察燃料，把加速留给翻屋檐和穿越空地。",
+      "Aim the spread at an ally’s torso from closer range to land more healing pellets. Watch fuel during normal flight and save boosts for ledges and exposed crossings."
+    ],
+    "plan": [
+      "开团前把缺位移的队友送上高台，沿建筑外墙飞回队伍。交火后贴近受伤的人，借门框和屋檐躲开长枪。",
+      "Give a low-mobility teammate a lift before the fight, then follow the outside wall back. Stay near injured allies once shooting starts, using doors and overhangs to break sightlines."
     ],
     "tips": [
       {
         "cue": [
-          "没有位移的队友想上高台",
-          "A low-mobility ally wants high ground"
+          "接人上高台",
+          "A lift to high ground"
         ],
         "act": [
-          "先标记平台背面的落点，再贴墙开启救生索等队友挂上。普通飞行绕过屋角，最后一段才加速越过台沿，让队友在掩体后下车。",
-          "Ping a landing behind the ledge. Activate Lifeline by the wall and wait for the ally to attach. Cruise around the corner and boost over the lip so they can drop behind cover."
+          "标出平台背后的落点，贴墙开救生索，等队友挂好再绕过屋角。最后一段加速翻过台沿，让队友在掩体后下车。",
+          "Ping the sheltered landing, offer Lifeline by the wall and wait for the passenger. Round the corner and boost over the lip for a drop behind cover."
         ],
         "avoid": [
-          "载人时燃料回得慢，长航段中间要留能降落的屋顶。",
-          "Fuel returns more slowly with a passenger. Plan a rooftop stop on long routes."
+          "载人时燃料恢复慢，路长就挑个能中途落脚的屋顶。",
+          "Fuel refills more slowly with a passenger. Pick a rooftop stop for long trips."
         ]
       },
       {
         "cue": [
-          "队友在窄门被近身",
-          "An ally is cornered in a doorway"
+          "队友在门口被人贴脸",
+          "An enemy pins your teammate in a doorway"
         ],
         "act": [
-          "沿门框低飞到队友旁边，让敌人处在你面朝门外的一侧，开呼噜噜把人推离队友。贴着伤员后退，让后续治疗脉冲持续覆盖。",
-          "Fly low along the doorframe and get between the two players. Activate Purr to knock the attacker out of the doorway, then back up with your ally as the healing pulses accelerate."
+          "贴着门框低飞，钻到两人中间，开呼噜噜把追兵弹出门。跟着队友一起往后退，让他一直留在治疗范围里。",
+          "Fly low along the frame and slip between the two players. Pop Purr to knock the attacker outside, then back up with your teammate to keep them in the healing pulses."
         ],
         "avoid": [
-          "在对手身后开会把他送回己方后排，先换到两人中间。",
-          "Activating behind the attacker can push them into your backline. Get between them first."
+          "从敌人背后开呼噜噜，反而会把他送到自家后排脸上。",
+          "If you trigger Purr from behind the attacker, you’ll push them straight into your backline."
         ]
       },
       {
         "cue": [
-          "有敌人单独守在台边",
-          "An enemy is isolated on a ledge"
+          "拐角处怎么跟住伤员",
+          "Staying close through a turn"
         ],
         "act": [
-          "先规划把人带回哪条己方枪线，再用猫猫劫瞄准目标脚边俯冲。让他成为落点最近的敌人，挂住后沿墙拉向队友。",
-          "Choose a friendly sightline for the delivery. Dive at your target’s feet with Catnapper so they are closest to the impact. Once tethered, pull them along the wall toward your team."
+          "呼噜噜启动后治疗会越来越频繁。队友要拐弯时，沿内侧跟过去，让他留在治疗范围内。",
+          "Purr pulses faster over time. Follow the inside of the turn to keep a retreating ally in range."
         ],
         "avoid": [
-          "目标旁边站着另一名敌人时，换落点避免抓错人。",
-          "If another enemy crowds your target, adjust the landing to avoid grabbing the wrong one."
+          "一下加速冲得太远，后几次治疗就容易落空。",
+          "Boosting too far ahead can waste the later pulses."
         ]
       }
     ],
-    "review": [
-      "最近五次载人结束时，几次还有燃料飞回最近的掩体？",
-      "After the last five deliveries, how often did you have fuel to reach cover?"
-    ],
-    "drill": [
-      "约一名队友练三条上高台路线，每条往返两次，记录哪一段必须加速才能安全通过。",
-      "With a partner, run three rooftop routes twice each. Mark the stretch where a boost is essential for a safe crossing."
-    ],
-    "video": {
-      "title": "COMPLETE GUIDE: I studied Jetpack Cat to teach you what really matters!",
-      "url": "https://www.youtube.com/watch?v=V-8bPAncYTo&t=146s",
-      "author": "Guzzi",
-      "watch": [
-        "看接送队友的章节，观察起飞前的相对位置和下车点周围的掩体。",
-        "In the ally repositioning chapter, watch where both players start and what protects the drop-off."
-      ],
-      "bili": {
-        "id": "BV1JVc9zTERF",
-        "author": "凸包里的毛线",
-        "date": "2026.03",
-        "topic": [
-          "基础讲解",
-          "Fundamentals"
-        ]
-      }
-    }
+    "ultimate": [
+      "高台边缘有落单的敌人，队友又能打到台下时，用猫猫劫扑向目标脚边。落地后会拴住最近的敌人，沿墙把他拖进队友枪线。对方多人挤在一起容易抓错，等目标走开几步再扑。",
+      "Use Catnapper on an isolated defender when allies can shoot the area below the ledge. Dive at the target’s feet, then tow the nearest enemy along the wall into allied sightlines. Wait for separation if several enemies are close enough to be grabbed."
+    ]
   },
   {
     "slug": "juno",
     "focus": [
-      "环放在必经处，飞雷只锁关键人",
-      "Ring the route and lock the targets that matter"
+      "让队友一出掩体就吃到加速",
+      "Give allies speed as they leave cover"
+    ],
+    "basics": [
+      "医疗冲击枪一轮会连发多枪，准星要跟着队友或敌人移动。用二段跳调整高度，滑翔推进横向回到墙后。",
+      "Track the target through the entire Mediblaster burst. Use the double jump to adjust height and Glide Boost to get back behind a wall."
+    ],
+    "plan": [
+      "跟在前排斜后方，出门前把加速环放在大家都会经过的路上。过门后靠墙给队尾补血，留滑翔推进躲开侧面追兵。",
+      "Play behind the tank and slightly to one side. Set Hyper Ring on the shared path out. Heal stragglers from cover after the crossing and keep Glide Boost for flankers."
     ],
     "tips": [
       {
         "cue": [
-          "重装正走向一片空地",
-          "Your tank approaches an open crossing"
+          "把加速环放在近处的出口",
+          "Place Hyper Ring at the near exit"
         ],
         "act": [
-          "先标出对面要进的门，把超能环域放在己方刚出掩体就会穿过的位置。跟着最后一名队友横移，过门后回头接掉队的人。",
-          "Ping the far doorway. Place Hyper Ring where allies will pass through as they leave cover. Cross with the last player and turn back at the door to help stragglers."
+          "队伍要横穿空地，环放在己方出口，最先出门的人就能一路加速跑向对面的门。",
+          "Place the ring at the near exit so the first player through gets speed for the entire crossing."
         ],
         "avoid": [
-          "队友还在墙后换弹时，先等他们转身朝出口走。",
-          "If teammates are reloading behind the wall, wait for them to face the exit."
+          "大家还在换弹，就等他们朝出口走再放。",
+          "Let teammates finish reloading and turn toward the exit first."
         ]
       },
       {
         "cue": [
-          "矮墙挡住交战双方",
-          "A low wall hides the fight"
+          "从矮墙后起跳锁定飞雷",
+          "Locking on over a low wall"
         ],
         "act": [
-          "在墙后起跳，二段跳刚越过墙沿就开始锁脉冲星飞雷。先纳入被集火的队友和追兵，锁好就发射，随后滑回墙后。",
-          "Jump behind the wall and start locking Pulsar Torpedoes as your double jump clears the edge. Prioritize the ally under fire and their pursuer. Fire as soon as they lock and glide back."
+          "贴墙起跳，二段跳刚露头就锁飞雷。先把被集火的队友和追他的人框进来，锁好就打，滑回墙后。",
+          "Double jump from cover and start locking torpedoes as you clear the wall. Catch the teammate under fire and the enemy chasing them. Fire on lock and glide back down."
         ],
         "avoid": [
-          "锁定需要时间，敌方长枪在架你就放弃凑满目标。",
-          "Locks take time. Skip extra targets when a hitscan is watching you."
+          "对面长枪已经架住墙头，悬停太久容易被打中。",
+          "If a sniper is watching the wall, hovering for another lock leaves you exposed."
         ]
       },
       {
         "cue": [
-          "队伍准备沿长廊反推",
-          "Your team is ready to retake a hallway"
+          "从高处跟枪",
+          "Tracking from above"
         ],
         "act": [
-          "站在队伍后方沿长廊看向争夺点，等前排开始往前走再放轨道射线。跟着光柱移动，用主武器照顾没跟上光柱的人。",
-          "Line up behind the team facing the objective. Call Orbital Ray as the frontline starts moving. Travel with the beam and use your blaster on teammates who fall behind it."
+          "队友和敌人挤在一起时，二段跳升高一点，从上方更容易看清各自的位置，连发时也能跟住同一个人。",
+          "A small double jump separates overlapping targets on screen and makes it easier to track one player for a full burst."
         ],
         "avoid": [
-          "路线马上要直角转弯时，过弯后再放才能跟上队伍。",
-          "If a sharp turn is coming, cast after the turn so the ray follows the push."
+          "起跳前先看落点，别从一面墙后跳到另一条枪线上。",
+          "Check the landing first. A clear angle above one wall can expose another sightline."
         ]
       }
     ],
-    "review": [
-      "最近三次开环时，第一名队友是在穿过空地之前还是之后才吃到加速？",
-      "On your last three rings, did the first ally get speed before or after crossing the open?"
-    ],
-    "drill": [
-      "选一张控制图的两个常用出口，每处练三次放环，让第一位和最后一位队友都顺路穿过。",
-      "Pick two exits on a control map. Try three rings per exit that catch both the first and last allies without a detour."
-    ],
-    "video": {
-      "title": "The only Juno Guide you will EVER need",
-      "url": "https://www.youtube.com/watch?v=6rVGab2oaK0&t=684s",
-      "author": "Spilo",
-      "watch": [
-        "从加速环章节开始，观察环和队伍出发点之间隔了多远。",
-        "Start at the Hyper Ring chapter and compare ring placement with where the push begins."
-      ],
-      "bili": {
-        "id": "BV1Qjpi62E3a",
-        "author": "守望先锋",
-        "date": "2026.10",
-        "topic": [
-          "官方新手教学",
-          "Official starter guide"
-        ]
-      }
-    }
+    "ultimate": [
+      "队伍准备沿长廊反推时，站在队尾，等前排开始往前走再顺着走廊放轨道射线。光柱能治疗并增伤，没跟上的队友用主武器补血。光柱只走直线，前面马上要拐弯就过了弯再放。",
+      "Cast Orbital Ray from behind the team as the tank starts a push down a long lane. Move with the beam for healing and damage boost, and use the blaster on anyone falling behind. The ray travels straight, so wait until after a sharp turn."
+    ]
   },
   {
     "slug": "kiriko",
     "focus": [
-      "探侧路之前先选好瞬的落点",
-      "Find a teleport home before taking a flank"
+      "走侧路前，先找好能瞬回的队友",
+      "Pick a safe teleport before flanking"
+    ],
+    "basics": [
+      "符飞到队友身上需要时间，先看目标往哪儿走，移动时让飞行路线避开墙角。两轮符之间有空当，可以穿插苦无。",
+      "Ofuda take time to arrive. Track where the ally is moving and keep doorframes out of the flight path. Weave kunai between volleys of healing."
+    ],
+    "plan": [
+      "正面有队友架枪，就步行或爬墙去侧窗。对手回头瞄窗口时，用瞬回到有掩体的队友身旁，再从正面补血。",
+      "While teammates hold main, walk or climb to a side window. When the enemy turns, Swift Step to a teammate in cover and resume healing from the front."
     ],
     "tips": [
       {
         "cue": [
-          "队友架住正面，侧窗空着",
-          "Your team holds main and a side window is open"
+          "瞬回谁身边",
+          "Choosing a teleport target"
         ],
         "act": [
-          "先透过墙看清后方队友的位置，走路或爬墙上侧窗。朝敌人探头位置投苦无，等对方转身瞄你就用瞬回到队友身旁。",
-          "Locate a safe ally through the wall. Walk or climb to the side window, throw kunai at the peek and Swift Step back when enemies turn toward you."
+          "探头前先隔墙看一眼队友的位置。留在后面的队友往往比正在往人群里冲的队友更适合接应。",
+          "Check allied outlines through walls before peeking. A teammate holding back is usually a safer exit than one diving into the enemy."
         ],
         "avoid": [
-          "队友已一起压进敌阵时，先缩短侧路距离再出手。",
-          "If every exit has pushed into danger, take a shallower angle."
+          "全队都压进去了，侧拉就近一点，留条能走回来的路。",
+          "If everyone has pushed deep, take a shorter angle with a walking route back."
         ]
       },
       {
         "cue": [
-          "前排中了禁疗还在挨打",
-          "Your tank is anti-healed and still taking fire"
+          "前排吃了禁疗，还在往后退",
+          "Your tank is purple and backing up"
         ],
         "act": [
-          "瞄准队友撤退方向的脚边投铃，预留落地时间。听到净化后立刻补符，跟着横移保持视线，避免门框挡住飞行中的符。",
-          "Throw Suzu at the ground just ahead of the retreating tank. Allow for travel time. Send ofuda as the cleanse lands and move sideways to keep the flight path clear of the doorframe."
+          "铃往队友撤退方向的脚边提前扔，算上飞行时间。解掉禁疗马上补符，跟着队友横移，免得符撞在门框上。",
+          "Lead the retreat with Suzu so it hits the floor as your tank gets there. Send ofuda on the cleanse and sidestep with them to keep the papers clear of the doorframe."
         ],
         "avoid": [
-          "队友已经躲进安全房间时，留铃应对下一波爆发。",
-          "If the ally is already safe indoors, save Suzu for the next burst."
+          "他已经退进屋，外面的人打不到了，这个铃就能省下来。",
+          "If your tank made it indoors and the enemy lost the angle, keep Suzu for the next burst."
         ]
       },
       {
         "cue": [
-          "队伍在门口等进攻",
-          "Your team is staging by the door"
+          "苦无往哪儿扔",
+          "Aiming kunai at a peek"
         ],
         "act": [
-          "先看门另一侧是不是能持续交火的直道。等队友装好弹，从他们脚下朝目标方向放狐，再沿路径边缘交替投符和苦无。",
-          "Check for a clear fighting lane beyond the door. Wait for reloads, send Kitsune Rush from under your allies toward the objective, then weave healing and kunai along its edge."
+          "对方反复从同一扇门探头，把准星放在门边齐头的位置。补完一轮符，趁下轮治疗前往那里投苦无。",
+          "Pre-aim the edge of a repeated peek at head height. Send a kunai there between bursts of ofuda."
         ],
         "avoid": [
-          "敌人已绕到侧后方时，先帮队友转身再决定狐狸方向。",
-          "If the enemy has flanked, help your team turn before choosing the path."
+          "队友急需治疗时先看好血条，别为了补一刀转身追人。",
+          "When an ally needs healing, stay in position and leave the chase to someone else."
         ]
       }
     ],
-    "review": [
-      "回看最近三次用瞬后阵亡的片段，按键前你能看见落点旁的危险吗？",
-      "For your last three deaths after Swift Step, could you spot the danger at your destination before teleporting?"
-    ],
-    "drill": [
-      "连续五次走侧路，探头前先说出接应队友的名字，争取每次都能安全回到他身旁。",
-      "Take five off-angles. Name your exit ally before peeking and aim for five safe returns."
-    ],
-    "video": {
-      "title": "《守望先锋》新手英雄教学-雾子",
-      "url": "https://www.bilibili.com/video/BV1qs8q61E7o/",
-      "author": "守望先锋",
-      "watch": [
-        "重点看瞬的落点和铃的生效位置，分清抵达队友与保护队友的先后。",
-        "Compare Swift Step’s destination with Suzu’s impact point and notice when each takes effect."
-      ],
-      "en": "Kiriko · Beginner guide",
-      "date": "2026.08"
-    }
+    "ultimate": [
+      "队友换好弹，准备从门口一起往前压时，从脚下沿交火最久的直道开狐。队友沿途能加速、加快攻击和技能冷却。对面绕到背后，或队伍马上要转弯，就等队友确定进攻方向再放。",
+      "Start Kitsune Rush under freshly reloaded teammates as they push through the door. Aim down the lane where they can keep fighting with faster movement, attacks and cooldowns. Wait if a flank or a turn is about to change the direction of the fight."
+    ]
   },
   {
     "slug": "lifeweaver",
     "focus": [
-      "拉人之前先站好安全落点",
-      "Secure the landing before you pull"
+      "拉人前先给队友找个安全落点",
+      "Secure a safe landing before pulling"
+    ],
+    "basics": [
+      "灵花按住蓄力，松开治疗。血量危险的队友先给一朵，等他躲进掩体再蓄下一朵。换成棘刺时，灵花也会慢慢充能。",
+      "Hold to charge Healing Blossom and release to heal. Send an early blossom to an ally in danger and charge the next as they reach cover. Blossom charges slowly while thorns are equipped."
+    ],
+    "plan": [
+      "站在前排能看见的门框内侧或高台，身后留一条退路。侧面有人绕过来，用花台换到邻近阳台。前排想退却走不掉时，从掩体后拉人。",
+      "Play just inside a doorway or on high ground with a view of the tank and a way out. Take a Petal to the next balcony when flanked. Pull from cover when the tank tries to retreat and gets stuck."
     ],
     "tips": [
       {
         "cue": [
-          "前排交完位移还在吃伤害",
-          "Your tank has spent mobility and is still exposed"
+          "拉人时站哪儿",
+          "Where to stand for Life Grip"
         ],
         "act": [
-          "先退到门框内侧，保持能选中队友的角度。看到他转身想退却被卡住，再用生命之握拉回身边，落地立刻补花。",
-          "Step inside the doorway while keeping your tank in view. When they turn to leave but get pinned, use Life Grip from cover and greet them with a healing blossom."
+          "往门内收半步，保持能选中队友的角度。生命之握会把人拉到自己身边，队友落地就能躲开原来那条枪线。",
+          "Step just inside the doorway while keeping the ally in view. Life Grip brings them to the caster, so that half step can put the landing behind a wall."
         ],
         "avoid": [
-          "队友正在开大或独自续点时，先确认拉回不会丢点。",
-          "Check for an active ultimate or a last-second contest before pulling someone off the objective."
+          "队友正在开大或独自续点时，拉走他可能打断配合，甚至直接丢点。",
+          "Pulling an ally mid-ult or during a solo contest can cost the play or the point."
         ]
       },
       {
         "cue": [
-          "侧面楼梯传来脚步",
+          "听见有人从侧边上楼",
           "Footsteps on the side stairs"
         ],
         "act": [
-          "在邻近二楼阳台的空地提前铺花台，自己守在边缘。等追兵上楼再踩上去，升到台沿时跳向阳台，重新接上治疗视线。",
-          "Set Petal Platform in the open beside a balcony and wait at its edge. Step on as the flanker arrives, jump across near the top and reacquire your healing targets."
+          "在阳台旁找块空地，提前铺好花台，自己站在台边等。追兵一露头就踩上去，快升到顶时跳进阳台，转身继续奶队友。",
+          "Set a Petal beside the balcony and wait at the edge. Step on when the flanker appears, jump across near the top and turn back to heal your team."
         ],
         "avoid": [
-          "先看头顶有没有雨棚，平台被卡住就要改走楼梯。",
-          "Check overhead clearance. If an awning blocks the lift, use the stairs."
+          "先抬头看一眼。要是头顶有雨棚会卡住花台，就换条楼梯走。",
+          "Look up first. If an awning would stop the lift, take another staircase."
         ]
       },
       {
         "cue": [
-          "双方隔着门口互相消耗",
-          "Both teams trade chip damage through a door"
+          "隔着门对枪，队友血量还很稳",
+          "Both teams are poking through a door"
         ],
         "act": [
-          "队友血量安全时向门框边缘扫一轮棘刺，让灵花在后台充能。看到对面多人露头就切回治疗，优先接住最先被打中的人。",
-          "Fire a short Thorn Volley along the doorframe while allies are healthy and your blossom charges passively. Swap back as multiple enemies peek and heal the first ally hit."
+          "趁队友血量够，往门框边上扫一轮刺，让花自己慢慢蓄力。对面几个人一起探头，就换回花，谁先挨打先给谁。",
+          "Send a burst of thorns along the doorframe while your team is healthy. Your blossom charges in the background. Switch back as the enemy peeks together and heal the first teammate hit."
         ],
         "avoid": [
-          "被动充能较慢，预见大伤害时提前主动蓄花。",
-          "Passive charge is slower. Start charging manually when a burst is coming."
+          "花自己蓄得慢。看出对面要集火了，早点切回来手动蓄。",
+          "Passive charge is slow. If you see a burst coming, start charging the blossom yourself."
         ]
       }
     ],
-    "review": [
-      "最近三次拉人后，队友落地时还暴露在原来那条枪线上吗？",
-      "On your last three pulls, did the rescued ally land in the same line of fire?"
-    ],
-    "drill": [
-      "在自定义房间和队友选三个门洞，每处从正中和门框内侧各拉一次，比较落点暴露的角度。",
-      "Try three doorways with a partner. Pull once from the center and once from inside the frame, then compare enemy sightlines."
-    ],
-    "video": {
-      "title": "PRO Lifeweaver Tips: THREE Tricks to Rank Up in OW2",
-      "url": "https://www.youtube.com/watch?v=HHAqXNNQQIo&t=95s",
-      "author": "Spilo",
-      "watch": [
-        "看站位和花台两段，留意怎样保留对治疗目标的视线。",
-        "In the positioning and Petal sections, track how Lifeweaver keeps key allies in view."
-      ],
-      "bili": {
-        "id": "BV1GGXLYvET3",
-        "author": "凸包里的毛线",
-        "date": "2025.03",
-        "topic": [
-          "基础讲解",
-          "Fundamentals"
-        ]
-      }
-    }
+    "ultimate": [
+      "队友集中在车边或点内，几个人同时掉血又得继续争点时，在他们身边放生命之树。树长出来先抬一口血，后续还能持续分次治疗。队伍正要转点，或大半队友已经撤出范围，就等下一处交战再种。",
+      "Plant Tree of Life beside a group taking damage while holding the cart or contesting a point. The first heal lands as the tree sprouts, followed by regular pulses. Save it for the next fight if the team is rotating or most allies have left the area."
+    ]
   },
   {
     "slug": "lucio",
     "focus": [
-      "加速带人过门，音波切断追击",
-      "Speed allies through and boop pursuers away"
+      "过门前看一眼谁能跟上加速",
+      "Check who can follow before using Amp"
+    ],
+    "basics": [
+      "滑墙时视角朝前，提前看下一块能接上的墙面。切歌前留意身边有多少队友，过空地用加速，停下来换血时切治疗。",
+      "Look ahead to the next surface while wall riding. Check how many allies are in range when switching songs. Speed helps cross open ground and healing suits a stationary trade."
+    ],
+    "plan": [
+      "开团前在队伍侧面滑墙，等前后排靠近再一起过门。对方切后排就沿墙滑回去，把追兵推开，带受伤的队友绕进掩体。",
+      "Ride the wall beside the team and cross the choke when the backline catches up. Against a dive, skate back, boop the attacker away and speed the injured ally around a corner."
     ],
     "tips": [
       {
         "cue": [
-          "重装准备带队过窄门",
-          "Your tank is leading through a choke"
+          "强音开早了，队尾跟不上",
+          "Catching the backline with Amp"
         ],
         "act": [
-          "倒数后切到加速，等前排和后排都进入光环再开强音。沿门侧墙面滑行，回头看最后一人过门，再按掉血情况切回治疗。",
-          "Count down, switch to speed and Amp once both lines are in your aura. Ride the side wall and check that the last ally clears the doorway before switching to heals as needed."
+          "过窄门前倒数，切加速，等前后排都进光环再开强音。滑过门边时回头看最后一个人有没有跟上。",
+          "Count down the push and switch to speed. Amp when both the tank and backline are in the aura. Check the last player as the team crosses."
         ],
         "avoid": [
-          "后排还在远处时先回去接人，别独自加速冲出门。",
-          "If the backline is still distant, collect them before speeding through."
+          "后排离得远，先回去接一下，能让更多人一起穿过火力最密的地方。",
+          "Skate back for stragglers so the group crosses the exposed stretch together."
         ]
       },
       {
         "cue": [
-          "敌人贴到另一名支援脸上",
-          "A diver is on your other support"
+          "另一位支援被人切了",
+          "Someone’s on your other support"
         ],
         "act": [
-          "沿侧墙滑到队友身边，找一个能把敌人推向空地的角度。音波推出距离后立刻带队友加速绕墙，让追兵重新找路。",
-          "Ride the side wall to your ally and line up a boop into open space. Speed your teammate around a corner immediately so the diver has to find another route in."
+          "顺着侧墙滑到队友身边，把追他的人推向空地。随即切加速，带队友绕过墙角，逼对面重新追。",
+          "Ride the side wall back to your support. Boop the attacker into the open and speed your teammate around the corner before the attacker catches up."
         ],
         "avoid": [
-          "从敌人背后推可能帮他贴得更近，先看击退方向。",
-          "A boop from behind can help the diver close the gap. Check the direction first."
+          "从追兵背后推一下，很可能帮他追上队友。出手前先看人会往哪儿飞。",
+          "Check the knockback angle first. A boop from behind can send the diver right back onto your teammate."
         ]
       },
       {
         "cue": [
-          "听见敌方进攻大招",
-          "An enemy offensive ultimate starts"
+          "什么时候切回治疗",
+          "Switching back to heals"
         ],
         "act": [
-          "先从高墙落到靠近队友的低台，确认被集火的人在视线里，再开音障。护盾生效后用加速把人带离伤害区域。",
-          "Drop from the wall to a low surface near your team, check sight to the threatened ally and Beat. Once it lands, speed them out of danger."
+          "队友还在穿过空地时，继续加速能缩短挨打的时间。等队尾过门、大家停在墙后，再切治疗补血。",
+          "Keep speed up through the exposed crossing to cut time under fire. Switch to healing as the last player reaches cover and the group stops."
         ],
         "avoid": [
-          "还在高空就拍大，落地前队友可能已经扛不住。",
-          "Casting from high in the air may delay the landing past the lethal hit."
+          "前排已经停下来近身对打，就看血量提前切歌。",
+          "If the tank stops to brawl, switch earlier as health drops."
         ]
       }
     ],
-    "review": [
-      "每次开强音加速的瞬间，有几名队友在光环里并且正往同一方向走？",
-      "When you Amp speed, how many allies are in your aura and moving the same way?"
-    ],
-    "drill": [
-      "打五次过门配合，每次开强音前看一眼光环人数，至少三次带两名队友一起过门。",
-      "Run five choke crossings. Check your aura count before Amp and bring at least two allies through together on three attempts."
-    ],
-    "video": {
-      "title": "Support Guide · Lucio (2:51:40)",
-      "url": "https://www.youtube.com/watch?v=hX-eiEjf8mw&t=10300s",
-      "author": "Spilo",
-      "watch": [
-        "观察卢西奥什么时候离开墙面回到队友身边，尤其是交战前后。",
-        "Track when Lúcio leaves a wall to rejoin teammates, especially around first contact."
-      ],
-      "bili": {
-        "id": "BV1CMgez3EWE",
-        "author": "凸包里的毛线",
-        "date": "2025.07",
-        "topic": [
-          "基础讲解",
-          "Fundamentals"
-        ]
-      }
-    }
+    "ultimate": [
+      "听见敌方进攻大招，先看受威胁的队友在哪儿。靠近他们，从地面或低台开音障，让额外生命赶在爆发伤害前生效。音障要落地才算开出来，挂在高墙上起手很容易慢一步。",
+      "When an enemy ult starts, get close enough to see the threatened allies. Cast Sound Barrier from the ground or a low ledge so the overhealth arrives before the burst. Beat only takes effect on landing. A long drop can make it late."
+    ]
   },
   {
     "slug": "mercy",
     "focus": [
-      "蓝线跟着出手，飞行止于掩体",
-      "Boost the shot and end each flight in cover"
+      "队友开第一枪前就牵上蓝线",
+      "Have blue beam on for the first shot"
+    ],
+    "basics": [
+      "蓝线增伤，黄线治疗。看队友什么时候探头、开枪、换弹，在出手前切蓝线，退回掩体时再补血。牵线时可以转头看侧后方。",
+      "Boost as an ally peeks and heal as they duck back to reload. Once the beam connects, look around for threats on the flanks."
+    ],
+    "plan": [
+      "靠墙跟住正在对枪的队友，视野里另留一名能飞过去的队友。高台被绕后时，提前用守护天使换到另一面墙后。",
+      "Stay behind cover near the ally taking a duel. Keep a second teammate in sight as a flight option. Use Guardian Angel to switch corners before a flanker reaches the ledge."
     ],
     "tips": [
       {
         "cue": [
-          "队友正架枪等人露头",
-          "A teammate is holding an angle"
+          "什么时候换蓝线",
+          "Swapping the damage boost"
         ],
         "act": [
-          "在墙角接上蓝线，等敌人露头、队友打出第一轮伤害再判断是否转黄线。队友缩回换弹时，检查另一路谁正准备出手。",
-          "Boost from cover before the enemy peeks. Reassess healing after your ally’s opening burst. When they duck back to reload, look for the next ally about to shoot."
+          "队友打完第一轮缩回换弹时，扫一眼另一侧谁正准备开枪。蓝线提前转过去，能赶上下一发伤害。",
+          "As one ally reloads, look for another about to fire. Swap the damage boost early enough to catch the opening shot."
         ],
         "avoid": [
-          "队友可能被下一枪带走时，优先治疗并提醒他收身。",
-          "If the next shot could kill your ally, heal and call for cover."
+          "原来的队友再挨一枪就要倒了，先切黄线保住他。",
+          "Keep healing the first ally if another hit could kill them."
         ]
       },
       {
         "cue": [
-          "你所在的高台被绕后",
-          "A flanker reaches your ledge"
+          "有人绕上高台",
+          "A flanker reaches the high ground"
         ],
         "act": [
-          "先看哪个队友身旁有墙，选他发动守护天使。接近墙角就提前断飞落下，让身体停在墙后，再转身接回原来的队友。",
-          "Choose an ally near a wall for Guardian Angel. Cancel early as you reach the corner, drop behind it and turn to reconnect with your original target."
+          "找个靠墙的队友飞过去。快到墙角就提前断飞，让自己落在墙后，再转身把线牵回原来的队友。",
+          "Fly toward a teammate near a wall. Cancel Guardian Angel early enough to land behind the corner, then turn and reconnect your beam."
         ],
         "avoid": [
-          "敌方长枪正在看天空时，避免习惯性向上弹射。",
-          "Skip the automatic vertical launch under a sniper’s sightline."
+          "对面长枪在架高处，这趟就贴地落。习惯性往上一弹，反而会从墙后冒出去。",
+          "Stay low if a sniper is watching. A reflexive superjump can put you right above your cover."
         ]
       },
       {
         "cue": [
-          "阵亡标记在门框旁",
-          "A soul is beside a doorway"
+          "复活标记就在门边",
+          "The soul is next to a door"
         ],
         "act": [
-          "先看击杀来自哪一侧，等敌方枪线被墙体挡住或队友架盾。贴着门框内侧找复活提示，确保读条时仍有掩护再按。",
-          "Trace the lethal shot. Wait for a wall or friendly barrier to block that sightline. Find the Resurrect prompt inside the doorway and check that the cover will last through the cast."
+          "先看刚才那一枪从哪儿来的。贴门框内侧找复活提示，确认墙或队友的盾能把那条枪线挡到读条结束，再按复活。",
+          "Trace the shot that killed them. Find the Res prompt from inside the doorframe and check that the wall or a friendly barrier will cover the whole cast."
         ],
         "avoid": [
-          "正面还靠你单独续命时，复活读条可能换来第二人阵亡。",
-          "If another ally needs continuous healing, the cast can cost a second life."
+          "队友在正面被集火时，停下治疗去读条，可能再损失一人。",
+          "If your other teammate is under focus fire, stopping heals to cast Resurrect can cost a second life."
         ]
       }
     ],
-    "review": [
-      "最近五次守护天使落地后，你有几次能立刻切断敌方射手的视线？",
-      "After your last five Guardian Angels, how often could you instantly break sight with the enemy shooter?"
-    ],
-    "drill": [
-      "选两处相邻掩体，来回飞五趟，每次提前断飞，记录落进墙后而非冲过墙角的次数。",
-      "Fly five round trips between two pieces of cover. Cancel early and count landings behind the wall without overshooting."
-    ],
-    "video": {
-      "title": "Support Guide · Mercy (3:43:55)",
-      "url": "https://www.youtube.com/watch?v=hX-eiEjf8mw&t=13435s",
-      "author": "Spilo",
-      "watch": [
-        "看蓝线切换前队友准备做什么，再观察下一次守护天使停在哪。",
-        "Watch what allies are about to do when the blue beam switches, then check the next Guardian Angel landing."
-      ],
-      "bili": {
-        "id": "BV1kDrYYGEoz",
-        "author": "凸包里的毛线",
-        "date": "2025.01",
-        "topic": [
-          "基础讲解",
-          "Fundamentals"
-        ]
-      }
-    }
+    "ultimate": [
+      "队友聚在一起，准备持续推进或接团时开女武神。多人一起开火就连蓝线，几个人同时掉血再切黄线。借飞行绕开地面威胁，附近有长枪时贴屋檐飞。队伍已散开撤退，连线能照顾到的人就少。",
+      "Use Valkyrie as grouped allies commit to a push or hold. Chain damage boost through a shared volley and switch to healing when several allies take damage. Fly near rooflines against snipers. The chains reach fewer players once the team scatters."
+    ]
   },
   {
     "slug": "mizuki",
     "focus": [
-      "纸人放在墙后，锁链等人交位移",
-      "Hide the return point and chain after mobility"
+      "纸人留在墙后，锁链等对手落地",
+      "Chain the landing and keep the return in cover"
+    ],
+    "basics": [
+      "镰刃命中敌人、给队友治疗都能增强安魂灵气。斗笠先扔给血量最危险的人，利用队友间的弹跳补血，回到自己身上还能自疗。",
+      "Damage and healing both strengthen Remedy Aura. Send the hat to the most vulnerable teammate first. It bounces between nearby allies and heals Mizuki on return."
+    ],
+    "plan": [
+      "守在车边或门旁，让光环覆盖正在打架的队友。交火后从掩体旁跳出去找锁链角度，被转火时回到纸人处。",
+      "Play beside the cart or doorway with nearby fighters inside the aura. Leap out from cover to find a chain angle, then return to the paper double when enemies turn."
     ],
     "tips": [
       {
         "cue": [
-          "两名队友在车旁同时掉血",
-          "Two teammates take damage by the cart"
+          "两人一起掉血",
+          "Two injured allies"
         ],
         "act": [
-          "站到能让光环覆盖两人的侧边，把疗魂斗笠先扔给更危险的队友，让它在附近弹跳。间隙向门口打出御魂镰刃，靠伤害和治疗增强灵气。",
-          "Stand beside the cart with both allies in your aura. Send Healing Kasa to the player most at risk and let it bounce. Fire Spirit Glaives through the door between heals to build aura strength."
+          "站到车侧，让两人都吃到光环。斗笠扔出去以后，往门口打几发镰刃，借命中的伤害提高后续治疗量。",
+          "Move alongside the cart to cover both allies. After sending the hat, land glaives at the door to build the next aura heals."
         ],
         "avoid": [
-          "两人分站不同楼层时，优先照顾最危险的一边。",
-          "When allies are on separate floors, prioritize the one in immediate danger."
+          "两人分站不同楼层，斗笠未必弹得到，先保最危险的那一边。",
+          "The bounce may miss across floors. Prioritize the ally in danger."
         ]
       },
       {
         "cue": [
-          "对手用位移切入后排",
-          "A flanker spends mobility to dive"
+          "锁链瞄谁",
+          "Picking a chain target"
         ],
         "act": [
-          "从墙后放替魂纸人，向侧方跃出拉开角度。等对手落地转向队友时打缚魂锁链，标记目标，敌方转火你就回到纸人处。",
-          "Leave Katashiro behind cover and leap sideways for an angle. Chain the flanker when they land and turn toward your ally. Ping them and return as soon as attention shifts to you."
+          "对面交位移切后排，先往侧面拉开角度。等他落地转身打队友，再甩出缚魂锁链，限制走位后标记集火。",
+          "Step to the side as the diver commits. Chain them as they land and turn on a teammate, then ping for follow-up."
         ],
         "avoid": [
-          "原地已被敌人占住时，先找新掩体，别盲目回去。",
-          "If enemies take your return point, find fresh cover before reactivating."
+          "锁链只限制第一个命中的敌人，前面有人挡就先换角度。",
+          "The chain hinders the first enemy hit. Shift sideways if someone blocks the intended target."
         ]
       },
       {
         "cue": [
-          "队友要顶着远程火力站点",
-          "Your team must contest under ranged fire"
+          "纸人留在哪边",
+          "Placing the return point"
         ],
         "act": [
-          "把护魂结界铺在队友准备停留的点边，让远处射来的弹道必须穿过边界。自己靠近受伤队友，边打边抬高灵气治疗。",
-          "Place Kekkai Sanctuary on the edge your team will hold, with its boundary across incoming fire. Stay close to wounded allies and build your aura while fighting."
+          "在墙后起跳，把纸人留在门内。对手转头打自己时，再次按技能就能回到原来的掩体后。",
+          "Leap from behind the wall to leave the double indoors. Reactivate to return to cover as enemies turn to shoot."
         ],
         "avoid": [
-          "敌人已经贴身进圈时，结界挡不住近战，留好退路。",
-          "Keep an exit against brawlers. The boundary won’t stop melee inside."
+          "有人已经绕进门，就在附近另找掩体，原来的落点可能已经不安全。",
+          "If a flanker gets inside, look for fresh cover before returning."
         ]
       }
     ],
-    "review": [
-      "回放里最近三次回到纸人处时，那里是否仍然有墙挡住敌人？",
-      "On your last three returns, was a wall still shielding your starting point?"
-    ],
-    "drill": [
-      "在三个常用门口各练两次出门、锁人、回墙后，用第三人称检查纸人是否暴露在门外。",
-      "Practice two leap-chain-return sequences at each of three doors. Check from third person whether the return point is visible outside."
-    ],
-    "video": {
-      "title": "《守望先锋》新手英雄教学-瑞稀",
-      "url": "https://www.bilibili.com/video/BV16E8q6SEJx/",
-      "author": "守望先锋",
-      "watch": [
-        "重点看斗笠怎么在队友间弹跳，以及纸人留在起跳点的哪一侧。",
-        "Follow the hat’s bounces and check which side of cover holds the return point."
-      ],
-      "en": "Mizuki · Beginner guide",
-      "date": "2026.08"
-    }
+    "ultimate": [
+      "队伍要顶着远处火力守点时，把护魂结界放在队友脚下。结界能吸收从外面射进来的飞行物，还能治疗圈内的队友。敌人冲进圈里贴身打时，结界仍能回血，但挡不住近战攻击。",
+      "Place Kekkai Sanctuary over teammates holding the point under ranged fire. Its boundary absorbs incoming projectiles and allies inside receive healing. If an enemy steps in, the healing continues, but melee attacks still connect."
+    ]
   },
   {
     "slug": "moira",
     "focus": [
-      "球沿墙折返，消散留给出路",
-      "Bank the orb and save Fade for the exit"
+      "让治疗球来回经过队友身边",
+      "Bounce the healing orb through allies twice"
+    ],
+    "basics": [
+      "生化之触能同时治疗面前几名队友。站在队伍斜后方，轻伤时短喷，连续掉血时按住。压力减小再吸附近露头的敌人，补回生化能量。",
+      "Angle the spray through several allies from behind. Tap for chip damage and hold through sustained fire. Drain an exposed enemy to refill energy once pressure eases."
+    ],
+    "plan": [
+      "贴着前排身后的墙角走，交火时让治疗球在队伍身边来回弹。敌人从侧面包过来，用消散穿过门口，回到能看见队友的掩体后。",
+      "Follow the tank from a nearby corner and bounce a healing orb through the group. Against a flank, Fade across the doorway to cover with a view of the team."
     ],
     "tips": [
       {
         "cue": [
-          "队友守一间狭长小屋",
-          "Your team is holding a narrow room"
+          "小房间里怎么扔球",
+          "Bank shots in tight rooms"
         ],
         "act": [
-          "从伤员身旁向对面的平墙打治疗球，尽量垂直入射，让球折回来再经过队友。守在回弹路线附近，朝还能打到的敌人吸取能量。",
-          "Fire a healing orb squarely at the flat wall across from the injured group so it passes them twice. Stay near its return path and drain an exposed enemy to restore energy."
+          "从伤员旁边朝正对面的平墙扔治疗球，尽量垂直撞墙。球弹回来，会再经过伤员一次。",
+          "Fire the healing orb past injured teammates squarely into a flat wall. The rebound takes it back through the group."
         ],
         "avoid": [
-          "墙上有门窗或斜面时先换投掷面，别把球送出房间。",
-          "Pick another surface if a window or slope would send the orb outside."
+          "斜墙和门窗容易让球飞出房间，出手前先看第一次会弹向哪儿。",
+          "Check the first bounce. A sloped wall or open window can send the orb outside."
         ]
       },
       {
         "cue": [
-          "前排持续掉血，能量已耗过半",
-          "Your tank is taking steady damage and fuel is running low"
+          "能量用掉一大半",
+          "Running low on energy"
         ],
         "act": [
-          "挪到能同时喷到两名队友的斜后方，先短喷一轮。对手缩回换弹时停手，趁安全间隙吸附近露头的人，再接下一轮治疗。",
-          "Move behind both allies at an angle that lets one spray reach them. Use short bursts, pause when pressure eases and drain an exposed target before the next healing cycle."
+          "前排退到墙后，先松开治疗，趁对面还有人露头吸一会儿。等队友再探出去，下一轮治疗就有能量可用。",
+          "Stop spraying once the tank reaches cover. Drain an exposed enemy to refill before the next peek."
         ],
         "avoid": [
-          "队友下一枪可能阵亡时，先持续喷到他脱离危险。",
-          "Keep spraying if the next shot could kill an ally. Refill once they’re safe."
+          "队友还在连续挨打，先把人奶到能安全退回来再回能。",
+          "Keep spraying through incoming damage until the ally can retreat safely."
         ]
       },
       {
         "cue": [
-          "被两条枪线夹击",
-          "Two angles have you pinned"
+          "消散结束时往哪儿走",
+          "Ending Fade behind cover"
         ],
         "act": [
-          "开消散前先选能挡住两条枪线的墙角。隐身时横切过门，快结束时变向贴墙，出来后先确认队友位置再决定球的颜色。",
-          "Pick a corner that blocks both angles before you Fade. Cross the door, change direction near the end and tuck against the wall. Locate allies before choosing your orb."
+          "被两边夹住时，先找能同时挡住两条枪线的墙角。消散穿门，快结束时变向贴墙，让追兵看不见落点。",
+          "Find a corner that blocks both firing angles. Fade across the door and turn behind the wall near the end to hide the landing."
         ],
         "avoid": [
-          "消散冷却变长，用它追残血前先想好怎么走回来。",
-          "Fade’s cooldown is longer now. Plan a walking route back before spending it to chase."
+          "消散现在有七秒冷却，用来追残血后得有路能走回来。",
+          "Fade takes seven seconds to return. A chase needs a way back on foot."
         ]
       }
     ],
-    "review": [
-      "最近三次消散结束后，你是否还站在迫使你交技能的那条枪线上？",
-      "After each of your last three Fades, could the same shooter still see you?"
-    ],
-    "drill": [
-      "在训练地图找三间小屋，每间试投三次治疗球，至少六次让球两度经过同一扇门内侧。",
-      "Try three healing orbs in each of three rooms. Aim for six throws that pass the same interior doorway twice."
-    ],
-    "video": {
-      "title": "《守望先锋》新手英雄教学-莫伊拉",
-      "url": "https://www.bilibili.com/video/BV1Xe8q6zEaj/",
-      "author": "守望先锋",
-      "watch": [
-        "观察球第一次撞墙后的方向，再看消散结束时和墙角的距离。",
-        "Follow the orb’s first bounce, then check the distance to cover as Fade ends."
-      ],
-      "en": "Moira · Beginner guide",
-      "date": "2026.08"
-    }
+    "ultimate": [
+      "两边都在窄门或走廊里交火时，从队友身后开聚合射线，让光束先穿过伤员，再打到对面的后排。对面安娜还有睡针，靠墙开大便于躲避。队友和敌人已经往两侧散开，就很难同时奶到人、打到人。",
+      "Use Coalescence from behind allies during a fight in a doorway or hall. Aim through injured teammates into the enemy backline. Stay near a wall to dodge Sleep Dart if Ana still has it. Once both teams spread out, lining up damage and healing gets harder."
+    ]
   },
   {
     "slug": "sombra",
     "focus": [
-      "修复给进场者，空间铺交火点",
-      "Hotfix the diver and field the fight"
+      "队友拐出视野前挂上在线修复",
+      "Apply Hotfix before the corner"
+    ],
+    "basics": [
+      "在线修复会逐渐恢复固定血量。队友刚挨打，趁他还没过墙给上治疗。自动手枪适合近距离跟枪，准星随目标横移。",
+      "Hotfix restores a fixed amount over time. Apply it on the first hit before the ally breaks sight. At close range, track the target’s strafe with the machine pistol."
+    ],
+    "plan": [
+      "靠侧门站，先照顾准备突进的队友。两边重装碰面时，往交火处放赛博空间，自己从侧面补枪。对面转火就用位移传动回高台。",
+      "Play by a side door and cover the first ally going in. Place Cyberspace where the tanks meet and shoot from the side. Translocate back to high ground when enemies turn."
     ],
     "tips": [
       {
         "cue": [
-          "队友正要离开你的视野",
-          "An ally is about to break sight"
+          "治疗挂给绕后的队友",
+          "Healing a flanker"
         ],
         "act": [
-          "盯住准备越墙的队友，在他第一轮掉血、即将转角时交在线修复。趁持续治疗还在，从侧面用自动手枪压他正在打的目标。",
-          "Track the ally about to cross a wall. Apply Hotfix as the first damage lands, before they turn the corner. Use your pistol from the side to pressure the same target while healing ticks."
+          "队友刚挨一枪就要翻墙，在线修复提前挂上，离开视野后还能继续回血。自己从另一边打他正在追的目标。",
+          "Hotfix a flanker just before they cross a wall. The heal keeps ticking out of sight, leaving time to shoot their target from another angle."
         ],
         "avoid": [
-          "修复总量有限，别把持续效果当成能扛整轮集火的保护。",
-          "Hotfix has a finite healing pool. An ally under sustained focus still needs cover."
+          "修复总量有限，几个人同时集火时仍得靠掩体躲伤害。",
+          "The heal has a fixed limit. An ally under heavy focus still needs cover."
         ]
       },
       {
         "cue": [
-          "双方重装在车头贴身",
-          "Both tanks meet at the front of the cart"
+          "车头交火时怎么放赛博空间",
+          "Cyberspace around the cart"
         ],
         "act": [
-          "把赛博空间打在双方争夺的地面，让己方吃治疗、敌方吃虚弱。沿车侧移动，盯着谁先离开区域，再跟队友集火那个目标。",
-          "Fire Cyberspace at the contested ground. Heal allies and weaken enemies in the same zone. Strafe along the cart and focus the first exposed enemy forced out of the field."
+          "瞄两边重装脚下那块地，圈住受伤队友和正在进攻的敌人，同时提供治疗和虚弱。",
+          "Aim at the ground between the tanks. Catch the injured ally and the attacker in the same field to heal one and weaken the other."
         ],
         "avoid": [
-          "对方正往后撤时，瞄己方要站的地方，别把区域丢远。",
-          "Against a retreat, cover the ground your team will occupy instead of overshooting."
+          "敌人在后撤，瞄队友接下来要站的地方。扔得太远容易让队友吃不到治疗。",
+          "Against a retreat, cover the ground teammates will occupy next. Overshooting can leave them outside the heal."
         ]
       },
       {
         "cue": [
-          "正面被屏障卡在门外",
-          "A barrier stalls the push"
+          "位移传动的落点",
+          "Choosing a Translocator landing"
         ],
         "act": [
-          "先确认队友已装好弹能进门，步行绕到侧墙附近开电磁脉冲破盾。队友进场后用位移传动回到己方高台，继续照顾血线。",
-          "Check that allies are loaded and ready to enter. Walk to a side wall in range and EMP the barrier. As the team pushes, Translocate to friendly high ground to resume healing."
+          "被人盯上时，信标往高台内侧或门后扔。传送后的短暂隐身，正好够换个角度看队友。",
+          "Throw the beacon behind a doorway or over a ledge when pressured. Use the brief stealth after arrival to find a new angle on teammates."
         ],
         "avoid": [
-          "队友仍在远处时别传送进人群开大，没人跟也没退路。",
-          "Avoid teleporting into a group to EMP while allies are distant. You lose both follow-up and escape."
+          "落点就在平台边缘，隐身一结束又会露在原来的枪线上。",
+          "Landing on the lip can put Sombra back in the same sightline once stealth ends."
         ]
       }
     ],
-    "review": [
-      "最近五次赛博空间中，有几次同时覆盖了受伤队友和正在进攻的敌人？",
-      "How many of the last five Cyberspace zones caught both a wounded ally and an attacker?"
-    ],
-    "drill": [
-      "在五次正面接触时标记双方会相遇的地面，争取三次把赛博空间铺到两人脚下。",
-      "Predict the meeting point in five frontline engagements. Land Cyberspace under both players at least three times."
-    ],
-    "video": {
-      "title": "Overwatch - EVERY SUPPORT SOMBRA ABILITY | Full Breakdown Guide & Tips",
-      "url": "https://www.youtube.com/watch?v=kbYMI4opl4w&t=93s",
-      "author": "KarQ",
-      "watch": [
-        "从支援重做后的在线修复开始，比较单人治疗和赛博空间各自覆盖的目标。",
-        "Start at Hotfix in the support rework guide and compare its target with the area covered by Cyberspace."
-      ],
-      "bili": {
-        "id": "BV18BYd68EfB",
-        "author": "萨满萨满萨满萨满萨满",
-        "date": "2026.09",
-        "topic": [
-          "重做技能演示",
-          "Reworked abilities"
-        ]
-      }
-    }
+    "ultimate": [
+      "敌方屏障堵门，队友已经装好弹准备往里走时，从侧面靠近开电磁脉冲，破盾的同时侵入附近的敌人。位移传动留着撤回队伍。队友还在远处就传进人群开大，往往没人跟枪，自己也很难回来。",
+      "Use EMP from the side when a barrier blocks a doorway and teammates are ready to push. Destroy the barrier, hack nearby enemies and keep Translocator for the exit. Teleporting into the group while allies are still far away leaves little follow-up or escape."
+    ]
   },
   {
     "slug": "wuyang",
     "focus": [
-      "水珠绕高台，翻江浪留着拆火",
-      "Curve shots over ledges and save Wave to peel"
+      "水珠绕过台沿，翻江浪推开追兵",
+      "Curve orbs over ledges and keep Wave for peel"
+    ],
+    "basics": [
+      "养神泉能持续治疗一名队友，按住可消耗资源加快回血。用玄武杖时按住引导水珠，准星带着弹道绕过掩体再往下压。",
+      "Restorative Stream passively heals one teammate. Hold to spend resources for faster healing. Hold the staff shot and steer the orb around cover, then guide it down."
+    ],
+    "plan": [
+      "开团前把泉水挂给正在对枪的队友，自己靠墙用水珠压制高台。对面贴身就用翻江浪推开，借飞流步退到附近高处继续治疗。",
+      "Set the stream on an ally taking a duel, then pressure high ground from cover. Use Guardian Wave to peel up close and Rushing Torrent to reach a nearby ledge with a view of the team."
     ],
     "tips": [
       {
         "cue": [
-          "对面射手只露半个身位",
-          "A shooter peeks over a ledge"
+          "高台上只露半个身位",
+          "A partial peek over a ledge"
         ],
         "act": [
-          "先把养神泉挂给正在对枪的队友，自己靠墙引导玄武杖水珠越过高台边缘，再把轨迹压向脚边，逼射手离开架枪位置。",
-          "Leave Restorative Stream on your dueling ally. From cover, steer a water orb over the lip of the ledge and down toward the shooter’s feet to pressure them off the angle."
+          "先让水珠飞过台沿，再把准星压向射手脚边。爆炸落在台沿内侧，才能打到缩回去的人。",
+          "Guide the orb above the lip, then aim down at the shooter’s feet. An explosion just behind the edge can reach a player ducking back."
         ],
         "avoid": [
-          "水珠爆炸已不再击退，想把人推开要靠翻江浪。",
-          "Orb explosions no longer knock enemies back. Use Guardian Wave for displacement."
+          "水珠爆炸已经没有击退，推人得用翻江浪。",
+          "Orbs no longer knock enemies back. Use Guardian Wave for displacement."
         ]
       },
       {
         "cue": [
-          "敌人贴着己方重装追打",
-          "An enemy chases your tank at close range"
+          "追兵紧贴己方重装",
+          "Peeling a pursuer"
         ],
         "act": [
-          "绕到重装身后，让翻江浪先经过他再推到追兵，趁队友受到的治疗提高时按住养神泉。拉开距离后松手，留资源接下一轮。",
-          "Line up behind your tank so Guardian Wave crosses them before pushing away the pursuer. Hold Restorative Stream during the healing boost, then release to conserve resources."
+          "绕到重装身后，让翻江浪先经过队友再推开追兵。趁队友受到的治疗提高，按住养神泉给他补血。",
+          "Line up behind the tank so Guardian Wave passes through them and pushes the attacker away. Hold the stream during the healing boost."
         ],
         "avoid": [
-          "从侧面推错方向会让追兵靠近另一名支援，先调整站位。",
-          "Check your angle so the wave doesn’t push the attacker into your other support."
+          "从侧面推之前，留意追兵会不会被送到另一位支援脸上。",
+          "Check the angle before pushing an attacker toward the other support."
         ]
       },
       {
         "cue": [
-          "突进队友已选好落点",
-          "Your diver has picked a landing"
+          "什么时候松开养神泉",
+          "Releasing the stream"
         ],
         "act": [
-          "确认队友准备贴身后，把惊涛破套给即将接敌的队友。观察爆发前的短暂延迟，提前瞄准他身边的敌人，击倒后立刻补水珠。",
-          "Once your diver commits, cast Tidal Blast on them just before contact. Use the delay to line up a water orb on a nearby enemy and fire as the knockdown lands."
+          "队友脱离火力、只缺一点血时，松开按键让泉水慢慢补，留些资源接下一轮伤害。",
+          "Once an ally reaches cover with a small health deficit, release the active heal and let the stream finish the job."
         ],
         "avoid": [
-          "队友已经开始往回跳时先留大，落地可能只炸到空地。",
-          "Hold the ultimate if your ally is jumping out. The blast could go off on empty ground."
+          "人还在被连续集火时，被动治疗往往跟不上掉血速度。",
+          "Passive healing alone can fall behind under sustained focus fire."
         ]
       }
     ],
-    "review": [
-      "最近三次用翻江浪救人时，浪有没有先经过伤员再把追兵推远？",
-      "On your last three saves with Wave, did it cross the wounded ally before pushing the attacker away?"
-    ],
-    "drill": [
-      "选两个高台，用水珠各练五次越过边缘后下压，争取七次让爆炸落在台沿内侧。",
-      "Try five downward curves over each of two ledges. Aim for seven explosions just behind the lip."
-    ],
-    "video": {
-      "title": "Wuyang's Complete Guide | Understanding Overwatch",
-      "url": "https://www.youtube.com/watch?v=cDBCYwJTGEQ&t=734s",
-      "author": "電脳遊戯部",
-      "watch": [
-        "看站位、掩体和压高台三个章节，观察准星如何带着水珠绕过障碍。",
-        "Watch the positioning, cover and high-ground chapters. Track how the crosshair steers the orb past obstacles."
-      ],
-      "bili": {
-        "id": "BV1S6pqzFEUY",
-        "author": "凸包里的毛线",
-        "date": "2025.09",
-        "topic": [
-          "基础讲解",
-          "Fundamentals"
-        ]
-      }
-    }
+    "ultimate": [
+      "队友已经起跳、准备贴到敌人身边时，给他套上惊涛破。水球要过一会儿才炸，正好能在落地时保护队友、击倒附近敌人，再给队友大量回血。队友已经往回跳，或对手正好散开，留大等下一次贴身。",
+      "Cast Tidal Blast on a diver closing the last gap. Time the delay so the protective bubble lasts through the landing and bursts near the enemy, knocking them down and healing the diver. Hold it if the ally is already jumping out or the targets have scattered."
+    ]
   },
   {
     "slug": "zenyatta",
     "focus": [
-      "谐给先手，乱挂队友能打的人",
-      "Harmony the initiator and Discord a shared target"
+      "乱挂给队友也能打到的人",
+      "Discord a target the team can shoot"
+    ],
+    "basics": [
+      "目标一直在视野里就用单发跟枪，躲在墙后等人探头时可以蓄力连射。开火间隙看一眼谐和乱分别挂在谁身上。",
+      "Use single orbs to track a visible target and charge a volley behind cover for a peek. Between shots, check who has Harmony and Discord."
+    ],
+    "plan": [
+      "站在能看见前排和侧门的墙角。开打前给侧翼队友挂谐，等对面有人走出掩体再挂乱集火。被人贴身时踢开对手，往队友身边退。",
+      "Hold a corner overlooking the frontline and a side door. Give Harmony to the flanker before contact and Discord an enemy stepping into the team’s sightline. Kick divers away and back toward help."
     ],
     "tips": [
       {
         "cue": [
-          "己方侧翼准备绕出门",
-          "Your flanker is about to peek"
+          "队友马上要绕过门框",
+          "Harmony before a flank"
         ],
         "act": [
-          "在他跨出门框前挂上谐，自己站到能从门边看见他撤退路线的位置。交火时检查法球是否还在，队友重新露头就及时补挂。",
-          "Place Harmony before the flanker crosses the doorway. Hold a sightline on their retreat, check the orb during the duel and reapply when they reappear if needed."
+          "队友跨出门框前挂谐，自己留在能看见他撤退路线的位置。等他重新露头，看看球还在不在，掉了就补挂。",
+          "Send Harmony before the flanker rounds the doorway. Keep their way back in view and reapply the orb if it drops before they return."
         ],
         "avoid": [
-          "侧翼走得太深就照顾眼前队友，别为了续球走进空地。",
-          "If the flanker goes too deep, help someone nearby and keep your cover."
+          "队友绕得太深，先照顾身边的人。为了续球走到空地上很容易被盯住。",
+          "If the flank goes too deep, help someone nearby. Chasing the sightline can leave Zen exposed."
         ]
       },
       {
         "cue": [
-          "敌方重装越过屏障",
-          "Their tank walks past a barrier"
+          "重装刚走出屏障",
+          "A tank steps past the shield"
         ],
         "act": [
-          "等他离开墙角、难以立即藏身时挂乱，同时标记目标。让队友听见集火信号，自己用连续单发追着走位打，逼他交防御技能。",
-          "Wait until the tank is a step away from cover. Discord and ping together, call focus and track them with single orbs to force a defensive cooldown."
+          "等他离墙角再远一步，挂乱的同时标记目标，用单发跟住走位，和队友一起逼他交防御技能。",
+          "Let the tank move another step from the corner. Discord and ping together, then track with single shots to force a defensive cooldown."
         ],
         "avoid": [
-          "敌人一缩头就能断视野时，等他真正走出来再挂。",
-          "If a tiny sidestep would break sight, wait for a deeper commitment."
+          "对手只露一下就能缩回去，挂乱太早很快就会断视野。",
+          "A quick shoulder peek gives the target an easy way to break sight."
         ]
       },
       {
         "cue": [
-          "听见侧门有人靠近",
-          "Someone is approaching a side door"
+          "侧门传来脚步",
+          "Footsteps at the side door"
         ],
         "act": [
-          "在墙后蓄力，把准星摆在门内头线，听到脚步贴近再横移放出一串法球。对手仍扑到脸上就踢开，借距离退向队友。",
-          "Charge behind the wall at head height. Strafe out for a volley as the footsteps reach the doorway. If the attacker closes anyway, Snap Kick them away and move toward allies."
+          "在墙后蓄力，准星放在门边齐头的位置。听到脚步贴近，横移出去打完这串球。",
+          "Charge in cover and pre-aim the doorway at head height. Strafe out and release the volley as the footsteps reach the door."
         ],
         "avoid": [
-          "对手已经贴身时别原地重新蓄力，先踢开再用单发。",
-          "At point-blank range, kick and fire singles before trying another charge."
+          "对手已经扑到脸上，先踢开再用单发，原地蓄下一轮来不及。",
+          "At point-blank range, kick and fire singles. Another charged volley takes too long."
         ]
       }
     ],
-    "review": [
-      "最近五次挂乱后，有几次队友能立刻看到并攻击同一个目标？",
-      "Of your last five Discords, how many targets could an ally immediately see and shoot?"
-    ],
-    "drill": [
-      "连续五波先看己方输出的准星方向再挂乱，争取三次让队友的下一枪命中挂乱目标。",
-      "For five fights, check where your damage hero is aiming before Discord. Aim for three times their next shot hits your target."
-    ],
-    "video": {
-      "title": "Support Guide · Zenyatta (4:53:40)",
-      "url": "https://www.youtube.com/watch?v=hX-eiEjf8mw&t=17620s",
-      "author": "Spilo",
-      "watch": [
-        "留意禅雅塔选择的掩体，暂停判断两颗法球各自最适合挂给谁。",
-        "Pause at Zenyatta’s chosen cover and identify the best recipient for each orb."
-      ],
-      "bili": {
-        "id": "BV1scQ7YoEDU",
-        "author": "凸包里的毛线",
-        "date": "2025.03",
-        "topic": [
-          "基础讲解",
-          "Fundamentals"
-        ]
-      }
-    }
+    "ultimate": [
+      "对面开出持续伤害大招，队友被困在一起、来不及退时，靠近人群开圣。开大后禅雅塔自己无敌，队友得到的是快速治疗。队友还在禁疗，或伤害高到能一击致命，圣也可能救不回来。",
+      "Use Transcendence when sustained ult damage catches clustered teammates who can’t escape. Move close enough to keep them in range. Zen becomes invulnerable, while allies receive rapid healing. Anti-heal can block that healing, and a lethal single hit can bypass it."
+    ]
   }
 ]
