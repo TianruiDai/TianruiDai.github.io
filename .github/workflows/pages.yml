@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Package the public export for static mirrors
+        run: python3 .github/scripts/package_pages.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out

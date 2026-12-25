@@ -1,0 +1,52 @@
+"""Give static mirrors the same output that the Pages job will publish."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import zipfile
+
+
+def package(root):
+    dest = root / "site-sync"
+    if dest.exists() or dest.is_symlink():
+        raise FileExistsError(f"Reserved release directory: {dest}")
+    if not (root / "index.html").is_file():
+        raise FileNotFoundError("Missing Next.js export")
+    files = []
+    for path in sorted(root.rglob("*")):
+        rel = path.relative_to(root)
+        if any(part.startswith(".") for part in rel.parts):
+            continue
+        if path.is_symlink():
+            raise ValueError(f"Expected static files only: {rel}")
+        if path.is_file():
+            files.append(rel)
+
+    dest.mkdir()
+    tmp = dest / "bundle.zip"
+    with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for rel in files:
+            archive.write(root / rel, rel.as_posix())
+    with tmp.open("rb") as stream:
+        hasher = hashlib.sha256()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            hasher.update(block)
+        digest = hasher.hexdigest()
+    bundle = dest / f"{digest}.zip"
+    tmp.rename(bundle)
+    manifest = {
+        "schema": 1,
+        "repository": os.environ["GITHUB_REPOSITORY"],
+        "commit": os.environ["GITHUB_SHA"],
+        "run": int(os.environ["GITHUB_RUN_NUMBER"]),
+        "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+        "sha256": digest,
+        "bytes": bundle.stat().st_size,
+        "files": len(files),
+    }
+    (dest / "latest.json").write_text(json.dumps(manifest) + "\n", encoding="utf-8")
+    print(f"Packaged {len(files)} public files as {bundle.name}")
+
+
+if __name__ == "__main__":
+    package(Path("out"))
