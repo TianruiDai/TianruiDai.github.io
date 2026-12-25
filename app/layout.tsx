@@ -1,36 +1,26 @@
 import type { Metadata } from "next";
-import { Cinzel, Cormorant_Garamond } from "next/font/google";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/ibm-plex-mono/latin-500.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LanguageProvider } from "@/components/Language";
 import { biographies, profile } from "@/data/profile";
 import "./globals.css";
 
-const display = Cormorant_Garamond({
-  variable: "--font-display",
-  subsets: ["latin"],
-});
-
-const capitals = Cinzel({
-  variable: "--font-capitals",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: `${profile.name} · ${profile.nameZh}`,
   description: `${biographies.en.role}. ${biographies.en.research}`,
+  openGraph: {
+    title: `${profile.name} · ${profile.nameZh}`,
+    description: biographies.en.role,
+    images: [{ url: "https://tianruidai.github.io" + profile.photo, alt: profile.name }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="zh-CN"
-      className={`${display.variable} ${capitals.variable} antialiased`}
-      data-theme="day"
-      suppressHydrationWarning
-    >
+    <html lang="zh-CN" data-theme="day" className="antialiased" suppressHydrationWarning>
       <head>
-        {/* Apply a saved preference before the first paint of the static export. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `try{if(localStorage.getItem("theme")==="night")document.documentElement.dataset.theme="night"}catch{}`,

@@ -20,7 +20,7 @@ export const profile = {
   name: "Tianrui Dai",
   nameZh: "戴天瑞",
   email: "matrix98@mail.ustc.edu.cn",
-  photo: "/photo.jpg",
+  photo: "/tianrui.webp",
   copyrightYear: 2026,
 };
 

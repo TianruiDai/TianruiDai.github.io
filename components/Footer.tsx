@@ -1,10 +1,13 @@
 import { profile } from "@/data/profile";
-import { BookMark } from "./Engraving";
+import { Monogram, Icon } from "./Instruments";
 
 export function Footer() {
   return (
     <footer className="site-footer" lang="en">
-      <a href="#top" title="Back to top"><BookMark />© {profile.copyrightYear} {profile.name}</a>
+      <div className="wrap">
+        <a href="/#top"><Monogram />© {profile.copyrightYear} {profile.name}</a>
+        <a href="/#top" className="up-link">Back to top <Icon name="arrow" /></a>
+      </div>
     </footer>
   );
 }

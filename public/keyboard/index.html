@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f3e9d3">
+  <meta name="theme-color" content="#f6f8f7">
   <title>Keyboard · Tianrui Dai</title>
   <meta name="description" content="打字或粘贴文字，听 Cherry MX 青轴的按下与回弹。">
   <link rel="icon" href="/favicon.ico">
@@ -12,8 +12,8 @@
       if (localStorage.getItem('theme') === 'night') document.documentElement.dataset.theme = 'night';
     } catch { /* Use the default theme when site storage is disabled. */ }
   </script>
-  <link rel="stylesheet" href="./keyboard.css?v=brass1">
-  <script type="module" src="./keyboard.js?v=brass1"></script>
+  <link rel="stylesheet" href="./keyboard.css?v=lab1">
+  <script type="module" src="./keyboard.js?v=lab1"></script>
 </head>
 <body>
   <header>
@@ -48,42 +48,28 @@
   </header>
 
   <main>
+    <div class="nameplate">
+      <h1>青轴打字机 <span lang="en">Cherry MX Blue</span></h1>
+      <span class="readout" aria-hidden="true">
+        <span class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="standby">READY</span><span class="live">INPUT</span><span class="playback">PLAY</span>
+      </span>
+    </div>
     <label class="typebox">
-      <svg class="ornament" viewBox="0 0 200 24" aria-hidden="true">
-        <path d="M0 12h64m72 0h64M94 12c-9 0-9-10-17-10-9 0-8 9-3 8s3-6 0-3m0 5c13 0 10 10 20 10M106 12c9 0 9-10 17-10 9 0 8 9 3 8s-3-6 0-3m0 5c-13 0-10 10-20 10"/>
-        <path fill="currentColor" d="M100 1q0 8 7 11-7 3-7 11 0-8-7-11 7-3 7-11M68 12l-4-2-4 2 4 2zM132 12l4-2 4 2-4 2z"/>
-      </svg>
+      <span class="count" aria-hidden="true"><span id="count">0</span> / 360</span>
       <textarea id="entry" rows="1" dir="auto" autocorrect="off" autocomplete="off" spellcheck="false"
         autocapitalize="off" aria-label="在这里打字或粘贴文字" maxlength="360" placeholder=" "></textarea>
-      <span class="hint" aria-hidden="true">开始打字</span>
+      <span class="hint" aria-hidden="true">输入或粘贴文字</span>
       <span id="preview" aria-hidden="true"></span>
     </label>
-    <div class="platen" aria-hidden="true">
-      <i class="grip"></i><i class="roller"></i><i class="grip"></i>
-      <svg class="return-lever" viewBox="0 0 120 60">
-        <defs>
-          <linearGradient id="bronze" x2="20%" y2="100%">
-            <stop stop-color="#724622"/><stop offset=".23" stop-color="#f6dd99"/>
-            <stop offset=".4" stop-color="#a57330"/><stop offset=".8" stop-color="#664121"/>
-            <stop offset="1" stop-color="#dfbe7b"/>
-          </linearGradient>
-        </defs>
-        <path d="M35 8h28c5 0 11 2 14 5l37 35-6 6-37-36c-2-2-5-3-9-3H35Z"/>
-        <rect x="1" y="3" width="50" height="16" rx="7"/>
-        <path fill="#44221b" d="M7 6h37a3 3 0 0 1 0 10H7a5 5 0 0 1 0-10Z"/>
-        <path d="M10 8h31" stroke="#b48051"/>
-        <circle cx="110" cy="50" r="9"/><circle cx="110" cy="50" r="5"/>
-        <path d="m107 53 6-6"/>
-      </svg>
-    </div>
     <div class="instrument">
-      <h1>
-        <svg class="engraving" viewBox="0 0 175 24" aria-hidden="true">
-          <path id="vine" d="M3 12h82c23 0 18 10 32 10 13 0 12-14 3-14-7 0-6 8-1 7m-32-3c27 0 26-10 46-10 16 0 15 15 7 15-7 0-5-9 0-6m-13 1c20 14 27-11 40 0-11 0-10 10-20 9M98 7h-40m40 10H58M12 12l-6-3-5 3 5 3z"/>
+      <div class="strip" aria-hidden="true">
+        <svg viewBox="0 0 46 16">
+          <path d="M0 16 10 0h8L8 16zm13 0L23 0h8L21 16zm13 0L36 0h9L35 16z"/>
         </svg>
-        青轴打字机
-        <svg class="engraving" viewBox="0 0 175 24" aria-hidden="true"><use href="#vine"/></svg>
-      </h1>
+        <span>MX – 68</span>
+        <i></i><b></b><b></b><b></b>
+      </div>
       <div id="keys" role="group" aria-label="点击键帽试听，字母键可输入文字"></div>
     </div>
 
@@ -111,9 +97,5 @@
     </div>
     <noscript>请开启 JavaScript 使用青轴打字机。</noscript>
   </main>
-  <footer>
-    <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    Cherry MX Blue
-  </footer>
 </body>
 </html>

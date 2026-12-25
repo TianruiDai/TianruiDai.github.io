@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/Language";
-import { Astrolabe } from "./Astrolabe";
+import { Icon, SectionTitle } from "./Instruments";
 import "@/css/wireframe-ball.css";
 
 type Vec3 = [number, number, number];
@@ -82,7 +82,7 @@ const skills: Skill[] = [
   },
 ];
 
-const cx = 240, cy = 167, radius = 81, rim = 112;
+const cx = 240, cy = 167, radius = 93, rim = 112;
 const nodes = skills.map((_, i) => {
   const a = 2 * Math.PI * i / skills.length;
   return {
@@ -215,8 +215,8 @@ function Globe() {
   return (
     <>
       <g ref={scene} fill="none" stroke="currentColor">
-        <path d={still.back} strokeOpacity=".14" strokeWidth=".75" />
-        <path d={still.front} strokeOpacity=".56" strokeWidth=".85" />
+        <path d={still.back} strokeOpacity=".25" strokeWidth=".65" />
+        <path d={still.front} strokeOpacity=".8" strokeWidth=".9" />
         <path d={still.dots} strokeLinecap="round" strokeWidth="3.2" />
       </g>
       <circle
@@ -252,57 +252,70 @@ export default function WireframeBall() {
   const [name, detail] = skills[active][language];
 
   return (
-    <figure className="skill-map" aria-label={zh ? "交互式技术栈" : "Interactive skill map"}>
-      <div className="skill-diagram">
-        <svg viewBox="0 0 480 340" className="skill-network" aria-hidden="true">
-          <Astrolabe />
-          <Globe />
-          <g className="skill-links">
-            {skills[active].related.map((i) => (
-              <path
-                key={i}
-                d={`M${source.x} ${source.y} Q${cx} ${cy} ${nodes[i].x} ${nodes[i].y}`}
-              />
-            ))}
-          </g>
-          {nodes.map(({ x, y }, i) => {
-            const [lx, ly] = skills[i].labelAt;
-            const related = skills[active].related.includes(i);
-            const dx = i === 0 ? 0 : i <= 6 ? -8 : 8;
-            return (
-              <g key={i} className={i === active ? "node is-active" : related ? "node is-related" : "node"}>
-                <path d={`M${x} ${y} L${lx + dx} ${ly + (i === 0 ? 16 : 0)}`} />
-                {i === active && <circle cx={x} cy={y} r="13" opacity=".36" stroke="none" />}
-                <circle cx={x} cy={y} r={i === active ? 7 : 4.8} />
-              </g>
-            );
-          })}
-        </svg>
-        {skills.map(({ labelAt: [x, y], ...skill }, i) => (
-          <button
-            key={skill.en[0]}
-            type="button"
-            className={`skill-name ${i === 0 ? "top" : i <= 6 ? "right" : "left"}`}
-            style={{ left: `${x / 4.8}%`, top: `${y / 3.4}%` }}
-            aria-pressed={i === selected}
-            data-active={i === active}
-            data-related={skills[active].related.includes(i)}
-            onPointerEnter={(e) => { if (e.pointerType === "mouse") setPreview(i); }}
-            onPointerLeave={() => setPreview(null)}
-            onFocus={() => setPreview(i)}
-            onBlur={() => setPreview(null)}
-            onClick={() => { setSelected(i); setPreview(null); }}
-          >
-            {skill[language][0]}
-          </button>
-        ))}
-      </div>
-      <figcaption>
-        <div aria-live="polite" aria-atomic="true">
-          <strong>{name}</strong>
-          <span>{detail}</span>
+    <section id="skills" aria-labelledby="skill-title">
+      <figure className="skill-map wrap" aria-label={zh ? "交互式技术栈" : "Interactive skill map"}>
+        <div className="skill-diagram">
+          <svg viewBox="0 0 480 340" className="skill-network" aria-hidden="true">
+            <g className="sphere-base">
+              <circle cx={cx} cy={cy} r={radius} />
+              <circle cx={cx} cy={cy} r={radius + 9} fill="none" stroke="currentColor" strokeDasharray="1 4" />
+              <circle cx={cx} cy={cy} r={rim} fill="none" stroke="currentColor" strokeWidth=".7" opacity=".55"/>
+            </g>
+            <Globe />
+            <g className="skill-links">
+              {skills[active].related.map((i) => (
+                <path
+                  key={i}
+                  d={`M${source.x} ${source.y} Q${cx} ${cy} ${nodes[i].x} ${nodes[i].y}`}
+                />
+              ))}
+            </g>
+            {nodes.map(({ x, y }, i) => {
+              const [lx, ly] = skills[i].labelAt;
+              const related = skills[active].related.includes(i);
+              const dx = i === 0 ? 0 : i <= 6 ? -8 : 8;
+              return (
+                <g key={i} className={i === active ? "node is-active" : related ? "node is-related" : "node"}>
+                  <path d={`M${x} ${y} L${lx + dx} ${ly + (i === 0 ? 16 : 0)}`} />
+                  {i === active && <circle cx={x} cy={y} r="11" opacity=".33" stroke="none" />}
+                  <circle cx={x} cy={y} r={i === active ? 5.6 : 3.6} />
+                </g>
+              );
+            })}
+          </svg>
+          {skills.map(({ labelAt: [x, y], ...skill }, i) => (
+            <button
+              key={skill.en[0]}
+              type="button"
+              className={`skill-name ${i === 0 ? "top" : i <= 6 ? "right" : "left"}`}
+              style={{ left: `${x / 4.8}%`, top: `${y / 3.4}%` }}
+              aria-pressed={i === selected}
+              data-active={i === active}
+              data-related={skills[active].related.includes(i)}
+              onPointerEnter={(e) => { if (e.pointerType === "mouse") setPreview(i); }}
+              onPointerLeave={() => setPreview(null)}
+              onFocus={() => setPreview(i)}
+              onBlur={() => setPreview(null)}
+              onClick={() => { setSelected(i); setPreview(null); }}
+            >
+              {skill[language][0]}
+            </button>
+          ))}
         </div>
-      </figcaption>
-    </figure>
+        <figcaption>
+          <SectionTitle id="skill-title" en="Tech stack" cn="技术栈" zh={zh}/>
+          <div className="skill-reading" aria-live="polite" aria-atomic="true">
+            <div className="skill-index">
+              {String(active + 1).padStart(2, "0")} <span>/ {skills.length}</span>
+            </div>
+            <strong>{name}</strong>
+            <span>{detail}</span>
+          </div>
+          <p className="skill-hint">
+            <Icon name="drag" />{zh ? "拖动球体旋转，点击标签查看关联技术" : "Drag to rotate. Select a skill to see connections."}
+          </p>
+        </figcaption>
+      </figure>
+    </section>
   );
 }

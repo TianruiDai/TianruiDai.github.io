@@ -25,7 +25,7 @@ function label(button, text) {
 function applyTheme() {
   const night = root.dataset.theme === 'night';
   label(theme, night ? '切换到日间' : '切换到夜间');
-  document.querySelector('meta[name="theme-color"]').content = night ? '#171116' : '#f3e9d3';
+  document.querySelector('meta[name="theme-color"]').content = night ? '#131918' : '#f6f8f7';
 }
 applyTheme();
 theme.onclick = event => {
@@ -172,6 +172,7 @@ function tapCap(label, cap) {
 }
 
 function controls() {
+  byId('count').textContent = entry.value.length;
   label(play, playing ? '停止' : entry.value ? '回放' : '试听示例');
   play.querySelector('path').setAttribute('d', playing ? 'M6 6h12v12H6z' : 'm7 5 11 7-11 7z');
   speed.disabled = playing;

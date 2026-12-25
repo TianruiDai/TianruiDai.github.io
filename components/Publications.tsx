@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { publications } from "@/data/publications";
 import { useLanguage } from "./Language";
-import { Engraving } from "./Engraving";
+import { Icon, SectionTitle } from "./Instruments";
 import { PublicationItem } from "./PublicationItem";
 
 const plates = publications.filter((entry) => entry.poster);
@@ -26,19 +26,17 @@ export function Publications() {
 
   return (
     <section id="publications" aria-labelledby="publications-title">
-      <h2 className="section-title" id="publications-title">
-        <Engraving name="book" />
-        <span lang="en">Selected Publications</span>
-        {zh && <span lang="zh-CN">代表论文</span>}
-      </h2>
-      <div className="publication-list" lang="en">
-        {publications.map((publication) => (
-          <PublicationItem
-            key={publication.id}
-            publication={publication}
-            onRead={() => setPage(plates.indexOf(publication))}
-          />
-        ))}
+      <div className="wrap">
+        <SectionTitle id="publications-title" zh={zh} en="Selected Publications" cn="代表论文" />
+        <div className="publication-list" lang="en">
+          {publications.map((publication) => (
+            <PublicationItem
+              key={publication.id}
+              publication={publication}
+              onRead={() => setPage(plates.indexOf(publication))}
+            />
+          ))}
+        </div>
       </div>
       <dialog
         ref={reader}
@@ -55,11 +53,11 @@ export function Publications() {
           <div className="plate-frame">
             <div className="reader-bar">
               <button type="button" aria-label={zh ? "上一张" : "Previous poster"} onClick={() => turn(-1)}>
-                <Engraving name="arrow" />
+                <Icon name="arrow" />
               </button>
               <span aria-live="polite">{page + 1} / {plates.length}</span>
               <button type="button" aria-label={zh ? "下一张" : "Next poster"} onClick={() => turn(1)}>
-                <Engraving name="arrow" />
+                <Icon name="arrow" />
               </button>
               <a href={item.poster} target="_blank" rel="noopener noreferrer">{zh ? "查看原图" : "Full size"} ↗</a>
               <button type="button" aria-label={zh ? "关闭图册" : "Close viewer"} onClick={() => reader.current?.close()}>

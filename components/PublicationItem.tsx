@@ -6,21 +6,13 @@ import type { Publication } from "@/data/publications";
 
 export function PublicationItem({ publication, onRead }: { publication: Publication; onRead: () => void }) {
   const [abstractOpen, setAbstractOpen] = useState(false);
-  const hasThumb = publication.thumbnail.length > 0;
   const abstractId = `${publication.id}-abstract`;
 
   return (
     <article
       id={publication.id}
-      className={`publication-card${hasThumb ? "" : " no-thumb"}`}
+      className="publication-card"
     >
-      {hasThumb ? (
-        <img
-          className="publication-thumb"
-          src={publication.thumbnail}
-          alt=""
-        />
-      ) : null}
       <div className="publication-body">
         <h3 className="publication-title">
           {publication.links[0] ? (

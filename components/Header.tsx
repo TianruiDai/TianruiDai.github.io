@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useLanguage } from "@/components/Language";
-import { BookMark, Engraving } from "./Engraving";
+import { Monogram, Icon } from "./Instruments";
 
 const sections = [
-  ["about", "About", "pen"],
-  ["experience", "Experience", "case"],
-  ["publications", "Publications", "book"],
+  ["about", "About", "个人简介"],
+  ["skills", "Skills", "技术栈"],
+  ["experience", "Experience", "个人经历"],
+  ["publications", "Publications", "代表论文"],
 ] as const;
 
 export function Header() {
@@ -17,9 +18,9 @@ export function Header() {
   const zh = language === "zh";
   const [current, setCurrent] = useState<string>("about");
   useEffect(() => {
-    const stops = sections.map(([id]) => document.getElementById(id)).filter(Boolean);
+    const stops = sections.map(([id]) => document.getElementById(id));
     function followSection() {
-      const seen = stops.filter((s) => s && s.getBoundingClientRect().top <= 135);
+      const seen = stops.filter((s) => s && s.getBoundingClientRect().top <= 132);
       setCurrent(seen.at(-1)?.id || "about");
     }
     followSection();
@@ -32,26 +33,25 @@ export function Header() {
   }, [language]);
   return (
     <header className="site-header">
-      <div className="site-header-inner">
-        <a href="#top" className="site-logo" aria-label={profile.name}>
-          <BookMark />
-          <span>{profile.name}</span>
+      <div className="site-header-inner wrap">
+        <a href="/#top" className="site-logo" aria-label={profile.name}>
+          <Monogram /><span>{profile.name}</span>
         </a>
-        <nav className="site-nav" lang="en" aria-label="Main">
-          {sections.map(([id, title, icon]) => (
+        <nav className="site-nav" aria-label={zh ? "主导航" : "Main"}>
+          {sections.map(([id, title, cn]) => (
             <a key={id} href={`/#${id}`} aria-current={current === id ? "location" : undefined}>
-              <Engraving name={icon}/>{title}
+              {zh ? cn : title}
             </a>
           ))}
-          <a href="/keyboard/" title={zh ? "青轴打字机" : "Mechanical keyboard"}>
-            <Engraving name="keys"/>Keyboard
+          <a href="/keyboard/" title={zh ? "青轴键盘" : "Mechanical keyboard"}>
+            <Icon name="keys"/>{zh ? "键盘" : "Keyboard"}<Icon name="external"/>
           </a>
         </nav>
         <div className="preferences">
           <button type="button" className="language-toggle" lang={zh ? "en" : "zh-CN"}
             onClick={() => changeLanguage(zh ? "en" : "zh")}
             title={zh ? "Switch to English" : "切换到中文"}>
-            {zh ? "EN" : "中文"}
+            <Icon name="language" />{zh ? "EN" : "中文"}
           </button>
           <ThemeToggle />
         </div>

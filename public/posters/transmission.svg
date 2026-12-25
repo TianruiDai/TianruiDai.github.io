@@ -2,133 +2,98 @@
   <title id="title">Can a nonzero field vanish to infinite order at a jump?</title>
   <desc id="desc">No. A singular Carleman estimate limits how much the L² mass can grow when the radius doubles. This gives strong unique continuation at the interface. Two concentric balls of radii r and 2r are centered on the interface where the coefficients jump.</desc>
   <style>
-    text { font-family: "Times New Roman", Times, "Liberation Serif", serif; fill: #31221f }
-    .topic { font-size: 14.5px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; fill: #79283b }
-    .question text { font-size: 35px; letter-spacing: -1.12px; font-weight: bold }
-    .method text { font-size: 20.5px; fill: #453530 }
-    .key { fill: #79283b; font-weight: bold }
-    .byline { font-size: 16.5px; fill: #5b493a }
-    .ref { font-size: 15.5px; fill: #79283b }
-    .label { font-size: 17.5px; fill: #453530 }
+    text { font-family: Arial, Helvetica, "Liberation Sans", sans-serif; fill: #192221 }
+    .topic, .ref { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; fill: #20715c }
+    .topic { font-size: 14.5px; letter-spacing: 1.1px; font-weight: bold }
+    .question text { font-size: 30.5px; letter-spacing: -1.05px; font-weight: bold }
+    .method text { font-size: 19px; fill: #354441 }
+    .key { fill: #12634e; font-weight: bold }
+    .byline { font-size: 15.5px; fill: #4f625c }
+    .ref { font-size: 14.5px }
+    .label { font-size: 16px; fill: #30423e }
     .math { font: italic 21px "Times New Roman", Times, "Liberation Serif", serif }
     .portrait { display: none }
     @media (max-aspect-ratio: 1/1) {
       .landscape { display: none }
       .portrait { display: inline }
-      .topic { font-size: 15px }
     }
   </style>
-  <rect width="100%" height="100%" fill="url(#paper)"/>
+  <rect width="100%" height="100%" fill="#fff"/>
   <defs>
-    <radialGradient id="paper" r="75%">
-      <stop stop-color="#fffaf0"/>
-      <stop offset=".76" stop-color="#fbf5e6"/>
-      <stop offset="1" stop-color="#f1e4c9"/>
-    </radialGradient>
-    <g id="corner" fill="#9f7339">
-      <path d="M1 1H26L20 3H8Q3 3 3 8V20L1 26ZM4 4L15 7Q10 8 8 12Z"/>
-      <path d="M2 18C3 9 17 13 22 5M18 2C9 3 13 17 5 22" fill="none" stroke="#a98249" stroke-width=".85"/>
-      <path fill="#79283b" d="M4 4Q10 5 10 10Q5 10 4 4Z"/>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r=".75" fill="#abc7bd"/>
+    </pattern>
+    <g id="plot" aria-hidden="true">
+      <path d="M-12 -8H372L392 12V253H8L-12 233Z" fill="#eff5f2"/>
+      <path d="M-12 -8H372L392 12V253H8L-12 233Z" fill="url(#dots)" opacity=".45"/>
+      <path d="M-5 4H5M0 -1V9M375 241H385M380 236V246" stroke="#689187" stroke-width="1.2"/>
+      <path d="M365 -8H373L392 11V19Z" fill="#a9e83a"/>
+      <path d="M30 -5H98M282 251H350" stroke="#6e978c" stroke-dasharray="1 4" stroke-width="4"/>
     </g>
-    <g id="rosette" fill="#79283b">
-      <path d="M0 -9Q-3 -5 0 -2Q3 -5 0 -9M0 9Q-3 5 0 2Q3 5 0 9M-9 0Q-5 -3 -2 0Q-5 3 -9 0M9 0Q5 -3 2 0Q5 3 9 0"/>
-      <path d="M-5 -5Q-5 -2 -2 -2Q-2 -5 -5 -5M5 -5Q2 -5 2 -2Q5 -2 5 -5M-5 5Q-5 2 -2 2Q-2 5 -5 5M5 5Q2 5 2 2Q5 2 5 5" fill="#ad7c37"/>
-      <circle r="1.6" fill="#9a6928"/>
-    </g>
-    <g id="finial" fill="#a47840">
-      <path d="M0 0Q10 -1 15 -4Q13 0 8 0Q13 0 15 4Q10 1 0 0M45 0Q27 -3 17 0Q27 3 45 0Z"/>
-      <circle cx="4" r="1.4"/>
-      <path d="M10 0C19 -2 20 -6 15 -6C12 -6 12 -3 13 -3M10 0C19 2 20 6 15 6C12 6 12 3 13 3" fill="none" stroke="#a47840" stroke-width=".8"/>
-    </g>
-    <g id="fleuron">
-      <use xlink:href="#rosette"/>
-      <use xlink:href="#finial" x="9"/>
-      <use xlink:href="#finial" x="9" transform="scale(-1 1)"/>
-    </g>
-    <g id="mark" fill="#9a6d38">
-      <path d="M0 -8L3 -3L8 0L3 3L0 8L-3 3L-8 0L-3 -3Z"/>
-      <path d="M0 -6L2 -2L6 0L2 2L0 6L-2 2L-6 0L-2 -2Z" fill="#79283b"/>
-      <circle r="1.4" fill="#fdf3cd"/>
+    <g id="mark" aria-hidden="true">
+      <path d="M0 0L6 -14H21L15 0Z" fill="#a9e83a"/>
+      <path d="M6 0L12 -14H15L9 0ZM12 0L18 -14H21L15 0Z" fill="#192221"/>
     </g>
     <g id="heading">
-      <use xlink:href="#mark" x="8" y="-5" aria-hidden="true"/>
-      <text class="topic" x="24" y="0">ELLIPTIC TRANSMISSION</text>
+      <use xlink:href="#mark" x="0" y="2"/>
+      <text class="topic" x="30" y="0">ELLIPTIC TRANSMISSION</text>
       <g class="question">
-        <text x="0" y="47" textLength="369" lengthAdjust="spacingAndGlyphs">Can a nonzero field vanish</text>
-        <text x="0" y="86" textLength="375" lengthAdjust="spacingAndGlyphs">to infinite order at a jump?</text>
+        <text x="0" y="49">Can a nonzero field vanish</text>
+        <text x="0" y="85">to infinite order at a jump?</text>
       </g>
     </g>
     <g id="method" class="method">
-      <text x="0" y="0" textLength="340" lengthAdjust="spacingAndGlyphs">No. A singular <tspan class="key">Carleman estimate</tspan> limits</text>
-      <text x="0" y="26" textLength="324" lengthAdjust="spacingAndGlyphs">how much the L² mass can grow when</text>
-      <text x="0" y="52" textLength="309" lengthAdjust="spacingAndGlyphs">the radius doubles. This gives strong</text>
-      <text x="0" y="78" textLength="301" lengthAdjust="spacingAndGlyphs">unique continuation at the interface.</text>
+      <text x="0" y="0">No. A singular <tspan class="key">Carleman estimate</tspan> limits</text>
+      <text x="0" y="26">how much the L² mass can grow when</text>
+      <text x="0" y="52">the radius doubles. This gives strong</text>
+      <text x="0" y="78">unique continuation at the interface.</text>
     </g>
     <g id="art">
+      <use xlink:href="#plot"/>
       <defs>
         <clipPath id="balls"><circle cx="190" cy="105" r="94"/></clipPath>
         <pattern id="threads" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
-          <path d="M0 0V6" stroke="#906438" stroke-width="1" opacity=".4"/>
+          <path d="M0 0V6" stroke="#4a8875" stroke-width="1" opacity=".4"/>
         </pattern>
         <path id="boundary" d="M8 70C95 31 122 141 190 105S286 30 372 64"/>
       </defs>
       <g clip-path="url(#balls)">
-        <circle cx="190" cy="105" r="94" fill="#fbf1db"/>
-        <path d="M8 70C95 31 122 141 190 105S286 30 372 64V240H8Z" fill="#f1dcb6"/>
+        <circle cx="190" cy="105" r="94" fill="#ffffff"/>
+        <path d="M8 70C95 31 122 141 190 105S286 30 372 64V240H8Z" fill="#a6ddc8"/>
         <rect width="380" height="213" fill="url(#threads)"/>
       </g>
-      <circle cx="190" cy="105" r="94" fill="none" stroke="#906438" stroke-width="1.9" stroke-dasharray="6 4"/>
-      <circle cx="190" cy="105" r="47" fill="#bb633a" fill-opacity=".27" stroke="#91572a" stroke-width="2.2"/>
+      <circle cx="190" cy="105" r="94" fill="none" stroke="#4a8875" stroke-width="1.9" stroke-dasharray="6 4"/>
+      <circle cx="190" cy="105" r="47" fill="#b1f52e" fill-opacity=".75" stroke="#648515" stroke-width="2.2"/>
       <use xlink:href="#boundary" stroke="#fff" stroke-width="5" fill="none"/>
-      <use xlink:href="#boundary" stroke="#133f48" stroke-width="2.6" fill="none"/>
-      <g stroke="#382119" fill="none" stroke-width="1.6" stroke-linejoin="round">
+      <use xlink:href="#boundary" stroke="#0b5846" stroke-width="2.6" fill="none"/>
+      <g stroke="#192221" fill="none" stroke-width="1.6" stroke-linejoin="round">
         <path d="M190 105V58m-4 7l4 -7 4 7M190 105L270 154.36m-8 -1l8 1 -4.5 -7"/>
       </g>
-      <circle cx="190" cy="105" r="4" fill="#382119" stroke="white" stroke-width="1.4"/>
+      <circle cx="190" cy="105" r="4" fill="#192221" stroke="white" stroke-width="1.4"/>
       <text class="math" x="200" y="87">r</text>
       <text class="math" x="222" y="154">2r</text>
       <text class="math" x="37" y="48">A₊</text>
       <text class="math" x="37" y="94">A₋</text>
       <text class="math" x="321" y="46">Γ</text>
-      <text class="math" x="190" y="239" text-anchor="middle">∫<tspan dy="5" font-size="16">B<tspan dy="3.8" font-size="12">2r</tspan></tspan><tspan dy="-8.8"> |u|² dx ≤ C ∫</tspan><tspan dy="5" font-size="16">B<tspan dy="3.8" font-size="12">r</tspan></tspan><tspan dy="-8.8"> |u|² dx</tspan></text>
+      <text class="math" x="190" y="235" text-anchor="middle">∫<tspan dy="5" font-size="16">B<tspan dy="3.8" font-size="12">2r</tspan></tspan><tspan dy="-8.8"> |u|² dx ≤ C ∫</tspan><tspan dy="5" font-size="16">B<tspan dy="3.8" font-size="12">r</tspan></tspan><tspan dy="-8.8"> |u|² dx</tspan></text>
     </g>
   </defs>
   <svg class="landscape" viewBox="0 0 848 364">
-    <g aria-hidden="true">
-      <rect x="10" y="10" width="828" height="344" fill="none" stroke="#ad8449" stroke-width=".9"/>
-      <rect x="7" y="7" width="834" height="350" fill="none" stroke="#c6a66f" stroke-width=".55"/>
-      <use xlink:href="#corner" transform="translate(10 10) scale(1.15)"/>
-      <use xlink:href="#corner" transform="translate(838 10) scale(-1.15 1.15)"/>
-      <use xlink:href="#corner" transform="translate(10 354) scale(1.15 -1.15)"/>
-      <use xlink:href="#corner" transform="translate(838 354) scale(-1.15)"/>
-    </g>
-    <use xlink:href="#heading" x="34" y="46"/>
-    <use xlink:href="#method" x="34" y="184"/>
-    <use xlink:href="#art" x="440" y="25"/>
-    <g transform="translate(424 307)" aria-hidden="true">
-      <path d="M-390 0H-44M44 0H390" stroke="#bc985e" stroke-width=".85"/>
-      <use xlink:href="#fleuron"/>
-    </g>
-    <text class="byline" x="34" y="341"><tspan font-weight="bold" fill="#311f1a">Tianrui Dai</tspan>, Elisa Francini, Sergio Vessella</text>
-    <text class="ref" x="814" y="341" text-anchor="end">arXiv:2505.23423</text>
+    <use xlink:href="#heading" x="32" y="47"/>
+    <use xlink:href="#method" x="32" y="182"/>
+    <use xlink:href="#art" x="428" y="33"/>
+    <path d="M32 305H816" stroke="#c7d2ce"/>
+    <path d="M32 305H82" stroke="#a9e83a" stroke-width="3"/>
+    <text class="byline" x="32" y="340"><tspan font-weight="bold" fill="#192221">Tianrui Dai</tspan>, Elisa Francini, Sergio Vessella</text>
+    <text class="ref" x="816" y="340" text-anchor="end">arXiv:2505.23423</text>
   </svg>
   <svg class="portrait" viewBox="0 0 434 608">
-    <g aria-hidden="true">
-      <rect x="7" y="7" width="420" height="594" fill="none" stroke="#ad8449" stroke-width=".9"/>
-      <rect x="4" y="4" width="426" height="600" fill="none" stroke="#c6a66f" stroke-width=".55"/>
-      <use xlink:href="#corner" transform="translate(7 7) scale(.84)"/>
-      <use xlink:href="#corner" transform="translate(427 7) scale(-.84 .84)"/>
-      <use xlink:href="#corner" transform="translate(7 601) scale(.84 -.84)"/>
-      <use xlink:href="#corner" transform="translate(427 601) scale(-.84)"/>
-    </g>
     <use xlink:href="#heading" x="26" y="37"/>
-    <use xlink:href="#art" x="27" y="134"/>
-    <use xlink:href="#method" x="26" y="428"/>
-    <g transform="translate(217 528)" aria-hidden="true">
-      <path d="M-191 0H-44M44 0H191" stroke="#bc985e" stroke-width=".85"/>
-      <use xlink:href="#fleuron"/>
-    </g>
-    <text class="byline" x="26" y="560"><tspan font-weight="bold" fill="#311f1a">Tianrui Dai</tspan>, Elisa Francini, Sergio Vessella</text>
-    <text class="ref" x="26" y="586">arXiv:2505.23423</text>
+    <use xlink:href="#art" x="27" y="146" transform="translate(12 12) scale(.945)"/>
+    <use xlink:href="#method" x="26" y="429"/>
+    <path d="M26 528H408" stroke="#c7d2ce"/>
+    <path d="M26 528H76" stroke="#a9e83a" stroke-width="3"/>
+    <text class="byline" x="26" y="559"><tspan font-weight="bold" fill="#192221">Tianrui Dai</tspan>, Elisa Francini, Sergio Vessella</text>
+    <text class="ref" x="26" y="585">arXiv:2505.23423</text>
   </svg>
 </svg>
