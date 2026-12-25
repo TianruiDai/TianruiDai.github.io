@@ -64,7 +64,16 @@
       "watch": [
         "看安娜站位的变化，暂停找出她能同时看见前排和侧门的位置。",
         "Pause on Ana’s rotations and look for a spot that covers both the frontline and the side entrance."
-      ]
+      ],
+      "bili": {
+        "id": "BV1nopv6hEUC",
+        "author": "守望先锋",
+        "date": "2026.10",
+        "topic": [
+          "官方新手教学",
+          "Official starter guide"
+        ]
+      }
     }
   },
   {
@@ -128,12 +137,13 @@
     "video": {
       "title": "《守望先锋》新手英雄教学-巴蒂斯特",
       "url": "https://www.bilibili.com/video/BV15Gpi6nE7T/",
-      "author": "哔哩哔哩",
+      "author": "守望先锋",
       "watch": [
         "对照榴弹的落点和维生力场的位置，找出哪些投掷需要预留飞行时间。",
         "Compare grenade and lamp landings. Notice how early you need to throw each one."
       ],
-      "en": "Baptiste · Beginner guide"
+      "en": "Baptiste · Beginner guide",
+      "date": "2026.10"
     }
   },
   {
@@ -201,7 +211,16 @@
       "watch": [
         "看布丽吉塔和另一位支援的间距，留意何时守门、何时回身。",
         "Watch the distance between supports and when Brigitte turns back from guarding a doorway."
-      ]
+      ],
+      "bili": {
+        "id": "BV1hhoNYjE71",
+        "author": "凸包里的毛线",
+        "date": "2025.04",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -269,7 +288,16 @@
       "watch": [
         "比较普通和灌注状态下三种技能的变化，注意按键先后。",
         "Compare all three abilities with and without Infuse and check the input order."
-      ]
+      ],
+      "bili": {
+        "id": "BV1k5YY6mEDG",
+        "author": "MINSEA最小的海",
+        "date": "2026.09",
+        "topic": [
+          "技能与威能详解",
+          "Abilities and perks"
+        ]
+      }
     }
   },
   {
@@ -337,7 +365,16 @@
       "watch": [
         "看光塔章节时切换到敌方视角思考，哪条路线能最先看见光塔？",
         "In the pylon section, imagine the enemy approach. Which route exposes the pylon first?"
-      ]
+      ],
+      "bili": {
+        "id": "BV1MPcfeuE7L",
+        "author": "凸包里的毛线",
+        "date": "2025.01",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -405,7 +442,16 @@
       "watch": [
         "看接送队友的章节，观察起飞前的相对位置和下车点周围的掩体。",
         "In the ally repositioning chapter, watch where both players start and what protects the drop-off."
-      ]
+      ],
+      "bili": {
+        "id": "BV1JVc9zTERF",
+        "author": "凸包里的毛线",
+        "date": "2026.03",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -473,7 +519,16 @@
       "watch": [
         "从加速环章节开始，观察环和队伍出发点之间隔了多远。",
         "Start at the Hyper Ring chapter and compare ring placement with where the push begins."
-      ]
+      ],
+      "bili": {
+        "id": "BV1Qjpi62E3a",
+        "author": "守望先锋",
+        "date": "2026.10",
+        "topic": [
+          "官方新手教学",
+          "Official starter guide"
+        ]
+      }
     }
   },
   {
@@ -537,12 +592,13 @@
     "video": {
       "title": "《守望先锋》新手英雄教学-雾子",
       "url": "https://www.bilibili.com/video/BV1qs8q61E7o/",
-      "author": "哔哩哔哩",
+      "author": "守望先锋",
       "watch": [
         "重点看瞬的落点和铃的生效位置，分清抵达队友与保护队友的先后。",
         "Compare Swift Step’s destination with Suzu’s impact point and notice when each takes effect."
       ],
-      "en": "Kiriko · Beginner guide"
+      "en": "Kiriko · Beginner guide",
+      "date": "2026.08"
     }
   },
   {
@@ -610,7 +666,16 @@
       "watch": [
         "看站位和花台两段，留意怎样保留对治疗目标的视线。",
         "In the positioning and Petal sections, track how Lifeweaver keeps key allies in view."
-      ]
+      ],
+      "bili": {
+        "id": "BV1GGXLYvET3",
+        "author": "凸包里的毛线",
+        "date": "2025.03",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -678,7 +743,16 @@
       "watch": [
         "观察卢西奥什么时候离开墙面回到队友身边，尤其是交战前后。",
         "Track when Lúcio leaves a wall to rejoin teammates, especially around first contact."
-      ]
+      ],
+      "bili": {
+        "id": "BV1CMgez3EWE",
+        "author": "凸包里的毛线",
+        "date": "2025.07",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -746,7 +820,16 @@
       "watch": [
         "看蓝线切换前队友准备做什么，再观察下一次守护天使停在哪。",
         "Watch what allies are about to do when the blue beam switches, then check the next Guardian Angel landing."
-      ]
+      ],
+      "bili": {
+        "id": "BV1kDrYYGEoz",
+        "author": "凸包里的毛线",
+        "date": "2025.01",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -810,12 +893,13 @@
     "video": {
       "title": "《守望先锋》新手英雄教学-瑞稀",
       "url": "https://www.bilibili.com/video/BV16E8q6SEJx/",
-      "author": "哔哩哔哩",
+      "author": "守望先锋",
       "watch": [
         "重点看斗笠怎么在队友间弹跳，以及纸人留在起跳点的哪一侧。",
         "Follow the hat’s bounces and check which side of cover holds the return point."
       ],
-      "en": "Mizuki · Beginner guide"
+      "en": "Mizuki · Beginner guide",
+      "date": "2026.08"
     }
   },
   {
@@ -879,12 +963,13 @@
     "video": {
       "title": "《守望先锋》新手英雄教学-莫伊拉",
       "url": "https://www.bilibili.com/video/BV1Xe8q6zEaj/",
-      "author": "哔哩哔哩",
+      "author": "守望先锋",
       "watch": [
         "观察球第一次撞墙后的方向，再看消散结束时和墙角的距离。",
         "Follow the orb’s first bounce, then check the distance to cover as Fade ends."
       ],
-      "en": "Moira · Beginner guide"
+      "en": "Moira · Beginner guide",
+      "date": "2026.08"
     }
   },
   {
@@ -952,7 +1037,16 @@
       "watch": [
         "从支援重做后的在线修复开始，比较单人治疗和赛博空间各自覆盖的目标。",
         "Start at Hotfix in the support rework guide and compare its target with the area covered by Cyberspace."
-      ]
+      ],
+      "bili": {
+        "id": "BV18BYd68EfB",
+        "author": "萨满萨满萨满萨满萨满",
+        "date": "2026.09",
+        "topic": [
+          "重做技能演示",
+          "Reworked abilities"
+        ]
+      }
     }
   },
   {
@@ -1020,7 +1114,16 @@
       "watch": [
         "看站位、掩体和压高台三个章节，观察准星如何带着水珠绕过障碍。",
         "Watch the positioning, cover and high-ground chapters. Track how the crosshair steers the orb past obstacles."
-      ]
+      ],
+      "bili": {
+        "id": "BV1S6pqzFEUY",
+        "author": "凸包里的毛线",
+        "date": "2025.09",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -1088,7 +1191,16 @@
       "watch": [
         "留意禅雅塔选择的掩体，暂停判断两颗法球各自最适合挂给谁。",
         "Pause at Zenyatta’s chosen cover and identify the best recipient for each orb."
-      ]
+      ],
+      "bili": {
+        "id": "BV1scQ7YoEDU",
+        "author": "凸包里的毛线",
+        "date": "2025.03",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   }
 ]

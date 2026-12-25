@@ -20,6 +20,7 @@ export default function Detail({ hero: h, adjacent }: { hero: Guide; adjacent: C
   const { video, clips } = h;
   const skills = zh ? "https://ow.blizzard.cn/heroes/"+(h.slug === "jetpack-cat"?"jetpackcat":h.slug)+"/" : official+h.slug+"/";
   const start = timecode(video.url);
+  const local = video.bili;
   return <article data-role={h.role} className="ow-detail">
     <div className="ow-breadcrumb">
       <a href={root + query + "#" + h.slug}><Icon name="arrow"/> Overwatch Knowledge</a>
@@ -55,10 +56,15 @@ export default function Detail({ hero: h, adjacent }: { hero: Guide; adjacent: C
           <h2>{zh ? "教学视频" : "Video guide"}</h2>
           <a href={video.url} target="_blank" rel="noreferrer">
             <span className="ow-play" aria-hidden="true">▶</span>
-            <span><small>{video.url.includes("bilibili")?"BILIBILI":"YouTube"} · {video.author} {start && " / "+start}</small>
+            <span><small>{video.url.includes("bilibili") ? (zh ? "B 站" : "Bilibili") : "YouTube"} · {video.author}{video.date && " · "+video.date}{start && " / "+start}</small>
               {zh ? video.title : video.en || video.title}</span><Icon name="external"/>
           </a>
           <p>{video.watch[lang]}</p>
+          {local && <a className="ow-zh-video" href={"https://www.bilibili.com/video/"+local.id+"/"} target="_blank" rel="noreferrer">
+            <span className="ow-play" aria-hidden="true">▶</span>
+            <span><small>{zh ? "B 站" : "Bilibili"} · {local.author} · {local.date}</small>
+              {zh ? h.zh+" · " : ""}{local.topic[lang]}{!zh && " (中文)"}</span><Icon name="external"/>
+          </a>}
           <div className="ow-links">
             <a href={skills} target="_blank" rel="noreferrer">{zh ? "官方技能演示" : "Official abilities"} <Icon name="external"/></a>
             {!!clips.length && <a href="#film">{zh ? "看录像片段" : "Watch VODs"} ↓</a>}

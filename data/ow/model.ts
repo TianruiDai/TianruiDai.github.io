@@ -10,6 +10,11 @@ export type Pair = [string, string];
 export type Identity = { name: string; zh: string; slug: string; role: Role; tile: number };
 export type Card = Identity & { focus: Pair; aliases: string; keywords: string };
 export type Note = { slug: string; focus: Pair; tips: { cue: Pair; act: Pair; avoid: Pair }[];
-  drill: Pair; review: Pair; video: { title: string; en?: string; url: string; author: string; watch: Pair } };
+  drill: Pair; review: Pair;
+  video: {
+    title: string; en?: string; url: string; author: string; watch: Pair; date?: string;
+    bili?: { id: string; date: string; author: string; topic: Pair };
+  };
+};
 export type Clip = { player: string; url: string; label: Pair; time: string; note: Pair };
 export type Guide = Identity & Note & { change?: Pair; clips: Clip[] };

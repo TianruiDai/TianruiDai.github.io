@@ -65,7 +65,16 @@
         "比较不同挂点的摆荡落位，再看撑伞时镜头朝哪边。",
         "Compare where each grapple lands Hudson and which way he faces when opening the umbrella."
       ],
-      "en": "Hudson abilities and practical tips"
+      "en": "Hudson abilities and practical tips",
+      "bili": {
+        "id": "BV1W3kSzTEED",
+        "author": "IGN中国",
+        "date": "2026.12",
+        "topic": [
+          "实机预告",
+          "Gameplay trailer"
+        ]
+      }
     }
   },
   {
@@ -134,7 +143,8 @@
         "看不用突进如何落位，以及哪次点燃值得贴上去。",
         "Watch how Anran closes on foot and which ignitions are worth chasing."
       ],
-      "en": "Anran in three minutes"
+      "en": "Anran in three minutes",
+      "date": "2026.02"
     }
   },
   {
@@ -203,7 +213,16 @@
         "看抛出炸药后准星停在哪里，再比较鲍勃和艾什的射角。",
         "Track the crosshair after each throw and compare B.O.B.’s angle with Ashe’s."
       ],
-      "en": "Ashe aim, Dynamite and B.O.B."
+      "en": "Ashe aim, Dynamite and B.O.B.",
+      "bili": {
+        "id": "BV16u4VebEKt",
+        "author": "凸包里的毛线",
+        "date": "2024.10",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -272,7 +291,16 @@
         "对比不同段位的第一轮变形，观察目标离掩体有多远。",
         "Compare the first transformation across ranks and note each target’s distance from cover."
       ],
-      "en": "Bastion coaching across ranks"
+      "en": "Bastion coaching across ranks",
+      "bili": {
+        "id": "BV1DEJKzAEH8",
+        "author": "凸包里的毛线",
+        "date": "2025.05",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -341,7 +369,16 @@
         "视频暂停时先自己选一个能照看辅助的射角，再对照解说。",
         "At each pause, choose an angle that protects a support before hearing the explanation."
       ],
-      "en": "Cassidy positioning in ranked play"
+      "en": "Cassidy positioning in ranked play",
+      "bili": {
+        "id": "BV1C3HQ6GE9J",
+        "author": "守望先锋",
+        "date": "2026.10",
+        "topic": [
+          "官方新手教学",
+          "Official starter guide"
+        ]
+      }
     }
   },
   {
@@ -410,7 +447,16 @@
         "观察黏弹爆开后血条的变化，再看光束何时起手。",
         "Watch the health bar after the stickies burst and note when the beam starts."
       ],
-      "en": "Echo flight, beam combos and Duplicate"
+      "en": "Echo flight, beam combos and Duplicate",
+      "bili": {
+        "id": "BV1tuA8eFE62",
+        "author": "凸包里的毛线",
+        "date": "2025.02",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -479,7 +525,8 @@
         "看远距离什么时候开镜，再看手雷落点和后续架枪方向。",
         "Notice when Emre scopes at range and which exit he covers after the grenade."
       ],
-      "en": "Emre beginner guide"
+      "en": "Emre beginner guide",
+      "date": "2026.08"
     }
   },
   {
@@ -548,7 +595,16 @@
         "对比基础与进阶示范，观察疾冲前后准星如何跟住目标。",
         "Compare the beginner and advanced examples for crosshair placement across a dash."
       ],
-      "en": "Freja from beginner to advanced"
+      "en": "Freja from beginner to advanced",
+      "bili": {
+        "id": "BV1wXVaz5E93",
+        "author": "凸包里的毛线",
+        "date": "2025.05",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -617,7 +673,16 @@
         "看第一目标怎么选，击杀后先转头找谁。",
         "Watch the choice of first target and where Genji turns after an elimination."
       ],
-      "en": "Genji engagements and Dragonblade"
+      "en": "Genji engagements and Dragonblade",
+      "bili": {
+        "id": "BV17LXWYvEKf",
+        "author": "凸包里的毛线",
+        "date": "2025.03",
+        "topic": [
+          "源氏入门与进阶",
+          "Genji fundamentals"
+        ]
+      }
     }
   },
   {
@@ -686,7 +751,16 @@
         "先看音波箭选哪面墙，再看岚的第一发从哪里反弹。",
         "Compare the wall used for Sonic Arrow with the bank chosen for the first Storm Arrow."
       ],
-      "en": "Hanzo scouting, Storm Arrows and aim"
+      "en": "Hanzo scouting, Storm Arrows and aim",
+      "bili": {
+        "id": "BV1o4P3eZEis",
+        "author": "凸包里的毛线",
+        "date": "2025.02",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -755,7 +829,8 @@
         "在录像复盘部分，留意地雷是用于补伤害还是撤回高台。",
         "During the replay section, track mines spent on damage versus returning to high ground."
       ],
-      "en": "Junkrat fundamentals and replay review"
+      "en": "Junkrat fundamentals and replay review",
+      "date": "2025.07"
     }
   },
   {
@@ -824,7 +899,16 @@
         "重点看墙升起前后，敌方辅助和己方输出各能看见谁。",
         "Watch what enemy supports and allied damage players can see before and after each wall."
       ],
-      "en": "Backbone on Mei walls and space"
+      "en": "Backbone on Mei walls and space",
+      "bili": {
+        "id": "BV1JmEmzhET1",
+        "author": "凸包里的毛线",
+        "date": "2025.05",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -893,7 +977,16 @@
         "实战段跟着看起飞前的落脚点和落地补燃料的时机。",
         "Follow the ranked example for landing choices and refueling between flights."
       ],
-      "en": "Pharah abilities and ranked play"
+      "en": "Pharah abilities and ranked play",
+      "bili": {
+        "id": "BV1Eh4GesEp9",
+        "author": "凸包里的毛线",
+        "date": "2024.10",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -962,7 +1055,16 @@
         "挑最难打的一个对位，看对手交出哪个技能后死神才贴近。",
         "Pick a tough matchup and identify which enemy cooldown lets Reaper close in."
       ],
-      "en": "Reaper matchup guide"
+      "en": "Reaper matchup guide",
+      "bili": {
+        "id": "BV1ck876YEYQ",
+        "author": "守望先锋",
+        "date": "2026.08",
+        "topic": [
+          "官方新手教学",
+          "Official starter guide"
+        ]
+      }
     }
   },
   {
@@ -1031,7 +1133,16 @@
         "看双枪开火距离，以及跳车后与队友之间隔着几堵墙。",
         "Check pistol range and how many walls separate Shion from help after dismounting."
       ],
-      "en": "Shion pistols and mobility"
+      "en": "Shion pistols and mobility",
+      "bili": {
+        "id": "BV14yNG6bEBT",
+        "author": "凸包里的毛线",
+        "date": "2026.07",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -1100,7 +1211,8 @@
         "看持续射击时弹道如何收紧，再看无人机两次激活之间做了什么。",
         "Watch the spiral tighten and identify what happens between the two drone inputs."
       ],
-      "en": "Sierra beginner guide"
+      "en": "Sierra beginner guide",
+      "date": "2026.08"
     }
   },
   {
@@ -1169,7 +1281,16 @@
         "看什么时候停止对前排跟枪，把准星交给后排。",
         "Notice when Sojourn stops tracking the tank and moves the rail to a new target."
       ],
-      "en": "Sojourn positioning, charge and targeting"
+      "en": "Sojourn positioning, charge and targeting",
+      "bili": {
+        "id": "BV1niHD6TEoW",
+        "author": "守望先锋",
+        "date": "2026.10",
+        "topic": [
+          "官方新手教学",
+          "Official starter guide"
+        ]
+      }
     }
   },
   {
@@ -1238,7 +1359,16 @@
         "看选定射程后，离下一个能打到同一目标的窗口还有多远。",
         "Check the chosen range and the distance to another window covering the same target."
       ],
-      "en": "Soldier: 76 range and positioning"
+      "en": "Soldier: 76 range and positioning",
+      "bili": {
+        "id": "BV1ZoNee8Es8",
+        "author": "凸包里的毛线",
+        "date": "2025.02",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -1307,7 +1437,8 @@
         "分别看入口能否在掩体后使用，出口能否一步退回墙边。",
         "Check whether allies can enter from cover and reach a wall in one step at the exit."
       ],
-      "en": "Symmetra Teleporter setups"
+      "en": "Symmetra Teleporter setups",
+      "date": "2026.03"
     }
   },
   {
@@ -1376,7 +1507,8 @@
         "观察炮台第一眼能看见谁，托比昂站在哪里接枪。",
         "Check the turret’s first sightline and where Torbjörn stands to follow up."
       ],
-      "en": "Torbjörn fundamentals"
+      "en": "Torbjörn fundamentals",
+      "date": "2025.01"
     }
   },
   {
@@ -1445,7 +1577,16 @@
         "留意第一枪前队友在哪里，第一段闪现用来躲了什么。",
         "Find the allies before the opening shot and identify what the first Blink avoids."
       ],
-      "en": "Tracer positioning and timing"
+      "en": "Tracer positioning and timing",
+      "bili": {
+        "id": "BV1a96UYaEFo",
+        "author": "凸包里的毛线",
+        "date": "2025.01",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -1514,7 +1655,16 @@
         "看接近目标时先用哪段位移，竖劈前准星怎样调整。",
         "Watch the first gap closer and the aim adjustment before the overhead slash."
       ],
-      "en": "Vendetta mechanics and combos"
+      "en": "Vendetta mechanics and combos",
+      "bili": {
+        "id": "BV1ntB9B7ESq",
+        "author": "凸包里的毛线",
+        "date": "2025.12",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -1578,12 +1728,13 @@
     "video": {
       "title": "新手英雄教学 · 探奇",
       "url": "https://www.bilibili.com/video/BV1f6HD6YEBC/",
-      "author": "哔哩哔哩",
+      "author": "守望先锋",
       "watch": [
         "观察钻地从哪里开始，突刺在地上和地下各改变了什么。",
         "Compare where Burrow starts and how Drill Dash changes position above and below ground."
       ],
-      "en": "Venture beginner guide"
+      "en": "Venture beginner guide",
+      "date": "2026.10"
     }
   },
   {
@@ -1652,7 +1803,8 @@
         "看每次开镜前的准星高度，开枪后观察下一处站位。",
         "Track crosshair height before the scope and the next position after firing."
       ],
-      "en": "Widowmaker fundamentals"
+      "en": "Widowmaker fundamentals",
+      "date": "2025.03"
     }
   }
 ]

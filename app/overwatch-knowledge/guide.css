@@ -190,3 +190,8 @@ html[data-theme=night] .ow-filters button[aria-pressed=true] small {color:#20675
   .ow-title:lang(en) h3 {font-size:.8rem;}
   .ow-intro p {font-size:.8rem;}
 }
+
+.ow .ow-watch>a.ow-zh-video {border-top:1px solid var(--line);padding-top:1rem;margin-top:.95rem;}
+.ow-watch>a span:nth-child(2) {flex:1;}
+.ow-watch>a .icon {margin-top:.12rem;}
+.ow-watch>a.ow-zh-video .ow-play {background:var(--field);color:var(--accent);border:1px solid var(--line);}

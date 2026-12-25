@@ -64,7 +64,16 @@
       "watch": [
         "看连招和地图章节，观察出刺前的朝向与撤退时剩下的燃料。",
         "In the combos and maps sections, watch the approach angle and fuel left for the exit."
-      ]
+      ],
+      "bili": {
+        "id": "BV1ZanP6bEUR",
+        "author": "凸包里的毛线",
+        "date": "2026.10",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -132,7 +141,16 @@
       "watch": [
         "对照推进器和矩阵两段，留意接近时何时开飞弹、什么时候松开矩阵。",
         "Compare the Boosters and Matrix chapters. Watch when missiles start on approach and when Matrix drops."
-      ]
+      ],
+      "bili": {
+        "id": "BV1VH63YfEQq",
+        "author": "凸包里的毛线",
+        "date": "2024.12",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -200,7 +218,16 @@
       "watch": [
         "对比黄金和大师的复盘段，分别在屏障放下和第一块破掉时暂停，看下一步站位。",
         "Compare the Gold and Masters reviews. Pause on barrier placement and the first panel break to check the next position."
-      ]
+      ],
+      "bili": {
+        "id": "BV1ESwdz5E8Z",
+        "author": "凸包里的毛线",
+        "date": "2026.03",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -268,7 +295,16 @@
       "watch": [
         "重点看伤害与冷却管理两节，分别记下第一发手炮和第二个位移的使用时机。",
         "In the damage and cooldown sections, note when the first Hand Cannon shot and the second movement ability are spent."
-      ]
+      ],
+      "bili": {
+        "id": "BV1SmNJegEum",
+        "author": "凸包里的毛线",
+        "date": "2025.02",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -336,7 +372,16 @@
       "watch": [
         "记录上高台时用的是翻越还是狂跃，再看下一次斩击留给了谁。",
         "Note whether each climb uses Vault or Leap, then check who gets the next slash."
-      ]
+      ],
+      "bili": {
+        "id": "BV15Vp46ZE1u",
+        "author": "守望先锋",
+        "date": "2026.10",
+        "topic": [
+          "官方新手教学",
+          "Official starter guide"
+        ]
+      }
     }
   },
   {
@@ -404,7 +449,16 @@
       "watch": [
         "重点看血斩和怒吼两段。作者已标记早期飞刀技巧失效，直接跳过那一段。",
         "Focus on the Carnage and Shout sections. Skip the early knife trick the creator marked as patched."
-      ]
+      ],
+      "bili": {
+        "id": "BV1TVfjYLEsV",
+        "author": "凸包里的毛线",
+        "date": "2025.01",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -472,7 +526,16 @@
       "watch": [
         "对照不同段位的走位，注意双枪齐开时的距离和过载前的剩余弹量。",
         "Compare positioning across ranks. Check the range for dual fire and the ammo count before Overdrive."
-      ]
+      ],
+      "bili": {
+        "id": "BV1gBXtYKECU",
+        "author": "凸包里的毛线",
+        "date": "2025.03",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -540,7 +603,16 @@
       "watch": [
         "留意第一次交防御技能后，奥丽莎怎么借墙等下一轮进攻。",
         "After the first defensive cooldown, watch how Orisa uses cover before the next push."
-      ]
+      ],
+      "bili": {
+        "id": "BV1vr8u6cEwZ",
+        "author": "守望先锋",
+        "date": "2026.08",
+        "topic": [
+          "官方新手教学",
+          "Official starter guide"
+        ]
+      }
     }
   },
   {
@@ -608,7 +680,16 @@
       "watch": [
         "看进攻与守隘口的站位，暂停判断哪一步之后才能不靠追赶就打到人。",
         "Study the attack and choke-positioning chapters. Pause at the step that brings the enemy into reach without a chase."
-      ]
+      ],
+      "bili": {
+        "id": "BV1SS8u6REzw",
+        "author": "守望先锋",
+        "date": "2026.08",
+        "topic": [
+          "官方新手教学",
+          "Official starter guide"
+        ]
+      }
     }
   },
   {
@@ -676,7 +757,16 @@
       "watch": [
         "对比技能和打法两段，先看举盾开始的位置，再看每次冲锋的终点离队友多远。",
         "Compare the ability and playstyle sections. Check where the shield goes up and how far each pin ends from allies."
-      ]
+      ],
+      "bili": {
+        "id": "BV1gYNmesER3",
+        "author": "凸包里的毛线",
+        "date": "2025.02",
+        "topic": [
+          "基础讲解",
+          "Fundamentals"
+        ]
+      }
     }
   },
   {
@@ -744,7 +834,16 @@
       "watch": [
         "按主武器、链钩和新压缩器三段看，比较出钩前站位与钩回后的准星移动。",
         "Watch the primary fire, Hook and Trash Compactor chapters. Compare pre-hook positioning with aim after the pull."
-      ]
+      ],
+      "bili": {
+        "id": "BV1n4pT67Eia",
+        "author": "鬼鬼goghost",
+        "date": "2026.10",
+        "topic": [
+          "重做实战试玩",
+          "Rework gameplay"
+        ]
+      }
     }
   },
   {
@@ -812,7 +911,16 @@
       "watch": [
         "比较防守与进攻片段，先跟踪悬停屏障挡的是谁，再看本体借了哪一处掩体。",
         "Compare attack and defense. Track who the parked barrier screens, then identify the cover Sigma uses himself."
-      ]
+      ],
+      "bili": {
+        "id": "BV1ey8u6FEnY",
+        "author": "守望先锋",
+        "date": "2026.08",
+        "topic": [
+          "官方新手教学",
+          "Official starter guide"
+        ]
+      }
     }
   },
   {
@@ -880,7 +988,16 @@
       "watch": [
         "观察每次起跳之前镜头先看哪里，再暂停检查落点附近的掩体和第二跳方向。",
         "Watch the camera before each leap. Pause to check cover beside the landing and the direction of the next jump."
-      ]
+      ],
+      "bili": {
+        "id": "BV1Cdpx6gEpY",
+        "author": "守望先锋",
+        "date": "2026.10",
+        "topic": [
+          "官方新手教学",
+          "Official starter guide"
+        ]
+      }
     }
   },
   {
@@ -948,7 +1065,16 @@
       "watch": [
         "重点对照试探与强开的章节，再看侦察、选位、切入和撤离四步如何衔接。",
         "Compare soft and hard engages, then follow the sequence from scouting and setup through the strike and reset."
-      ]
+      ],
+      "bili": {
+        "id": "BV1U1jazfEFf",
+        "author": "凸包里的毛线",
+        "date": "2025.05",
+        "topic": [
+          "工程抓钩原理与用法",
+          "Grappling Claw mechanics"
+        ]
+      }
     }
   },
   {
@@ -1016,7 +1142,16 @@
       "watch": [
         "在每次给队友套泡时暂停，看对方枪口、自己的能量，以及下一次能安全前压的时机。",
         "Pause on ally bubbles. Check enemy aim, current energy and the next safe opportunity to advance."
-      ]
+      ],
+      "bili": {
+        "id": "BV1eLp464E4o",
+        "author": "守望先锋",
+        "date": "2026.10",
+        "topic": [
+          "官方新手教学",
+          "Official starter guide"
+        ]
+      }
     }
   }
 ]
