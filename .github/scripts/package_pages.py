@@ -12,6 +12,14 @@ def package(root):
         raise FileExistsError(f"Reserved release directory: {dest}")
     if not (root / "index.html").is_file():
         raise FileNotFoundError("Missing Next.js export")
+    # Distribute only the public adapter source, tests, docs and initial scenes.
+    source = Path(__file__).resolve().parents[2] / "tools" / "physim"
+    names = ("README.md", "SERVER.md", "ARENA.md", "NEDO.md",
+             "scene.py", "arena.py", "nedo_bridge.py", "server.py",
+             "test_server.py", "test_arena.py", "test_nedo.py", "mixed.json", "soft.json")
+    with zipfile.ZipFile(root / "physim-backend.zip", "w", compression=zipfile.ZIP_DEFLATED) as tools:
+        for name in names:
+            tools.write(source / name, "physim-backend/" + name)
     files = []
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root)
@@ -19,10 +27,6 @@ def package(root):
             continue
         if path.is_symlink():
             raise ValueError(f"Expected static files only: {rel}")
-        # Next emits an optional prefetch fragment with "$" in its name.
-        # Mirror paths exclude "$". Guide links use full HTML navigation.
-        if rel.parts[0] == "overwatch-knowledge" and path.name == "__next.overwatch-knowledge.$d$hero.__PAGE__.txt":
-            continue
         if path.is_file():
             files.append(rel)
 

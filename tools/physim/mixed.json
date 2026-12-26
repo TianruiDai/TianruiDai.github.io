@@ -1,0 +1,114 @@
+{
+  "schema": "physim/1",
+  "gravity": 9.81,
+  "bodies": [
+    {
+      "id": "b1",
+      "name": "",
+      "kind": "soft",
+      "shape": "sphere",
+      "position": [
+        -0.13,
+        0.12,
+        2.14
+      ],
+      "size": [
+        1.33,
+        1.33,
+        1.33
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "color": "#12b69e",
+      "mass": 1.5,
+      "stiffness": 0.34,
+      "friction": 0.48,
+      "restitution": 0.5,
+      "fixed": false
+    },
+    {
+      "id": "b2",
+      "name": "",
+      "kind": "rigid",
+      "shape": "sphere",
+      "position": [
+        -1.95,
+        -0.44,
+        1.04
+      ],
+      "size": [
+        0.97,
+        0.97,
+        0.97
+      ],
+      "velocity": [
+        0.22,
+        0,
+        0
+      ],
+      "color": "#ff9143",
+      "mass": 1,
+      "stiffness": 0.34,
+      "friction": 0.48,
+      "restitution": 0.74,
+      "fixed": false
+    },
+    {
+      "id": "b3",
+      "name": "",
+      "kind": "rigid",
+      "shape": "box",
+      "position": [
+        1.65,
+        0.41,
+        0.67
+      ],
+      "size": [
+        1.11,
+        1.11,
+        1.11
+      ],
+      "velocity": [
+        -0.3,
+        0,
+        0
+      ],
+      "color": "#6378ea",
+      "mass": 1,
+      "stiffness": 0.34,
+      "friction": 0.48,
+      "restitution": 0.36,
+      "fixed": false
+    },
+    {
+      "id": "b4",
+      "name": "",
+      "kind": "rigid",
+      "shape": "box",
+      "position": [
+        -0.07,
+        0.02,
+        0.19
+      ],
+      "size": [
+        1.97,
+        1.91,
+        0.38
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "color": "#435469",
+      "mass": 1,
+      "stiffness": 0.34,
+      "friction": 0.48,
+      "restitution": 0.36,
+      "fixed": true
+    }
+  ]
+}

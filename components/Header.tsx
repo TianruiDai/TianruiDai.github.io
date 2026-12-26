@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { guideName, root as guideRoot } from "@/data/ow/model";
 import { profile } from "@/data/profile";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useLanguage } from "@/components/Language";
@@ -18,11 +17,11 @@ const sections = [
 
 export function Header() {
   const { language, changeLanguage } = useLanguage();
-  const inGuide = usePathname().startsWith("/overwatch-knowledge");
+  const inSim = usePathname().startsWith("/physim");
   const zh = language === "zh";
   const [current, setCurrent] = useState<string>("about");
   useEffect(() => {
-    if (inGuide) return;
+    if (inSim) return;
     const stops = sections.map(([id]) => document.getElementById(id));
     function followSection() {
       const seen = stops.filter((s) => s && s.getBoundingClientRect().top <= 132);
@@ -35,7 +34,7 @@ export function Header() {
       window.removeEventListener("scroll", followSection);
       window.removeEventListener("resize", followSection);
     };
-  }, [language, inGuide]);
+  }, [language, inSim]);
   return (
     <header className="site-header">
       <div className="site-header-inner wrap">
@@ -44,14 +43,14 @@ export function Header() {
         </Link>
         <nav className="site-nav" aria-label={zh ? "主导航" : "Main"}>
           {sections.map(([id, title, cn], i) => (
-            <a key={id} href={`/#${id}`} aria-current={!inGuide && current === id ? "location" : undefined}>
+            <a key={id} href={`/#${id}`} aria-current={!inSim && current === id ? "location" : undefined}>
               <span className="nav-name">{zh ? cn : title}</span>
               <span className="nav-short">{zh ? ["简介", "技术", "经历", "论文"][i] : ["About", "Skills", "Work", "Papers"][i]}</span>
             </a>
           ))}
-          <Link prefetch={false} href={guideRoot} className="ow-nav"
-            aria-current={inGuide ? "page" : undefined}>
-            {guideName}
+          <Link prefetch={false} href="/physim/" className="sim-nav"
+            aria-current={inSim ? "page" : undefined}>
+            PhySim
           </Link>
           <a href="/keyboard/" title={zh ? "青轴键盘" : "Mechanical keyboard"}>
             <Icon name="keys"/>{zh ? "键盘" : "Keyboard"}<Icon name="external"/>
