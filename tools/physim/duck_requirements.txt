@@ -1,0 +1,4 @@
+# CPU backend, tested on CPython 3.12 for Linux x86_64.
+mujoco-core==4.2.0
+onnxruntime==1.32.0
+numpy>=1.26,<3

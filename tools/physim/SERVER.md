@@ -26,7 +26,7 @@ python3 -B server.py \
 ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8765:127.0.0.1:8765 user@gpu-host
 ```
 
-打开 [PhySim 的 HTTPS 页面](https://tianruidai.github.io/physim/)，填写 `http://127.0.0.1:8765` 和会话令牌，点击“连接服务”。浏览器询问本地网络访问时，仅对上述可信页面授权。选好求解器和时长，点击“提交计算”。公网 HTTP 镜像不提供连接选项。开发时可用 `--origin http://127.0.0.1:8998` 额外允许这个本机前端来源。
+打开 [PhySim 的 HTTPS 页面](https://tianruidai.github.io/physim/bodies/)，填写 `http://127.0.0.1:8765` 和会话令牌，点击“连接服务”。浏览器询问本地网络访问时，仅对上述可信页面授权。选好求解器和时长，点击“提交计算”。公网 HTTP 镜像不提供连接选项。开发时可用 `--origin http://127.0.0.1:8998` 额外允许这个本机前端来源。
 
 NeDO 至少需要一个柔性体。若场景含运动刚体，服务先用 Arena 生成同一场景的位姿轨迹，再将轨迹作为 NeDO 的单向边界。NeDO 的反力不会改写 Arena 的刚体轨迹。
 

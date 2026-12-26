@@ -1,10 +1,7 @@
-import Studio from "./studio";
-import "./physim.css";
+import RoomLab from "./room/editor";
+import "./room/room.css";
 
-const title = "PhySim · Tianrui Dai";
-const description = "物理场景构建。配置刚体与柔性体，在三维视图中预览碰撞、堆叠和形变。";
-export const metadata = { title, description, openGraph: { title, description } };
-
-export default function Page() {
-  return <Studio />;
-}
+const title="MicroDuck · PhySim · Tianrui Dai";
+const description="布置房间、摆放家具并设置起点和终点，用 MuJoCo 模拟 MicroDuck 双足行走和物体接触。";
+export const metadata={title,description,openGraph:{title,description}};
+export default function Page(){return <RoomLab/>;}

@@ -1,4 +1,4 @@
-"""Single-GPU loopback service for the PhySim editor. See SERVER.md."""
+"""Single-worker loopback service for the PhySim editor. See SERVER.md."""
 import argparse
 import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -16,6 +16,7 @@ import threading
 import time
 
 from scene import validate
+from duck_room import validate as validate_duck, plan as duck_path
 
 HERE = Path(__file__).resolve().parent
 SITE = "https://tianruidai.github.io"
@@ -31,7 +32,7 @@ def run_stage(cmd, name, folder, deadline, stop):
         raise RuntimeError(f"{name} stopped or timed out")
     env = {k: v for k, v in os.environ.items() if k not in ("PHYSIM_TOKEN", "PYTHONPATH", "PYTHONHOME")}
     env.update(TMPDIR=folder, TEMP=folder, TMP=folder)
-    with subprocess.Popen(cmd, cwd=folder, env=env, start_new_session=True, stdin=subprocess.DEVNULL,
+    with subprocess.Popen(cmd, cwd=folder, env=env, start_new_session=os.name == "posix", stdin=subprocess.DEVNULL,
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as child:
         try:
             while child.poll() is None:
@@ -40,7 +41,10 @@ def run_stage(cmd, name, folder, deadline, stop):
         finally:
             if child.poll() is None:
                 try:
-                    os.killpg(child.pid, signal.SIGKILL)
+                    if os.name == "posix":
+                        os.killpg(child.pid, signal.SIGKILL)
+                    else:
+                        child.kill()
                 except ProcessLookupError:
                     pass
         if child.returncode:
@@ -53,8 +57,11 @@ def compute(config, engine, scene, seconds, stop):
         root = Path(folder)
         (root / "scene.json").write_text(json.dumps(scene), encoding="utf-8")
         common = ["scene.json", "--seconds", str(seconds)]
-        moving = any(b["kind"] == "rigid" and not b["fixed"] for b in scene["bodies"])
-        if engine == "arena" or moving:
+        moving = any(b["kind"] == "rigid" and not b["fixed"] for b in scene.get("bodies", []))
+        if engine == "duck":
+            cmd = [config.duck_python, "-B", HERE / "duck_room.py", "scene.json", "--output", "replay.json"]
+            run_stage(cmd, "MicroDuck", folder, deadline, stop)
+        elif engine == "arena" or moving:
             output = "replay.json" if engine == "arena" else "motion.json"
             cmd = [config.arena_python, "-B", HERE / "arena.py", *common, "--output", output]
             if engine != "arena":
@@ -71,7 +78,8 @@ def compute(config, engine, scene, seconds, stop):
             raise RuntimeError("Missing or oversized replay")
         raw = path.read_bytes()
         replay = json.loads(raw)
-        if (replay.get("schema") != "physim/replay/1" or replay.get("scene") != scene
+        expected = "physim/duck/replay/1" if engine == "duck" else "physim/replay/1"
+        if (replay.get("schema") != expected or replay.get("scene") != scene
                 or not 2 <= len(replay["frames"]) <= 7200 or not 0.001 <= replay["dt"] <= 1):
             raise RuntimeError("Unexpected replay format")
         return raw
@@ -86,7 +94,7 @@ class Service(ThreadingHTTPServer):
         self.config = config
         self.auth = ("Bearer " + token).encode()
         self.origins = {SITE} | ({DEV} if config.origin == DEV else set())
-        self.engines = [k for k in ("arena", "nedo") if getattr(config, k + "_python")]
+        self.engines = [k for k in ("arena", "nedo", "duck") if getattr(config, k + "_python", None)]
         self.jobs = {}
         self.pending = queue.Queue(maxsize=3)
         self.lock = threading.Lock()
@@ -134,7 +142,8 @@ class Service(ThreadingHTTPServer):
                 continue
             with self.lock:
                 self.jobs[key] = ("running", None, None)
-            print(f"{engine} {seconds}s: running", file=sys.stderr, flush=True)
+            label = "MicroDuck" if engine == "duck" else f"{engine} {seconds}s"
+            print(f"{label}: running", file=sys.stderr, flush=True)
             try:
                 result = compute(self.config, engine, scene, seconds, self.stop)
                 status = "done"
@@ -144,7 +153,7 @@ class Service(ThreadingHTTPServer):
                 status, result = "error", "Failed to start the adapter or read its replay"
             with self.lock:
                 self.jobs[key] = (status, result, time.monotonic())
-            print(f"{engine} {seconds}s: {result if status == 'error' else 'done'}", file=sys.stderr, flush=True)
+            print(f"{label}: {result if status == 'error' else 'done'}", file=sys.stderr, flush=True)
             self.pending.task_done()
 
     def server_close(self):
@@ -219,13 +228,15 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
             engine = data["engine"]
             seconds = data.get("seconds", 4)
-            scene = validate(data["scene"])
+            scene = (validate_duck if engine == "duck" else validate)(data["scene"])
             if engine not in self.server.engines or type(seconds) is not int or not 1 <= seconds <= 8:
                 raise ValueError
         except (KeyError, TypeError, ValueError, OverflowError, RecursionError):
             return self.fail(400, "Invalid scene, engine or duration")
-        bodies = scene["bodies"]
-        if not bodies:
+        if engine == "duck" and not duck_path(scene):
+            return self.fail(422, "No clear route")
+        bodies = scene.get("bodies", [])
+        if not bodies and engine != "duck":
             return self.fail(400, "Add at least one body")
         if engine == "nedo":
             if not any(b["kind"] == "soft" for b in bodies):
@@ -234,7 +245,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.fail(400, "Moving rigid bodies require Arena")
         key = self.server.submit(engine, scene, seconds)
         if key is None:
-            return self.fail(429, "GPU queue full")
+            return self.fail(429, "Simulation queue full")
         self.reply(202, {"id": key})
 
     do_OPTIONS = do_POST = do_GET = dispatch
@@ -242,6 +253,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--duck-python", type=Path)
     parser.add_argument("--arena-python", type=Path)
     parser.add_argument("--nedo-python", type=Path)
     parser.add_argument("--weights", type=Path)
@@ -249,11 +261,13 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--timeout", type=int, default=900)
     config = parser.parse_args()
-    if os.name != "posix" or not 1 <= config.port <= 65535 or not 1 <= config.timeout <= 3600:
-        parser.error("Requires a POSIX host, a valid port, and a 1–3600 second timeout")
+    if os.name != "posix" and (config.arena_python or config.nedo_python):
+        parser.error("Arena and NeDO adapters require a POSIX host")
+    if not 1 <= config.port <= 65535 or not 1 <= config.timeout <= 3600:
+        parser.error("Requires a valid port, and a 1–3600 second timeout")
     if bool(config.nedo_python) != bool(config.weights):
         parser.error("--nedo-python and --weights must be set together")
-    for name in ("arena_python", "nedo_python", "weights"):
+    for name in ("duck_python", "arena_python", "nedo_python", "weights"):
         path = getattr(config, name)
         if path:
             # Keep virtual-environment interpreter symlinks intact.

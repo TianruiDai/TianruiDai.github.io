@@ -251,3 +251,9 @@
   .ps .ps-note span:last-child{display:none;}
 }
 .ps-downloads{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;}
+
+.ps a.ps-duck{font:600 .875rem var(--display);color:var(--accent);gap:.24rem;margin-left:auto;}
+.ps .ps-duck svg{width:1rem;}
+@media (min-width:741px) and (max-width:1024px), (max-width:460px){
+  .ps .ps-title h2{display:none;}
+}

@@ -188,7 +188,7 @@ export default function Studio(){
   const state=playing?(zh?"运行中":"Running"):time>0?(view?.ended?(zh?"已结束":"Ended"):(zh?"已暂停":"Paused")):(zh?"就绪":"Ready");
   return <main id="top" className="ps wrap">
     <div className="ps-banner">
-      <div className="ps-title"><h1>Phy<span>Sim</span></h1><h2>{scope}</h2></div>
+      <div className="ps-title"><h1>Phy<span>Sim</span></h1><h2>{scope}</h2><a className="ps-duck" href="/physim/">MicroDuck<Glyph n="arrow"/></a></div>
       <div className="ps-actions">
         <button onClick={()=>{setPlaying(false);setMenu("backend");}}><Glyph n="code"/>{backends}</button>
         <input hidden ref={file} type="file" accept=".json,application/json" aria-label={importText} onChange={e=>{

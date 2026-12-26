@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import zipfile
+import subprocess
 
 
 def package(root):
@@ -15,11 +16,19 @@ def package(root):
     # Distribute only the public adapter source, tests, docs and initial scenes.
     source = Path(__file__).resolve().parents[2] / "tools" / "physim"
     names = ("README.md", "SERVER.md", "ARENA.md", "NEDO.md",
+             "MICRODUCK.md", "duck_room.py", "duck_walk.py", "duck_setup.py",
+             "duck_requirements.txt", "living.json", "test_duck_walk.py",
+             "start-duck.sh", "start-duck.cmd",
              "scene.py", "arena.py", "nedo_bridge.py", "server.py",
              "test_server.py", "test_arena.py", "test_nedo.py", "mixed.json", "soft.json")
     with zipfile.ZipFile(root / "physim-backend.zip", "w", compression=zipfile.ZIP_DEFLATED) as tools:
         for name in names:
             tools.write(source / name, "physim-backend/" + name)
+    # A Pages-only release must never advertise an update to static mirrors.
+    if os.environ.get("PHYSIM_PAGES_ONLY") == "1" or "[pages-only]" in subprocess.check_output(
+            ["git", "log", "-1", "--format=%B", os.environ["GITHUB_SHA"]], text=True):
+        print("Pages only. No mirror manifest or mirror bundle for this release.")
+        return
     files = []
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root)
