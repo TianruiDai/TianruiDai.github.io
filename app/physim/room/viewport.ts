@@ -122,10 +122,68 @@ function marker(txt:string,color:string){
   flag.name="badge";group.add(flag);return group;
 }
 
+// A second camera sees the live links on a separate layer. This keeps the
+// two poses identical without duplicating the rig or opening a WebGL context.
+function portrait(canvas:HTMLCanvasElement,world:T.Scene,duck:T.Group,texture:T.Texture){
+  const ctx=canvas.getContext("2d");
+  if(!ctx)return;
+  const camera=new T.OrthographicCamera(-1,1,1,-1,.01,4);
+  camera.up.set(0,0,1);camera.layers.set(1);
+  duck.traverse(o=>o.layers.enable(1));
+  const key=new T.DirectionalLight(0xfff5e4,2.18);
+  const rim=new T.DirectionalLight(0xdcefff,1.04);
+  const fill=new T.HemisphereLight(0xffffff,0xc4ced5,1.62);
+  const shadow=new T.Mesh(new T.PlaneGeometry(.27,.25),new T.MeshBasicMaterial({
+    transparent:true,depthWrite:false,map:texture,opacity:.49
+  }));
+  for(const o of [key,rim,fill,shadow]){o.layers.set(1);world.add(o);}
+  const center=new V(),viewport=new T.Vector4();
+  let dirty=true;
+  return {
+    refresh(){dirty=true;},
+    draw(r:T.WebGLRenderer,[x,y,yaw]:Vector){
+      if(!dirty)return;
+      dirty=false;
+      const w=canvas.clientWidth,h=canvas.clientHeight;
+      if(!w||!h)return;
+      const source=r.domElement,dpr=r.getPixelRatio();
+      const density=Math.min(dpr,source.width/w,source.height/h);
+      const pw=Math.floor(w*density),ph=Math.floor(h*density);
+      if(!pw||!ph)return;
+      if(canvas.width!==pw)canvas.width=pw;
+      if(canvas.height!==ph)canvas.height=ph;
+      const scale=Math.min(ph/.34,pw/.195);
+      camera.right=pw/(2*scale);camera.left=-camera.right;
+      camera.top=ph/(2*scale);camera.bottom=-camera.top;
+      center.set(x+.008*Math.cos(yaw),y+.008*Math.sin(yaw),.136);
+      camera.position.set(.72,.7,.215).applyAxisAngle(camera.up,yaw).add(center);
+      camera.lookAt(center);camera.updateProjectionMatrix();
+      key.position.set(2.5,-1,4).applyAxisAngle(camera.up,yaw);
+      rim.position.set(-2.3,2,1.2).applyAxisAngle(camera.up,yaw);
+      shadow.position.set(x,y,0);
+      shadow.scale.setScalar(Math.min(1,pw/(scale*.28)));
+
+      // Copy only the inset before the full room overwrites the back buffer.
+      r.getViewport(viewport);
+      r.setViewport(0,0,pw/dpr,ph/dpr);
+      r.setScissor(0,0,pw/dpr,ph/dpr);r.setScissorTest(true);
+      try{
+        r.render(world,camera);
+        ctx.globalCompositeOperation="copy";
+        ctx.drawImage(source,0,source.height-ph,pw,ph,0,0,pw,ph);
+      }finally{
+        r.setScissorTest(false);r.setViewport(viewport);
+      }
+    },
+    clear(){ctx.clearRect(0,0,canvas.width,canvas.height);}
+  };
+}
+
 export class Stage{
   private canvas=document.createElement("canvas");
   private ray=new T.Raycaster();
   private gl?:T.WebGLRenderer;
+  private inset?:ReturnType<typeof portrait>;
   private camera=new T.OrthographicCamera(-3,3,3,-3,.01,90);
   private world=new T.Scene();
   private duck=makeDuck();
@@ -164,7 +222,7 @@ export class Stage{
   private request=0;
   get flat(){return !this.gl;}
 
-  constructor(private host:HTMLElement,private callback:Callback){
+  constructor(private host:HTMLElement,private callback:Callback,preview?:HTMLCanvasElement|null){
     const c=this.canvas;
     this.camera.up.set(0,0,1);
     const gl=c.getContext("webgl2",{alpha:true,antialias:true});
@@ -177,9 +235,15 @@ export class Stage{
       const fill=new T.DirectionalLight(0xe7f2ff,.68);fill.position.set(-3,6,4);
       this.world.add(sun,fill,new T.HemisphereLight(0xfffefd,0xdedce4,1.82),this.duck.group,this.outline,...this.labels,this.trail);
       this.trail.frustumCulled=false;
+      if(preview)this.inset=portrait(preview,this.world,this.duck.group,this.texture);
     }
     this.outline.visible=false;c.className="dr-canvas";host.append(c);
-    this.watcher=new ResizeObserver(()=>this.resize());this.watcher.observe(host);
+    this.watcher=new ResizeObserver(entries=>{
+      this.inset?.refresh();
+      if(entries.some(e=>e.target===host))this.resize();else this.render();
+    });
+    this.watcher.observe(host);
+    if(preview&&this.inset)this.watcher.observe(preview);
     const options={signal:this.listener.signal};
     const pinch=()=>{const p=Array.from(this.points.values());return distance(p[0],p[1]);};
     c.addEventListener("wheel",e=>{e.preventDefault();this.zoom(Math.exp(-clamp(e.deltaY,-135,135)*.0018));},{...options,passive:false});
@@ -351,6 +415,7 @@ export class Stage{
     });
     const shadow=this.shadows[s.items.length];
     if(shadow){shadow.position.set(this.robot[0],this.robot[1],.011);shadow.scale.set(.245,.215,1);}
+    this.inset?.refresh();
     this.render();
   }
   private render(){
@@ -394,11 +459,13 @@ export class Stage{
         }
       });
     });
+    this.inset?.draw(this.gl,this.robot);
     this.gl.render(this.world,this.camera);
   }
   destroy(){
     cancelAnimationFrame(this.request);
     this.listener.abort();this.watcher.disconnect();
+    this.inset?.clear();
     this.world.traverse(o=>{if(o instanceof T.DirectionalLight)o.dispose();});
     dispose(this.world);this.texture.dispose();this.gl?.dispose();this.canvas.remove();
   }

@@ -1,12 +1,12 @@
-# MicroDuck 房间行走仿真
+# DuckWalk 安装与实验指南
 
-[打开房间编辑器](https://tianruidai.github.io/physim/) · [下载后端工具包](https://tianruidai.github.io/physim-backend.zip) · [返回 PhySim](README.md)
+[打开 DuckWalk](https://tianruidai.github.io/duckwalk/) · [下载后端](https://tianruidai.github.io/duckwalk-backend.zip)
 
-只看「客餐厅」「绕行隔墙」「推物实验」「空房间」四个预设，可以直接在网页播放预先算好的轨迹。改动房间、物体、起终点或行走参数后，按下面的步骤在本机重新计算。只需 CPU，无需 CUDA、Isaac Lab 或 NeDO。
+网页可直接回放四个预设。改动房间布局或行走参数后，用本机 CPU 重新计算 MicroDuck 的步态和碰撞。
 
 ## 第一次运行
 
-下载工具包，完整解压到可写目录，进入 `physim-backend` 文件夹。使用仓库源码时，进入 `tools/physim`。推荐安装 [64 位 Python 3.12](https://www.python.org/downloads/)。首次启动需要访问 PyPI、GitHub 和 Hugging Face。
+解压后进入 `duckwalk-backend` 文件夹。推荐安装 [64 位 Python 3.12](https://www.python.org/downloads/)。首次启动需要访问 PyPI、GitHub 和 Hugging Face。
 
 ### Windows x64
 
@@ -32,8 +32,8 @@ PYTHON=python3.12 sh start-duck.sh
 
 ### 连接到网页
 
-1. 等待脚本安装依赖、校验模型并显示 `PhySim http://127.0.0.1:8765   engines: duck`。保留终端窗口。只复制 `Session token:` 后面的令牌。
-2. 在同一台电脑打开 [PhySim 的 HTTPS 页面](https://tianruidai.github.io/physim/)，点击「仿真后端」，保留地址 `http://127.0.0.1:8765`，粘贴令牌，点击「连接后端」。如果浏览器询问本地网络访问权限，仅对上述站点允许。
+1. 等待脚本安装依赖、校验模型并显示 `DuckWalk http://127.0.0.1:8765   engines: duck`。保留终端窗口。只复制 `Session token:` 后面的令牌。
+2. 在同一台电脑打开 [DuckWalk](https://tianruidai.github.io/duckwalk/)，点击「后端」，保留地址 `http://127.0.0.1:8765`，粘贴令牌，点击「连接」。如果浏览器询问本地网络访问权限，仅对上述站点允许。
 3. 选择「客餐厅」，把目标速度从 0.20 调到 0.18 m/s，点击「运行仿真」。等待计算完成，查看 MicroDuck 踢球后小球的位置和机器人的落脚点。
 4. 结束时在终端按 Ctrl+C。默认每次重启都会生成新令牌，需重新连接。
 
@@ -72,7 +72,7 @@ PYTHON=python3.12 sh start-duck.sh
 .duck-env/bin/python -B duck_room.py living.json --output walk.json
 ```
 
-将生成的 `walk.json` 导入 MicroDuck 页面即可查看。默认 `living.json` 在已测试环境中生成了 421 帧，仿真时间 16.8 秒，约在第 5.92 秒接触小球，停止时距目标约 7.4 cm。不同机器的接触时刻和最终位置可能有差异。要运行集成测试，用同一解释器执行 `-B -m unittest -v test_duck_walk`。
+将生成的 `walk.json` 导入 DuckWalk 页面即可查看。默认 `living.json` 在已测试环境中生成了 421 帧，仿真时间 16.8 秒，约在第 5.92 秒接触小球，停止时距目标约 7.4 cm。不同机器的接触时刻和最终位置可能有差异。要运行集成测试，用同一解释器执行 `-B -m unittest -v test_duck_walk`。
 
 ## 如何理解回放
 

@@ -1,4 +1,4 @@
-"""Single-worker loopback service for the PhySim editor. See SERVER.md."""
+"""Single-worker loopback service for DuckWalk. See MICRODUCK.md."""
 import argparse
 import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -15,7 +15,6 @@ import tempfile
 import threading
 import time
 
-from scene import validate
 from duck_room import validate as validate_duck, plan as duck_path
 
 HERE = Path(__file__).resolve().parent
@@ -228,9 +227,14 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
             engine = data["engine"]
             seconds = data.get("seconds", 4)
-            scene = (validate_duck if engine == "duck" else validate)(data["scene"])
             if engine not in self.server.engines or type(seconds) is not int or not 1 <= seconds <= 8:
                 raise ValueError
+            if engine == "duck":
+                scene = validate_duck(data["scene"])
+            else:
+                # The optional solvers and their validator only ship in the source tree.
+                from scene import validate
+                scene = validate(data["scene"])
         except (KeyError, TypeError, ValueError, OverflowError, RecursionError):
             return self.fail(400, "Invalid scene, engine or duration")
         if engine == "duck" and not duck_path(scene):
@@ -254,9 +258,11 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--duck-python", type=Path)
-    parser.add_argument("--arena-python", type=Path)
-    parser.add_argument("--nedo-python", type=Path)
-    parser.add_argument("--weights", type=Path)
+    parser.set_defaults(arena_python=None, nedo_python=None, weights=None)
+    if (HERE / "scene.py").is_file():
+        parser.add_argument("--arena-python", type=Path)
+        parser.add_argument("--nedo-python", type=Path)
+        parser.add_argument("--weights", type=Path)
     parser.add_argument("--origin", choices=[DEV])
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--timeout", type=int, default=900)
@@ -281,7 +287,7 @@ def main():
         parser.error("PHYSIM_TOKEN must be 24–256 printable ASCII characters without spaces")
     with Service(config, token) as server:
         signal.signal(signal.SIGTERM, signal.default_int_handler)
-        print(f"PhySim http://127.0.0.1:{config.port}   engines: {', '.join(server.engines) or 'none'}", flush=True)
+        print(f"DuckWalk http://127.0.0.1:{config.port}   engines: {', '.join(server.engines) or 'none'}", flush=True)
         if supplied is None:
             print("Session token:", token, flush=True)
         try:

@@ -17,7 +17,8 @@ const sections = [
 
 export function Header() {
   const { language, changeLanguage } = useLanguage();
-  const inSim = usePathname().startsWith("/physim");
+  const path = usePathname();
+  const inSim = /^\/(duckwalk|physim)(\/|$)/.test(path);
   const zh = language === "zh";
   const [current, setCurrent] = useState<string>("about");
   useEffect(() => {
@@ -35,6 +36,7 @@ export function Header() {
       window.removeEventListener("resize", followSection);
     };
   }, [language, inSim]);
+  if (inSim) return null;
   return (
     <header className="site-header">
       <div className="site-header-inner wrap">
@@ -48,9 +50,8 @@ export function Header() {
               <span className="nav-short">{zh ? ["简介", "技术", "经历", "论文"][i] : ["About", "Skills", "Work", "Papers"][i]}</span>
             </a>
           ))}
-          <Link prefetch={false} href="/physim/" className="sim-nav"
-            aria-current={inSim ? "page" : undefined}>
-            PhySim
+          <Link prefetch={false} href="/duckwalk/" className="sim-nav">
+            DuckWalk
           </Link>
           <a href="/keyboard/" title={zh ? "青轴键盘" : "Mechanical keyboard"}>
             <Icon name="keys"/>{zh ? "键盘" : "Keyboard"}<Icon name="external"/>

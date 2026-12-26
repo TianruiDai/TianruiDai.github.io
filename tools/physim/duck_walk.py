@@ -1,6 +1,6 @@
 """Headless Microduck navigation with MuJoCo and Pollen Robotics' 50 Hz walking policy.
 
-Input: validated PhySim room and a collision-free polyline (world XY metres).
+Input: validated DuckWalk room and a collision-free polyline (world XY metres).
 The follower sends twist commands only. Physics integrates the free base, the
 fifteen joints and every movable prop. Nothing is teleported onto the route.
 """

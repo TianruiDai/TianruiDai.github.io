@@ -13,17 +13,15 @@ def package(root):
         raise FileExistsError(f"Reserved release directory: {dest}")
     if not (root / "index.html").is_file():
         raise FileNotFoundError("Missing Next.js export")
-    # Distribute only the public adapter source, tests, docs and initial scenes.
+    # The download contains the CPU MicroDuck service and its example only.
     source = Path(__file__).resolve().parents[2] / "tools" / "physim"
-    names = ("README.md", "SERVER.md", "ARENA.md", "NEDO.md",
-             "MICRODUCK.md", "duck_room.py", "duck_walk.py", "duck_setup.py",
+    names = ("README.md", "MICRODUCK.md", "server.py",
+             "duck_room.py", "duck_walk.py", "duck_setup.py",
              "duck_requirements.txt", "living.json", "test_duck_walk.py",
-             "start-duck.sh", "start-duck.cmd",
-             "scene.py", "arena.py", "nedo_bridge.py", "server.py",
-             "test_server.py", "test_arena.py", "test_nedo.py", "mixed.json", "soft.json")
-    with zipfile.ZipFile(root / "physim-backend.zip", "w", compression=zipfile.ZIP_DEFLATED) as tools:
+             "start-duck.sh", "start-duck.cmd")
+    with zipfile.ZipFile(root / "duckwalk-backend.zip", "w", compression=zipfile.ZIP_DEFLATED) as tools:
         for name in names:
-            tools.write(source / name, "physim-backend/" + name)
+            tools.write(source / name, "duckwalk-backend/" + name)
     # A Pages-only release must never advertise an update to static mirrors.
     if os.environ.get("PHYSIM_PAGES_ONLY") == "1" or "[pages-only]" in subprocess.check_output(
             ["git", "log", "-1", "--format=%B", os.environ["GITHUB_SHA"]], text=True):

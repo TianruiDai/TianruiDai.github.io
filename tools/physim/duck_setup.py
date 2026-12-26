@@ -2,7 +2,7 @@
 
 The upstream MJCF and policy are Apache-2.0. Upstream STL assets are CC BY-NC-SA
 4.0. Read https://github.com/pollen-robotics/microduck_rl/blob/develop/LICENSE-MODELS.md
-before use. No model assets are included in the PhySim source package.
+before use. No model assets are included in the DuckWalk source package.
 """
 
 import hashlib
