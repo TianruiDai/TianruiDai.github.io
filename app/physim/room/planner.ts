@@ -6,14 +6,14 @@ type Option={path:Point[];x:number[]};
 
 const visible=(p:Point,q:Point,boxes:Box[])=>!boxes.some(r=>r.hits(p,q));
 const inside=(s:Room,p:Point)=>p.every((v,i)=>Number.isFinite(v)&&Math.abs(v)<=s.room[i]/2-clear+1e-7);
-function valid(s:Room,p:Point[],hard:Box[]){
+export function valid(s:Room,p:Point[],hard:Box[]){
   return p.length>=2&&p.length<=130&&distance(s.start,p[0])<1e-7&&distance(s.goal,p[p.length-1])<1e-7&&
     p.every((q,i)=>inside(s,q)&&(i===0||visible(p[i-1],q,hard)));
 }
 
 // A* on visible corners of rotated, expanded footprints. Extra margin applies
 // per obstacle: keep the nominal clearance if a start/goal is already close.
-function search(s:Room,extra:number,avoidLight:boolean,turnBias:number){
+export function search(s:Room,extra:number,avoidLight:boolean,turnBias:number){
   const {start,goal}=s;
   const boxes=s.items.flatMap(item=>{
     const light=isLight(item);

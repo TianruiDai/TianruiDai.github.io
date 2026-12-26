@@ -96,6 +96,47 @@ export function paint(canvas:HTMLCanvasElement,s:Room,route:Point[],poses:number
         for(const side of [-1,1])panel(side*u*.172,-v*.43,.007,v*.091,0,"#6b43287a");
         panel(0,-v*.446,u*.14,v*.043,.008,"#554c35");
         break;
+      case "bed":
+        surface(u,v,r*.023,"#bd8855");
+        panel(0,-v*.019,u*.964,v*.936,r*.045,"#f4eee2");
+        for(const side of [-1,1]){
+          c.save();c.translate(side*u*.221,v*.333);c.rotate(-side*.04);
+          surface(u*.41,v*.191,r*.052,"#fffaf1");c.restore();
+        }
+        c.save();c.translate(0,-v*.132);surface(u*.984,v*.722,r*.042,color);c.restore();
+        panel(0,v*.167,u*.972,v*.118,r*.018,color);
+        panel(0,v*.167,u*.972,v*.118,r*.018,"#ffffff2c");
+        panel(0,v*.134,u*.932,v*.006,0,"#f4eee2");
+        panel(0,-v*.323,u*.977,v*.171,r*.01,"#df9b58");
+        for(const sign of [-1,1])for(const dy of [.054,.067])
+          panel(0,v*(-.323+sign*dy),u*.954,v*.006,0,"#f4eee2");
+        break;
+      case "desk":
+        surface(u,v,r*.031,color);
+        panel(-.029*u,0,.607*u,.71*v,.018*r,"#476e68");
+        panel(-.064*u,0,.314*u,.42*v,.01*r,"#815231");
+        for(const side of [-1,1]){
+          const x=(-.064+.076*side)*u;
+          panel(x,0,.146*u,.40*v,.008*r,"#fff8e4");
+          for(let i=0;i<5;i++)panel(x,(.105-i*.05)*v,.11*u,.007*v,0,"#bbb3a0");
+        }
+        c.save();c.translate(.152*u,.038*v);c.rotate(-.24);
+        panel(0,0,.011*u,.355*v,.005*r,"#f1b85c");c.restore();
+        oval(.361*u,.293*v,.035*u,.071*v,"#354541");
+        break;
+      case "counter":
+        surface(u,v,.02*r,color);
+        panel(0,.024*v,.99*u,.918*v,.019*r,"#f6efe1");
+        panel(-.256*u,.017*v,.34*u,.676*v,.055*r,"#9aaead");
+        panel(-.256*u,.017*v,.303*u,.583*v,.036*r,"#637777");
+        oval(-.256*u,.137*v,.028*u,.072*v,"#354541");
+        for(let i=0;i<4;i++)panel((-.053+.023*i)*u,0,.008*u,.463*v,.003*r,"#9aaead");
+        panel(.237*u,.008*v,.385*u,.65*v,.031*r,"#354541");
+        for(const side of [-1,1]){
+          const k=side<0?.178:.143;
+          oval((.237+side*.089)*u,.038*v,k*u/2.6,k*v,"#354541");edge("#9aaead",r*.016);
+        }
+        break;
       case "table":
       case "coffee":
         surface(u,v,r*.085,color);

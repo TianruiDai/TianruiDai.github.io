@@ -5,22 +5,32 @@ export type Vector=[number,number,number];
 export const names={
   sofa:["沙发","Sofa"],coffee:["茶几","Coffee table"],cabinet:["矮柜","Cabinet"],
   table:["餐桌","Table"],chair:["椅子","Chair"],plant:["绿植","Plant"],
+  bed:["床","Bed"],desk:["书桌","Desk"],counter:["橱柜","Counter"],
   wall:["隔墙","Wall"],crate:["木箱","Crate"],ball:["小球","Ball"]
 };
 export type Kind=keyof typeof names;
 export type Item={id:string;kind:Kind;position:Point;size:Vector;yaw:number;color:string;mass:number;fixed:boolean;friction:number;restitution:number};
 export type Room={schema:"physim/duck/1";room:Point;items:Item[];start:Point;goal:Point;speed:number;floorFriction:number};
 export type Frame={q:number[];items:number[][];contacts:string[]};
-export type Replay={schema:"physim/duck/replay/1";scene:Room;path:Point[];dt:number;frames:Frame[];status:"arrived"|"fallen"|"blocked"|"timeout"};
+export type Replay={schema:"physim/duck/replay/1";scene:Room;path:Point[];dt:number;frames:Frame[];fallFrame?:number;status:"arrived"|"fallen"|"blocked"|"timeout"};
 export type PickId="start"|"goal"|string;
-export const cap=30;
+export const cap=48,extent=12;
 export const defaults=living as Room;
 export const clamp=(x:number,min:number,max:number)=>Math.min(max,Math.max(min,x));
 export const round=(n:number)=>Math.round(n*1e4)/1e4;
 export const distance=(a:number[],b:number[])=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 export const span=(p:Point[])=>p.slice(1).reduce((s,q,i)=>s+distance(p[i],q),0);
 export const clear=.19;
+const pieces={
+  bed:{size:[1.42,1.88,.74],color:"#8caeab",mass:52},
+  desk:{size:[1.15,.58,.76],color:"#ca9263",mass:24},
+  counter:{size:[1.56,.6,.89],color:"#86a69a",mass:55}
+};
 export function template(kind:Kind):Item{
+  if(kind==="bed"||kind==="desk"||kind==="counter"){
+    const piece=pieces[kind];
+    return {id:"f1",kind,position:[0,0],yaw:0,fixed:true,friction:.6,restitution:.1,...piece,size:[...piece.size] as Vector};
+  }
   const i=defaults.items.find(x=>x.kind===kind);
   if(i)return {...i,yaw:0};
   return {id:"f1",kind,position:[0,0],yaw:0,fixed:kind==="wall",friction:.5,restitution:.1,
@@ -38,7 +48,39 @@ export const scenes:{title:string[];data:Room}[]=[
   {title:["推物实验","Push test"],data:{...defaults,room:[3.2,2.5],start:[-1.14,-.35],goal:[1.17,-.35],items:[
     preset("crate",1,.03,-.36,{size:[.11,.11,.11],mass:.04}),preset("ball",2,.54,.25),
     preset("plant",3,1.21,.9),preset("cabinet",4,-.61,.94)]}},
-  {title:["空房间","Empty room"],data:{...defaults,items:[],start:[-1.6,-1.2],goal:[1.55,1.15]}}
+  {title:["空房间","Empty room"],data:{...defaults,items:[],start:[-1.6,-1.2],goal:[1.55,1.15]}},
+  {title:["碰球挑战","Ball challenge"],data:{...defaults,room:[3,2.4],start:[-.8,0],goal:[.85,0],speed:.3,
+    items:[preset("ball",1,0,0,{size:[.1,.1,.1],mass:.3,friction:.85,restitution:.35})]}},
+  {title:["林间小家","Woodland home"],data:{...defaults,room:[7.2,5.6],start:[-2.48,-2.2],goal:[1.08,1.04],speed:.25,items:[
+    // Three openings connect the bedroom, lounge, study and kitchen.
+    preset("wall",1,-2.49,.05,{size:[2.22,.12,.74]}),
+    preset("wall",2,.27,.05,{size:[.9,.12,.74]}),
+    preset("wall",3,2.85,.05,{size:[1.5,.12,.74]}),
+    preset("wall",4,.05,1.455,{size:[2.69,.12,.8],yaw:Math.PI/2}),
+    preset("wall",5,.05,-.305,{size:[.59,.12,.74],yaw:Math.PI/2}),
+    preset("wall",6,.05,-2.56,{size:[.48,.12,.74],yaw:Math.PI/2}),
+    // Bedroom and nightstands.
+    preset("bed",7,-1.89,1.77,{size:[1.52,1.9,.74],color:"#8da9bc"}),
+    preset("cabinet",8,-3.03,2.47,{size:[.54,.44,.46]}),
+    preset("cabinet",9,-.75,2.47,{size:[.54,.44,.46]}),
+    preset("plant",10,-3.21,.56,{size:[.48,.48,.94]}),
+    // Kitchen and breakfast table.
+    preset("counter",11,1.81,2.35,{size:[2.15,.58,.84]}),
+    preset("plant",12,3.23,2.41),
+    preset("table",13,2.67,1.13,{size:[.98,.64,.72]}),
+    preset("chair",14,2.67,.51,{yaw:3.1,size:[.42,.43,.8]}),
+    preset("chair",15,1.87,1.15,{yaw:1.48,size:[.42,.43,.8],color:"#7ba69f"}),
+    // Lounge and study.
+    preset("sofa",16,-2.26,-.47),
+    preset("coffee",17,-2.26,-1.31,{size:[.98,.49,.37]}),
+    preset("cabinet",18,-3.33,-1.47,{yaw:Math.PI/2}),
+    preset("plant",19,-3.33,-.42),
+    preset("desk",20,2.83,-.4,{size:[1.3,.59,.76]}),
+    preset("chair",21,2.77,-1.07,{yaw:Math.PI+.2,color:"#8aa59e"}),
+    preset("cabinet",22,3.33,-2.01,{yaw:-Math.PI/2,size:[1.1,.38,.53]}),
+    preset("plant",23,3.31,-1.09,{size:[.35,.35,.68]}),
+    preset("ball",24,-1.04,-1.56,{size:[.19,.19,.19]})
+  ]}}
 ];
 
 export function rectangle(i:Item,padding=0){
@@ -141,15 +183,15 @@ const num=(v:unknown,min:number,max:number)=>typeof v==="number"&&Number.isFinit
 const vec=(v:unknown,n:number,min:number,max:number)=>Array.isArray(v)&&v.length===n&&v.every(x=>num(x,min,max));
 function verify(ok:unknown){if(!ok)throw new Error("Invalid MicroDuck file");}
 export function readRoom(s:Room):Room{
-  verify(s?.schema==="physim/duck/1"&&vec(s.room,2,2.4,8)&&num(s.speed,.12,.3)&&num(s.floorFriction,.05,1.5));
-  for(const p of [s.start,s.goal])verify(vec(p,2,-4,4)&&p.every((v,i)=>Math.abs(v)<=s.room[i]/2-clear+1e-7));
+  verify(s?.schema==="physim/duck/1"&&vec(s.room,2,2.4,extent)&&num(s.speed,.12,.3)&&num(s.floorFriction,.05,1.5));
+  for(const p of [s.start,s.goal])verify(vec(p,2,-extent/2,extent/2)&&p.every((v,i)=>Math.abs(v)<=s.room[i]/2-clear+1e-7));
   verify(Array.isArray(s.items)&&s.items.length<=cap);
   const ids=new Set<string>();
   const items=s.items.map(b=>{
     const {id,kind,size,position,yaw,color,fixed,mass,friction,restitution}=b;
     verify(typeof id==="string"&&/^f[1-9][0-9]{0,5}$/.test(id)&&!ids.has(id));
     verify(typeof kind==="string"&&Object.hasOwn(names,kind)&&typeof color==="string"&&/^#[0-9a-f]{6}$/i.test(color));
-    verify(vec(position,2,-4,4)&&vec(size,3,.05,5)&&size[2]<=2.4&&num(yaw,-Math.PI*2-.000001,Math.PI*2+.000001));
+    verify(vec(position,2,-extent/2,extent/2)&&vec(size,3,.05,kind==="wall"?extent:5)&&size[2]<=2.4&&num(yaw,-Math.PI*2-.000001,Math.PI*2+.000001));
     verify((kind!=="ball"||size.every(v=>v===size[0]))&&(kind!=="plant"||size[0]===size[1]));
     verify(typeof fixed==="boolean"&&(kind!=="wall"||fixed)&&num(mass,.01,250)&&num(friction,0,1.5)&&num(restitution,0,1));
     verify(inside(b,s));ids.add(id);
@@ -161,7 +203,8 @@ export function readRoom(s:Room):Room{
 export function readReplay(r:Replay){
   verify(r?.schema==="physim/duck/replay/1"&&num(r.dt,.001,1)&&Array.isArray(r.frames)&&r.frames.length>1&&r.frames.length<=3600);
   const s=readRoom(r.scene);
-  verify(["arrived","fallen","blocked","timeout"].includes(r.status)&&Array.isArray(r.path)&&r.path.length>=2&&r.path.length<=130&&r.path.every(p=>vec(p,2,-4,4)));
+  if(r.fallFrame!==undefined)verify(r.status==="fallen"&&Number.isInteger(r.fallFrame)&&r.fallFrame>=0&&r.fallFrame<r.frames.length);
+  verify(["arrived","fallen","blocked","timeout"].includes(r.status)&&Array.isArray(r.path)&&r.path.length>=2&&r.path.length<=130&&r.path.every(p=>vec(p,2,-extent/2,extent/2)));
   for(const f of r.frames){
     verify(vec(f.q,22,-100,100)&&Array.isArray(f.items)&&f.items.length===s.items.length&&f.items.every(p=>vec(p,7,-100,100)));
     verify(Array.isArray(f.contacts)&&f.contacts.length<=s.items.length&&f.contacts.every(id=>s.items.some(b=>b.id===id)));

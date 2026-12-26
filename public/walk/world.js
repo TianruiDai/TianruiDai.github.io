@@ -9,7 +9,7 @@ function* parts({kind, size:[w,d,h]}) {
   } else if (kind === "plant") {
     const r = Math.min(w,d)/2;
     yield ["cylinder", [r,h/2], [0,0,0], Math.PI*r*r*h];
-  } else if (["coffee","table","chair"].includes(kind)) {
+  } else if (["coffee","table","chair","desk"].includes(kind)) {
     const seat = (kind === "chair" ? .56 : 1) * h;
     const top = Math.min(.065, .13*h), leg = Math.min(.06, .12*w, .12*d);
     yield box(w,d,top,0,0,seat-(h+top)/2);

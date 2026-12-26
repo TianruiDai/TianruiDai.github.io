@@ -1,6 +1,6 @@
 import * as T from "three";
 import {makeDuck} from "./duck";
-import {makeRoom,makeFurniture} from "./decor";
+import {makeRoom,makeFurniture,Model} from "./decor";
 import {paint} from "./flat";
 import {clamp,distance,sample,span,type Replay,type Room,type Point,type Vector} from "./model";
 
@@ -18,51 +18,35 @@ function interpolate(a:number[],b:number[],u:number){
   return result;
 }
 
-// Sample around the playhead instead of integrating camera state. Seeking
-// or pausing at a given instant then gives exactly the same composition.
-function trackingPose({frames,dt}:Replay,index:number):Vector{
-  const positionWindow=Math.max(1.5,.25/dt),yawWindow=Math.max(1.5,.72/dt);
-  let x=0,y=0,total=0,cos=0,sin=0;
-  const end=Math.min(frames.length-1,Math.floor(index+yawWindow));
-  for(let j=Math.max(0,Math.ceil(index-yawWindow));j<=end;j++){
-    const [px,py,,w,a,b,c]=frames[j].q;
-    const weight=(1-((j-index)/yawWindow)**2)**2;
-    // Average the projected forward vector across the ±π discontinuity.
-    cos+=weight*(1-2*(b*b+c*c));sin+=weight*2*(a*b+w*c);
-    if(Math.abs(j-index)<positionWindow){
-      const near=(1-((j-index)/positionWindow)**2)**2;
-      x+=near*px;y+=near*py;total+=near;
-    }
-  }
-  return [x/total,y/total,Math.atan2(sin,cos)];
-}
-
 function heading(path:Point[],travel:number,radius:number){
   const a=sample(path,travel-radius).p,b=sample(path,travel+radius).p;
   return Math.atan2(b[1]-a[1],b[0]-a[0]);
 }
 
-// Measure clearance along the line of sight in the object's own frame.
-// Fade an occluding partition progressively and keep small pushable props
-// legible, including while the robot is in direct contact with them.
-function visibility(obj:T.Group,size:Vector,center:T.Vector3,view:T.Vector3){
-  if(size[2]<=.16)return 1;
-  const inv=obj.quaternion.clone().invert();
-  const ray=new T.Ray(center.clone().sub(obj.position).applyQuaternion(inv),view.clone().applyQuaternion(inv));
-  const box=new T.Box3(),half=new V(...size).multiplyScalar(.5);
-  function blocked(gap:number){
-    box.max.copy(half).addScalar(gap);box.min.copy(box.max).negate();
-    return ray.intersectsBox(box);
+// The overview is a cutaway. Complete the two open walls and ceiling on
+// the onboard camera's layer only, without changing the lighting or physics.
+function interior(w:number,d:number){
+  const m=new Model(),x=w/2,y=-d/2,trim="#e2ded3";
+  m.box([0,0,2.07],[w+.1,d+.1,.06],"#fffdf5");
+  m.box([x+.03,0,1.02],[.06,d,2.04],"#f3f1ea");
+  m.box([0,y-.03,1.02],[w+.12,.06,2.04],"#faf9f3");
+  m.box([x-.012,0,.048],[.024,d,.096],trim);
+  m.box([0,y+.012,.048],[w,.024,.096],trim);
+  m.box([x-.023,0,.091],[.009,d,.015],"#f4eee2");
+  m.box([0,y+.023,.091],[w,.009,.015],"#f4eee2");
+  const cy=-.17*d;
+  m.box([x-.022,cy,.955],[.044,.95,1.91],"#d5b28c",.007);
+  m.box([x-.044,cy,.932],[.012,.84,1.864],"#59716a");
+  m.box([x-.051,cy,.935],[.012,.823,1.84],"#91b5a8");
+  for(const z of [.445,1.405]){
+    m.box([x-.058,cy,z],[.008,.655,.71],"#72968b",.004);
+    m.box([x-.06,cy,z],[.009,.63,.68],"#9bbcb0",.004);
   }
-  let low=.04,high=.155;
-  if(!blocked(high))return 1;
-  for(let i=0;i<6;i++){
-    const mid=(low+high)*.5;
-    if(blocked(mid))high=mid;else low=mid;
-  }
-  const fade=T.MathUtils.smoothstep(low,.04,.155);
-  const opacity=T.MathUtils.lerp(1,.1,T.MathUtils.smoothstep(size[2],.16,.3));
-  return T.MathUtils.lerp(opacity,1,fade);
+  m.rod([x-.058,cy+.33,.923],[x-.105,cy+.33,.923],.024,"#956438");
+  m.rod([x-.101,cy+.33,.923],[x-.101,cy+.2,.923],.016,"#d5a567");
+  const shell=m.mesh(false);
+  shell.layers.set(3);
+  return shell;
 }
 
 function dispose(obj:T.Object3D){
@@ -138,6 +122,7 @@ function portrait(canvas:HTMLCanvasElement,world:T.Scene,duck:T.Group,texture:T.
   }));
   for(const o of [key,rim,fill,shadow]){o.layers.set(1);world.add(o);}
   const center=new V(),viewport=new T.Vector4();
+  const trunk=duck.getObjectByName("trunk_base")!;
   let dirty=true;
   return {
     refresh(){dirty=true;},
@@ -152,10 +137,13 @@ function portrait(canvas:HTMLCanvasElement,world:T.Scene,duck:T.Group,texture:T.
       if(!pw||!ph)return;
       if(canvas.width!==pw)canvas.width=pw;
       if(canvas.height!==ph)canvas.height=ph;
-      const scale=Math.min(ph/.34,pw/.195);
+      // Leave space for the head and feet when the trunk tips sideways.
+      const q=trunk.quaternion;
+      const tilt=T.MathUtils.smoothstep(q.x*q.x+q.y*q.y,.06,.3);
+      const scale=Math.min(ph/.34,pw/(.195+.18*tilt));
       camera.right=pw/(2*scale);camera.left=-camera.right;
       camera.top=ph/(2*scale);camera.bottom=-camera.top;
-      center.set(x+.008*Math.cos(yaw),y+.008*Math.sin(yaw),.136);
+      center.set(x+.008*Math.cos(yaw),y+.008*Math.sin(yaw),.136-.05*tilt);
       camera.position.set(.72,.7,.215).applyAxisAngle(camera.up,yaw).add(center);
       camera.lookAt(center);camera.updateProjectionMatrix();
       key.position.set(2.5,-1,4).applyAxisAngle(camera.up,yaw);
@@ -185,6 +173,7 @@ export class Stage{
   private gl?:T.WebGLRenderer;
   private inset?:ReturnType<typeof portrait>;
   private camera=new T.OrthographicCamera(-3,3,3,-3,.01,90);
+  private onboard=new T.PerspectiveCamera(62,1,.002,24);
   private world=new T.Scene();
   private duck=makeDuck();
   private stance=this.duck.group.getObjectsByProperty("isGroup",true)
@@ -215,7 +204,6 @@ export class Stage{
   private watcher:ResizeObserver;
   private points=new Map<number,Point>();
   private robot:Vector=[0,0,0];
-  private tracking:Vector=[0,0,0];
   private poses:number[][]=[];
   private interactive=true;
   private lastMovie?:Replay;
@@ -233,6 +221,10 @@ export class Stage{
       Object.assign(sun.shadow.camera,{left:-5,right:5,bottom:-5,top:5,near:.01,far:32});sun.shadow.camera.updateProjectionMatrix();
       sun.shadow.mapSize.set(1536,1536);sun.shadow.normalBias=.008;sun.shadow.bias=-.00022;
       const fill=new T.DirectionalLight(0xe7f2ff,.68);fill.position.set(-3,6,4);
+      // Layer 1 is the portrait. Only exterior views and the picker need
+      // layer 2 (robot meshes), only the onboard camera needs layer 3.
+      this.duck.group.traverse(o=>o.layers.set(2));
+      this.camera.layers.enable(2);this.ray.layers.enable(2);this.onboard.layers.enable(3);
       this.world.add(sun,fill,new T.HemisphereLight(0xfffefd,0xdedce4,1.82),this.duck.group,this.outline,...this.labels,this.trail);
       this.trail.frustumCulled=false;
       if(preview)this.inset=portrait(preview,this.world,this.duck.group,this.texture);
@@ -250,7 +242,7 @@ export class Stage{
     c.addEventListener("pointerdown",e=>{
       if(!this.room||e.button!==0)return;
       this.points.set(e.pointerId,[e.clientX,e.clientY]);c.setPointerCapture(e.pointerId);
-      if(this.points.size!==1){this.drag=undefined;return;}
+      if(this.points.size!==1||this.mode==="follow"){this.drag=undefined;return;}
       const xy=this.floorPoint(e);if(!xy)return;
       const id=this.pointing||(this.interactive?this.hit(xy):"");
       const center=id==="start"?this.room.start:id==="goal"?this.room.goal:this.room.items.find(i=>i.id===id)?.position;
@@ -264,6 +256,7 @@ export class Stage{
         if(before>1)this.zoom(pinch()/before);
         return;
       }
+      if(this.mode==="follow")return;
       const d=this.drag;
       if(!d){
         const p=this.floorPoint(e);
@@ -286,7 +279,7 @@ export class Stage{
         const p=this.floorPoint(e);if(p)this.callback.drag(drag.id,p);
         this.callback.pick(drag.id);
       }
-      c.style.cursor=this.pointing?"crosshair":"grab";
+      c.style.cursor=this.mode==="follow"?"default":this.pointing?"crosshair":"grab";
     },options);
     c.addEventListener("pointercancel",e=>{this.points.delete(e.pointerId);this.drag=undefined;},options);
     this.resize();
@@ -339,7 +332,7 @@ export class Stage{
     const old=this.room;this.room=s;this.path=path;
     if(!old||old.room[0]!==s.room[0]||old.room[1]!==s.room[1]){
       if(this.floor)dispose(this.floor);
-      if(this.gl){this.floor=makeRoom(...s.room);this.world.add(this.floor);}
+      if(this.gl){this.floor=makeRoom(...s.room);this.floor.add(interior(...s.room));this.world.add(this.floor);}
     }
     if(this.gl){
       while(this.furniture.length>s.items.length)dispose(this.furniture.pop()!);
@@ -359,8 +352,12 @@ export class Stage{
     this.lastMovie=undefined;this.trail.visible=false;
     this.playhead(0,undefined);
   }
-  select(item:string,setting:string){this.selected=item;this.pointing=setting;this.canvas.style.cursor=setting?"crosshair":"grab";this.render();}
-  setView(mode:Camera){this.mode=mode;this.reset();}
+  select(item:string,setting:string){this.selected=item;this.pointing=setting;this.canvas.style.cursor=this.mode==="follow"?"default":setting?"crosshair":"grab";this.render();}
+  setView(mode:Camera){
+    this.mode=mode;this.drag=undefined;
+    this.canvas.style.cursor=mode==="follow"?"default":this.pointing?"crosshair":"grab";
+    this.reset();
+  }
   zoom(n:number){this.magnify=clamp(this.magnify*n,.68,this.mode==="follow"?2.8:4.5);this.zoom2d=clamp(this.zoom2d*n,.62,1.25);this.render();}
   reset(){this.magnify=this.zoom2d=1;this.az=.47;this.el=.7;this.render();}
   playhead(t:number,replay?:Replay){
@@ -376,7 +373,6 @@ export class Stage{
       this.duck.pose(q);
       const [x,y,,w,a,b,c]=q;
       this.robot=[x,y,Math.atan2(2*(w*c+a*b),1-2*(b*b+c*c))];
-      this.tracking=trackingPose(replay,index);
       this.poses=frame.items.map((p,k)=>interpolate(p,next.items[k],index-i));
       if(this.lastMovie!==replay){
         this.trail.geometry.dispose();
@@ -402,7 +398,7 @@ export class Stage{
         const ground=Math.min(...this.feet.map(({g})=>g.getWorldPosition(new V()).z));
         if(Number.isFinite(ground))this.duck.group.position.z-=ground;
       }
-      this.robot=[...p,yaw];this.tracking=[...p,heading(path,travel,.19)];
+      this.robot=[...p,yaw];
       this.poses=s.items.map(b=>[...b.position,b.size[2]/2,0,0,Math.sin(b.yaw/2),Math.cos(b.yaw/2)]);
     }
     this.trail.visible=!!frame&&t>0;
@@ -426,15 +422,38 @@ export class Stage{
     if(!this.gl){
       paint(this.canvas,this.room,this.path,this.poses,this.robot,this.selected,this.scale2d()*(this.canvas.width/this.width));return;
     }
+    this.inset?.draw(this.gl,this.robot);
+    const follow=this.mode==="follow";
+    if(follow){
+      const cam=this.onboard;
+      // Extract the rigid pose without inheriting the model's mm-to-m scale.
+      this.duck.lens.getWorldPosition(cam.position);
+      this.duck.lens.getWorldQuaternion(cam.quaternion);
+      cam.aspect=this.width/this.height;
+      cam.zoom=this.magnify;
+      cam.updateProjectionMatrix();cam.updateMatrixWorld();
+      this.floor!.getObjectByName("north")!.visible=true;
+      this.floor!.getObjectByName("west")!.visible=true;
+      this.outline.visible=false;
+      this.labels[0].visible=false;
+      const goal=this.labels[1],badge=goal.getObjectByName("badge") as T.Sprite;
+      const depth=-goal.position.clone().applyMatrix4(cam.matrixWorldInverse).z;
+      // A small marker only when the goal itself is in sight.
+      const size=clamp(this.width*.038,22,32)*2*depth/(this.height*cam.projectionMatrix.elements[5]);
+      badge.visible=depth>.32;badge.material.depthTest=true;
+      badge.position.set(0,0,.11);badge.scale.set(size,size*1.23,1);
+      this.gl.render(this.world,cam);
+      return;
+    }
     const [w,d]=this.room.room,cam=this.camera;
-    const follow=this.mode==="follow",top=this.mode==="top";
-    const az=follow?this.tracking[2]+.95:top?0:this.az;
-    const el=follow?.3:top?Math.PI/2-.0001:this.el;
+    const top=this.mode==="top";
+    const az=top?0:this.az;
+    const el=top?Math.PI/2-.0001:this.el;
     const sin=Math.sin(az),cos=Math.cos(az),sl=Math.sin(el),cl=Math.cos(el);
-    const look=follow?new V(this.tracking[0],this.tracking[1],.14):new V(0,0,top?0:.76);
+    const look=new V(0,0,top?0:.76);
     const horiz=(w+.19)*Math.abs(cos)+(d+.19)*Math.abs(sin);
     const depth=(w+.19)*Math.abs(sin)+(d+.19)*Math.abs(cos);
-    const factor=follow?Math.min(this.width/1.48,this.height/.99):Math.min((this.width-40)/horiz,(this.height-74)/(depth*sl+2.27*cl));
+    const factor=Math.min((this.width-40)/horiz,(this.height-74)/(depth*sl+2.27*cl));
     const px=Math.max(8,factor*this.magnify);
     cam.right=this.width/px*.5;cam.left=-cam.right;cam.top=this.height/px*.5;cam.bottom=-cam.top;
     const view=new V(cl*sin,-cl*cos,sl);
@@ -443,24 +462,16 @@ export class Stage{
     this.floor!.getObjectByName("north")!.visible=top||cos>-.04;
     this.floor!.getObjectByName("west")!.visible=top||sin>-.04;
     for(const g of this.labels){
+      g.visible=true;
       const size=clamp(this.width*.038,23,34)/px;
-      const badge=g.getObjectByName("badge")!;badge.scale.set(size,size*1.23,1);badge.visible=!follow;
+      const badge=g.getObjectByName("badge") as T.Sprite;
+      badge.scale.set(size,size*1.23,1);badge.visible=true;badge.material.depthTest=false;
       if(top)badge.position.set(0,size*.58,.04);else badge.position.set(0,0,g===this.labels[0]?.302:.09);
     }
     const index=this.room.items.findIndex(i=>i.id===this.selected);
-    this.outline.visible=index>=0&&!follow;
+    this.outline.visible=index>=0;
     if(index>=0)this.outline.box.setFromObject(this.furniture[index]).expandByScalar(.018);
-    this.furniture.forEach((obj,i)=>{
-      const opacity=follow?visibility(obj,this.room.items[i].size,look,view):1;
-      obj.traverse(mesh=>{
-        if(mesh instanceof T.Mesh){
-          mesh.material.transparent=opacity<1;
-          mesh.material.opacity=opacity;
-        }
-      });
-    });
-    this.inset?.draw(this.gl,this.robot);
-    this.gl.render(this.world,this.camera);
+    this.gl.render(this.world,cam);
   }
   destroy(){
     cancelAnimationFrame(this.request);

@@ -135,6 +135,84 @@ function cabinet(m:Model,c:Ink):P{
   return [1.25,.38,.65];
 }
 
+function bed(m:Model,c:Ink):P{
+  // A platform base keeps the full footprint solid at MicroDuck's height.
+  m.box([0,0,.04],[1.36,1.82,.08],walnut,.012);
+  m.box([0,.003,.176],[1.42,1.874,.224],oak,.023);
+  m.box([0,.894,.498],[1.42,.092,.484],oak,.028);
+  m.box([0,.846,.544],[1.33,.047,.31],tone(c,.72),.023);
+  for(const side of [-1,1]){
+    m.box([side*.35,-.935,.168],[.687,.006,.15],tone(oak,.91),.002);
+    m.box([side*.35,-.939,.203],[.16,.002,.017],walnut);
+  }
+  m.box([0,-.036,.358],[1.368,1.76,.182],linen,.064);
+  for(const side of [-1,1]){
+    m.box([side*.313,.626,.498],[.583,.359,.153],"#fffaf1",.074,[.113,0,-side*.04]);
+  }
+  // Turned-down duvet, plus a woven runner at the foot of the bed.
+  m.box([0,-.248,.452],[1.397,1.358,.132],c,.062);
+  m.box([0,.313,.521],[1.38,.221,.05],tone(c,1.26),.024);
+  m.box([0,.252,.546],[1.325,.012,.002],linen);
+  m.box([0,-.608,.521],[1.387,.322,.025],"#df9b58",.012);
+  for(const side of [-1,1])for(const dy of [.102,.126]){
+    m.box([0,-.608+side*dy,.534],[1.355,.011,.002],linen);
+  }
+  return [1.42,1.88,.74];
+}
+
+function desk(m:Model,c:Ink,[w,d,h]:P):P{
+  // Preserve the same leg and slab widths used by the contact model when resized.
+  const leg=Math.min(.06,.12*w,.12*d),slab=Math.min(.065,.13*h);
+  const u=leg*1.15/w,v=leg*.58/d,t=slab*.76/h;
+  for(const i of [-1,1])for(const j of [-1,1]){
+    const x=i*(.575-u),y=j*(.29-v);
+    m.box([x,y,(.76-t+.028)/2],[u,v,.76-t-.028],tone(c,.84),Math.min(.008,u/5,v/5));
+    m.box([x,y,.014],[u,v,.028],walnut);
+  }
+  m.box([0,0,.76-t/2-.005],[1.15,.58,t-.01],c,.012);
+  // Flush felt mat, an open notebook and a pencil.
+  m.box([-.033,0,.753],[.698,.411,.005],"#476e68",.002);
+  m.box([-.074,0,.756],[.361,.244,.003],walnut,.001);
+  for(const side of [-1,1]){
+    const x=-.074+side*.087;
+    m.box([x,0,.758],[.168,.233,.003],"#fff8e4",.001);
+    for(let j=0;j<5;j++)m.box([x,.061-j*.029,.7597],[.127,.004,.0006],"#bbb3a0");
+  }
+  m.box([.175,.022,.757],[.012,.206,.006],"#f1b85c",.003,[0,0,-.24]);
+  m.cone([.415,.17,.754],.045,.045,.008,tone(c,.53));
+  m.cone([.415,.17,.759],.032,.032,.002,dark);
+  return [1.15,.58,.76];
+}
+
+function counter(m:Model,c:Ink):P{
+  const stone="#f6efe1",steel="#9aaead";
+  m.box([0,.017,.06],[1.49,.552,.12],tone(c,.48),.009);
+  m.box([0,.013,.455],[1.539,.55,.71],tone(c,.53),.008);
+  for(const x of [-.57,-.19]){
+    m.box([x,-.268,.455],[.372,.045,.685],c,.01);
+    m.box([x,-.29,.455],[.29,.002,.60],tone(c,.9));
+    m.box([x+Math.sign(-.38-x)*.125,-.292,.698],[.018,.016,.112],walnut,.006);
+  }
+  for(let i=0;i<3;i++){
+    const z=.224+i*.231;
+    m.box([.381,-.268,z],[.752,.045,.224],c,.009);
+    m.box([.381,-.29,z+.061],[.183,.02,.019],walnut,.007);
+  }
+  m.box([0,0,.817],[1.553,.594,.028],oak,.009);
+  m.box([0,0,.856],[1.56,.6,.059],stone,.012);
+  // Both fittings sit flush with the worktop.
+  m.box([-.399,.01,.885],[.53,.406,.006],steel,.003);
+  m.box([-.399,.01,.888],[.472,.35,.002],"#637777");
+  m.cone([-.399,.082,.889],.043,.043,.002,dark);
+  for(let i=0;i<4;i++)m.box([-.082+.035*i,0,.886],[.012,.278,.003],steel,.001);
+  m.box([.369,.005,.885],[.601,.39,.007],dark,.003);
+  for(const side of [-1,1]){
+    const r=side<0?.107:.086;
+    m.part(new T.RingGeometry(r-.009,r,32),steel,[.369+.139*side,.023,.89]);
+  }
+  return [1.56,.6,.89];
+}
+
 function plant(m:Model,c:Ink):P{
   m.cone([0,0,.128],.144,.11,.256,c,undefined,28);
   m.cone([0,0,.243],.151,.151,.047,tone(c,1.06),undefined,28);
@@ -199,16 +277,17 @@ function divider(m:Model,c:Ink):P{
   return [1.4,.11,1.32];
 }
 
-const objects:Record<string,[(m:Model,c:Ink)=>P,string]>={
+const objects:Record<string,[(m:Model,c:Ink,size:P)=>P,string]>={
   sofa:[sofa,"#85b6a8"],coffee:[lowTable,"#e0b78b"],cabinet:[cabinet,"#b88c65"],
   table:[table,"#d3a97a"],chair:[seat,"#d58952"],plant:[plant,"#e5d8c4"],
+  bed:[bed,"#8caeab"],desk:[desk,"#ca9263"],counter:[counter,"#86a69a"],
   wall:[divider,"#e2e1d8"],crate:[crate,"#df9f57"],ball:[ball,"#f17b37"]
 };
 
 /** Furniture faces -Y. Its origin is the rigid body's centre. */
 export function makeFurniture(kind:string,size:P,color?:string) {
   const [draw,def]=objects[kind];
-  const m=new Model(),[w,d,h]=draw(m,color||def);
+  const m=new Model(),[w,d,h]=draw(m,color||def,size);
   const mesh=m.mesh();
   mesh.scale.set(size[0]/w,size[1]/d,size[2]/h);
   if(kind!=="ball")mesh.position.z=-size[2]/2;

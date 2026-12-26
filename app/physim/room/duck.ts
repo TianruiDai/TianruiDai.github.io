@@ -158,6 +158,15 @@ export function makeDuck() {
   body.scale.setScalar(.001);
   const left = leg(body, 1), right = leg(body, -1), face = head(body);
 
+  // MJCF head_camera site in the zero-pose head_roll frame, in millimetres.
+  // The site looks along +X with Z up. Three uses -Z forward and +Y up.
+  // Anchoring to this joint also tracks neck pitch, head pitch and yaw.
+  const lens = new T.Object3D();
+  lens.name = "head_camera";
+  lens.position.set(58.4, 0, 15.6);
+  lens.quaternion.set(.5, -.5, -.5, .5);
+  face.tilt.add(lens);
+
   // The hinge axes below use the trunk frame at q=0. Joint order, axes and
   // offsets follow pollen-robotics/microduck_rl's robot_allcollisions.xml.
   // The separate body quaternion leaves the route's ground frame reusable.
@@ -226,5 +235,5 @@ export function makeDuck() {
   }
 
   walk(0, 0, false);
-  return {group, walk, pose};
+  return {group, lens, walk, pose};
 }

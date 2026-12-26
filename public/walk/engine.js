@@ -1,8 +1,9 @@
 // The policy supplies motor commands. The floating base and all movable
 // objects are integrated by MuJoCo, including when the walker falls.
-import {world} from "./world.js";
+import {world} from "./world.js?v=home";
 
 const STEP=.005, SUBSTEPS=8, CONTROL=4, DT=SUBSTEPS*STEP;
+const MAX_STEPS=3599, SETTLE_STEPS=Math.round(1.2/DT);
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const heading=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
@@ -79,11 +80,11 @@ function walk(mj,m,d,policy,scene,path,onProgress){
   record();
   const length=path.slice(1).reduce((sum,b,i)=>sum+dist(path[i],b),0);
   const nominal=Math.max(1,length/scene.speed/DT);
-  const limit=Math.min(3599,Math.ceil(nominal*1.9+(8+path.length*1.5)/DT));
+  let limit=Math.min(MAX_STEPS,Math.ceil(nominal*1.9+(8+path.length*1.5)/DT)),fallFrame;
   let index=1,stopped=0,status="timeout",last=performance.now();
   for(let f=0;f<limit;f++){
     for(let k=0;k<SUBSTEPS;k++){
-      if(k%CONTROL===0){
+      if(fallFrame===undefined&&k%CONTROL===0){
         const [vx,wz,next]=target(d.qpos,d.xmat,root,path,index,scene.speed);
         index=next;
         if(stopped||f<5)control(0,0);else control(vx,wz);
@@ -95,7 +96,15 @@ function walk(mj,m,d,policy,scene,path,onProgress){
     mj.mj_fwdPosition(m,d);
     record();
     const pos=d.qpos;
-    if(pos[2]<.06||d.xmat[root*9+8]<.4){status="fallen";break;}
+    // Keep integrating contacts after a fall with the last servo targets.
+    // A subsequent slide across the goal must not change the outcome.
+    if(fallFrame!==undefined)continue;
+    if(pos[2]<.06||d.xmat[root*9+8]<.4){
+      status="fallen";
+      fallFrame=frames.length-1;
+      limit=Math.min(MAX_STEPS,fallFrame+SETTLE_STEPS);
+      continue;
+    }
     const remaining=dist(pos,scene.goal);
     if(remaining<.085||stopped){
       if(++stopped>=12){
@@ -109,7 +118,7 @@ function walk(mj,m,d,policy,scene,path,onProgress){
       onProgress((f+1)*DT);
     }
   }
-  return {schema:"physim/duck/replay/1",scene,path,status,dt:DT,frames};
+  return {schema:"physim/duck/replay/1",scene,path,status,dt:DT,frames,fallFrame};
 }
 
 export function simulate({mj,xml,policy},scene,path,onProgress=()=>{}){

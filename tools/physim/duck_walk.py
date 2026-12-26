@@ -47,7 +47,7 @@ def _parts(kind, size):
     elif kind == "plant":
         r = min(w, d) / 2
         yield "cylinder", (r, h / 2), (0, 0, 0), math.pi * r * r * h
-    elif kind in ("coffee", "table", "chair"):
+    elif kind in ("coffee", "table", "desk", "chair"):
         seat = (0.56 if kind == "chair" else 1) * h
         top = min(0.065, 0.13 * h)
         leg = min(0.06, 0.12 * w, 0.12 * d)

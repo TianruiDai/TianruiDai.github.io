@@ -2,15 +2,15 @@
 
 [打开网页](https://tianruidai.github.io/duckwalk/) · [使用指南](MICRODUCK.md) · [AI 选路与训练](https://github.com/TianruiDai/TianruiDai.github.io/blob/main/tools/physim/PLANNER.md)
 
-在「房间」调整尺寸或添加隔墙，在「家具」摆放物体，在「路线」设定 A、B 后点「运行仿真」。浏览器首次运行时自动加载物理引擎、机器人碰撞模型和步态权重，无需安装或连接服务。
+打开「林间小家」，点「设计户型」画墙、留门洞或选空白户型。摆好家具，设定 A 和 B，点「运行仿真」。浏览器自动加载引擎、碰撞模型和步态权重，无需安装。
 
-- **AI 避障**用模拟数据训练的模型从可行路线中选路，兼顾通行时间、接触和到达风险。
-- **最短路线**允许接触可推动的轻物。选「客餐厅」切换两种模式，观察小球是否被踢走。
-- 时间轴上的橙点标记首次接触。点击可切到跟随视角。右上角菜单可导入、导出房间和回放。
+- **AI 避障**和**最短路线**均在本机规划。试试「碰球挑战」，切换两种路线观察摔倒和绕行的差别。
+- **大模型**可通过用户选择的 Chat Completions 接口按自然语言规划。仅在点「生成路线」后才把指令和布局发给提供商。浏览器校验途经点并连接可行路线，仿真仍在本地运行。
+- 「跟随」使用头部第一视角。橙点标记接触，红点标记摔倒。「重置」保留户型并让所有物体归位。
 
 ## 开发和复现
 
-仓库根目录运行 `npm ci`、`npm run build`。构建前脚本从锁定的 npm 包复制 MuJoCo 4.2.0 单线程运行时，并校验文件和步态模型。用 `node tools/physim/test_web.mjs` 测试同一套 WebAssembly 动力学和规划逻辑。部署目录为 `out/`。
+仓库根目录运行 `npm ci`、`npm run build`。构建前脚本从锁定的 npm 包复制 MuJoCo 4.2.0 单线程运行时，并校验文件和步态模型。用 `node tools/physim/test_web.mjs` 测试 WebAssembly 动力学。用同目录的 `test_layout.mjs`、`test_itinerary.mjs` 和 `test_external.mjs` 测试分区、路线校验和模拟 API 请求。部署目录为 `out/`。
 
 - 浏览器端的 Worker、物理仿真和模型位于 [public/walk](https://github.com/TianruiDai/TianruiDai.github.io/tree/main/public/walk)。[模型来源与许可](https://tianruidai.github.io/walk/NOTICE.txt)包含碰撞网格的非商业、署名、相同方式共享条款。
 - 要重新生成碰撞几何，请先安装 Python 依赖并运行 `duck_setup.py`，再从仓库根目录运行 `python tools/physim/web_robot.py public/walk`。脚本从 MuJoCo 编译后的碰撞凸包生成内嵌顶点的 XML，保留关节、惯性和执行器参数。

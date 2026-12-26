@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 
 CLEARANCE = .19
-KINDS = {"sofa", "coffee", "table", "chair", "cabinet", "plant", "wall", "crate", "ball"}
+KINDS = {"sofa", "coffee", "table", "chair", "cabinet", "plant", "desk", "bed", "counter", "wall", "crate", "ball"}
 
 
 def require(flag, msg):
@@ -58,12 +58,12 @@ def overlap(r1, r2):
 def validate(scene):
     keys = {"schema", "room", "start", "goal", "speed", "floorFriction", "items"}
     require(isinstance(scene, dict) and set(scene) == keys and scene.get("schema") == "physim/duck/1", "Invalid room schema")
-    require(vec(scene["room"], 2, 2.4, 8), "Invalid room dimensions")
+    require(vec(scene["room"], 2, 2.4, 12), "Invalid room dimensions")
     w, d = scene["room"]
     require(number(scene["speed"], .12, .30) and number(scene["floorFriction"], .05, 1.5), "Invalid speed or floor friction")
-    require(isinstance(scene["items"], list) and len(scene["items"]) <= 30, "Too many objects")
+    require(isinstance(scene["items"], list) and len(scene["items"]) <= 48, "Too many objects")
     for point in [scene["start"], scene["goal"]]:
-        require(vec(point, 2, -4, 4) and abs(point[0]) <= w/2-CLEARANCE+1e-7
+        require(vec(point, 2, -6, 6) and abs(point[0]) <= w/2-CLEARANCE+1e-7
                 and abs(point[1]) <= d/2-CLEARANCE+1e-7, "Endpoint too close to wall")
     require(hypot(*(a-b for a,b in zip(scene["start"],scene["goal"]))) >= .25, "Endpoints too close")
     ids, boxes = set(), []
@@ -75,7 +75,7 @@ def validate(scene):
         ids.add(key)
         require(isinstance(kind, str) and kind in KINDS and isinstance(b["color"], str) and re.fullmatch(r"#[0-9a-fA-F]{6}",b["color"]), "Invalid furniture or color")
         require(type(b["fixed"]) is bool and (kind != "wall" or b["fixed"]), "Invalid fixed state")
-        require(vec(b["position"],2,-4,4) and vec(b["size"],3,.05,5.0) and b["size"][2] <= 2.4 and
+        require(vec(b["position"],2,-6,6) and vec(b["size"],3,.05,12.0 if kind == "wall" else 5.0) and b["size"][2] <= 2.4 and
                 number(b["yaw"], -2*pi-1e-6, 2*pi+1e-6), "Invalid transform")
         require(kind != "ball" or len(set(b["size"])) == 1, "Ball needs a single diameter")
         require(kind != "plant" or b["size"][0] == b["size"][1], "Plant pot must have a circular base")
