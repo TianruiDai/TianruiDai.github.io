@@ -4,9 +4,10 @@ import {useState,useRef,useEffect,useEffectEvent,useMemo,type CSSProperties} fro
 import {useLanguage} from "@/components/Language";
 import {Glyph} from "../icons";
 import {ThemeToggle} from "@/components/ThemeToggle";
-import {Connect,Furniture,Icon,Num,Range,XY} from "./controls";
+import {Furniture,Icon,Num,Range,XY} from "./controls";
 import {add,bound,defaults,distance,inside,move,names,overlap,plan,readReplay,readRoom,same,sample,scenes,span,type Item,type Kind,type Point,type Room,type Replay} from "./model";
-import {loadDemo,compute,type Service} from "./backend";
+import {compute} from "./backend";
+import {aiPlan} from "./planner";
 import type {Camera,Stage} from "./viewport";
 
 const storeKey="physim-microduck-room-1";
@@ -32,17 +33,15 @@ export default function RoomLab(){
   const [tab,setTab]=useState<Tab>("task"),[camera,setCamera]=useState<Camera>("orbit");
   const [surface,setSurface]=useState<"flat"|"3d"|"wait"|"failed">("wait");
   const [clock,seek]=useState(0),[running,run]=useState(false),[rate,setRate]=useState(1);
-  const [dialog,show]=useState(false),[service,connect]=useState<Service>(),[busy,work]=useState(false);
+  const [assist,setAssist]=useState(true),[busy,work]=useState(false),[seconds,progress]=useState(-1);
   const [expanded,expand]=useState(false),[note,notify]=useState(""),[saved,save]=useState<Room>();
-  const [cache,remember]=useState<Record<number,Replay>>({}),[failed,fail]=useState(-1),[result,record]=useState<Replay>();
+  const [replay,record]=useState<Replay>();
   const [previous,undo]=useState<Room>();
   const host=useRef<HTMLDivElement>(null),stage=useRef<Stage|null>(null),file=useRef<HTMLInputElement>(null);
   const portrait=useRef<HTMLCanvasElement>(null),menu=useRef<HTMLDetailsElement>(null);
   const pending=useRef<AbortController|null>(null),stamp=useRef(0);
-  const route=useMemo(()=>plan(s),[s]);
+  const route=useMemo(()=>assist?aiPlan(s):plan(s),[assist,s]);
   const idx=useMemo(()=>scenes.findIndex(a=>same(s,a.data)),[s]);
-  const replay=result??cache[idx];
-  const waiting=idx!==-1&&!replay&&failed!==idx;
   const length=span(route);
   const total=replay?replay.dt*(replay.frames.length-1):length/s.speed;
   const b=s.items.find(o=>o.id===id);
@@ -50,10 +49,10 @@ export default function RoomLab(){
   const frame=replay?.frames[Math.min(replay.frames.length-1,Math.round(clock/replay.dt))];
   const position=frame?.q??sample(route.length?route:[s.start],clock*s.speed).p;
   const done=clock>0&&clock>=total;
-  const blocked=!route.length;
+  const blocked=!replay&&!route.length;
   const feedback=done&&replay?states[replay.status][l]:distance(position,s.goal).toFixed(2)+" m";
 
-  function stop(){run(false);seek(0);}
+  function stop(){endJob();run(false);seek(0);}
   function bringIntoView(){
     if(window.innerWidth<=800&&!expanded)host.current?.scrollIntoView({block:"center"});
   }
@@ -63,7 +62,7 @@ export default function RoomLab(){
     const now=performance.now();
     if(!group||stamp.current===0||now-stamp.current>380)undo(s);
     stamp.current=group?now:0;
-    endJob();stop();notify("");record(r);setRoom(next);
+    stop();notify("");record(r);setRoom(next);
   }
   function pick(key:string){
     const task=key==="start"||key==="goal";
@@ -90,13 +89,6 @@ export default function RoomLab(){
     }catch{}
     return ()=>{active=false;stage.current?.destroy();stage.current=null;pending.current?.abort();};
   },[]);
-  useEffect(()=>{
-    if(!waiting)return;
-    const ctl=new AbortController();
-    loadDemo(idx,s,ctl.signal).then(data=>{if(!ctl.signal.aborted)remember(prev=>({...prev,[idx]:data}));})
-      .catch(()=>{if(!ctl.signal.aborted)fail(idx);});
-    return ()=>ctl.abort();
-  },[waiting,idx,s]);
   useEffect(()=>{
     if(idx!==-1)return;
     const h=setTimeout(()=>{try{localStorage.setItem(storeKey,JSON.stringify(s));save(s);}catch{}},450);
@@ -126,17 +118,23 @@ export default function RoomLab(){
       if(menu.current&&!menu.current.contains(e.target as Node))menu.current.open=false;
     }
     const handler=(e:KeyboardEvent)=>{
-      if(e.key!=="Escape"||dialog)return;
+      if(e.key!=="Escape")return;
       if(menu.current?.open){menu.current.open=false;return;}
       setMark("");expand(false);
     };
     document.addEventListener("pointerdown",away);document.addEventListener("focusin",away);
     window.addEventListener("keydown",handler);
     return ()=>{document.removeEventListener("pointerdown",away);document.removeEventListener("focusin",away);window.removeEventListener("keydown",handler);};
-  },[dialog]);
+  },[]);
   function view(v:Camera){stage.current?.setView(v);setCamera(v);}
   function replace(next:Room,r?:Replay){
     change(next,r);select("");setMark("");setTab("task");view("orbit");
+    if(r)setAssist(JSON.stringify(aiPlan(next))===JSON.stringify(r.path));
+    else if(scenes.some(p=>p.data===next))setAssist(next!==scenes[2].data);
+  }
+  function chooseAI(value:boolean){
+    if(value===assist)return;
+    stop();notify("");setMark("");record(undefined);setAssist(value);
   }
   function update(p:Partial<Item>){
     if(!b)return;
@@ -165,23 +163,25 @@ export default function RoomLab(){
     }catch{notify(t("请选择有效的 MicroDuck 房间或回放文件。","Choose a valid MicroDuck scene or replay."));}
   }
   async function solve(){
-    if(!service){show(true);return;}
-    stop();setMark("");work(true);notify("");
+    if(busy||!route.length)return;
+    stop();setMark("");work(true);notify("");progress(-1);
     const ctl=pending.current=new AbortController();
     const timeout=setTimeout(()=>ctl.abort(),180000);
     try{
-      const data=await compute(service,s,ctl.signal);
-      if(pending.current===ctl){record(data);bringIntoView();run(true);}
-    }catch(e){
-      if(pending.current===ctl)notify(e instanceof Error&&e.message==="queue"?t("队列已满，稍后重试。","Queue full. Try again."):t("计算未完成，请检查后端终端或重新连接。","Check the backend terminal or reconnect."));
+      const data=await compute(s,route,ctl.signal,at=>{if(pending.current===ctl)progress(at);});
+      if(pending.current===ctl){record(data);run(true);}
+    }catch{
+      if(pending.current===ctl)notify(t("仿真失败，请检查网络或换用支持 WebAssembly 的浏览器。","Simulation failed. Check the connection and WebAssembly support."));
     }finally{
       clearTimeout(timeout);
       if(pending.current===ctl){pending.current=null;work(false);}
     }
   }
   function play(){
+    if(busy){endJob();return;}
     if(!running)bringIntoView();
     setMark("");
+    if(!replay){void solve();return;}
     if(done)seek(0);
     run(!running);
   }
@@ -190,14 +190,13 @@ export default function RoomLab(){
   }
   function restore(){if(previous)replace(previous);}
   const modes=[["task",t("路线","Route")],["objects",t("家具","Furniture")],["room",t("房间","Room")]] as const;
-  const modeText=busy?t("计算中","Computing"):waiting?t("加载中","Loading"):replay?result?t("物理回放","Replay"):t("MuJoCo 回放","MuJoCo replay"):t("路线预演","Route preview");
-  const noPlay=blocked||busy||waiting||surface==="wait"||surface==="failed";
+  const modeText=busy?(seconds<0?t("加载引擎…","Loading…"):t("仿真中","Simulating")):replay?t("物理回放","Replay"):t("本地仿真","On device");
+  const noPlay=blocked||surface==="wait"||surface==="failed";
   const canRestore=!!saved&&idx!==-1;
   const sceneName=idx===-1?t("自定义","Custom"):scenes[idx].title[l];
-  const home=t("返回主页","Home"),more=t("更多","More"),backend=service?t("已连接","Connected"):t("后端","Backend");
+  const home=t("返回主页","Home"),more=t("更多","More");
   const toggleView=t("切换全屏","Toggle fullscreen");
-  const togglePlay=running?t("暂停","Pause"):done?t("重播","Replay"):t("播放","Play");
-  function openBackend(){run(false);show(true);}
+  const togglePlay=busy?t("取消仿真","Cancel simulation"):!replay?t("运行仿真","Simulate"):running?t("暂停","Pause"):done?t("重播","Replay"):t("播放","Play");
   return <main className={"dr"+(expanded?" dr-full":"")} id="top">
     <header className="dr-head">
       <div className="dr-brand">
@@ -216,8 +215,6 @@ export default function RoomLab(){
       </div>
       <div className="dr-tools">
         <Icon icon="undo" label={t("撤销","Undo")} action={restore} disabled={!previous}/>
-        <button className="dr-connect" aria-label={backend} title={backend} onClick={openBackend}>
-          <Glyph n="backend"/><span>{backend}</span>{service&&<i/>}</button>
         <div className="dr-prefs">
           <button className="language-toggle" onClick={()=>changeLanguage(l?"zh":"en")}>{l?"中文":"EN"}</button>
           <ThemeToggle/>
@@ -228,6 +225,7 @@ export default function RoomLab(){
             <Icon icon="upload" label={t("导入","Import")} action={()=>file.current?.click()}>{t("导入","Import")}</Icon>
             <Icon icon="save" label={t("导出场景","Export scene")} action={()=>download(s)}>{t("导出场景","Export scene")}</Icon>
             {replay&&<Icon icon="save" label={t("导出回放","Save replay")} action={()=>download(replay)}>{t("导出回放","Save replay")}</Icon>}
+            <a href="/walk/NOTICE.txt" target="_blank" rel="noreferrer"><Glyph n="info"/>{t("模型与许可","Model credits")}</a>
             <div className="dr-compact">
               <Icon icon="undo" label={t("撤销","Undo")} action={restore} disabled={!previous}>{t("撤销","Undo")}</Icon>
               <button className="language-toggle" onClick={()=>changeLanguage(l?"zh":"en")}><Glyph n="earth"/>{l?"中文":"English"}</button>
@@ -260,10 +258,12 @@ export default function RoomLab(){
             {(note||mark)&&<Icon icon="close" label={t("取消","Cancel")} action={()=>{notify("");setMark("");}}/>}</div>}
         </div>
         <div className="dr-transport">
-          <button className="dr-play" aria-label={togglePlay} title={togglePlay} disabled={noPlay} onClick={play}><Glyph n={running?"pause":"play"}/></button>
+          <button className={"dr-play"+(!replay?" dr-run":"")} aria-label={togglePlay} title={togglePlay} disabled={noPlay} onClick={play}>
+            <Glyph n={busy?"close":running?"pause":"play"}/>{!replay&&<span>{busy?t("取消","Cancel"):togglePlay}</span>}
+          </button>
           <Icon icon="reset" label={t("回到起点","Reset")} action={stop}/>
-          <div className="dr-track">
-            <input type="range" aria-label={t("时间轴","Timeline")} value={clock} step="any" max={total||1} min={0} disabled={noPlay}
+          <div className={"dr-track"+(busy?" dr-computing":"")}>
+            <input type="range" aria-label={t("时间轴","Timeline")} value={clock} step="any" max={total||1} min={0} disabled={noPlay||!replay}
               style={{"--fill":(total?clock/total*100:0)+"%"} as CSSProperties}
               onChange={e=>{run(false);seek(+e.target.value);setMark("");}}/>
             {log.map(([key,at])=>{
@@ -272,7 +272,8 @@ export default function RoomLab(){
               return <button key={key} className="dr-cue" aria-label={text} title={text} style={{left:(100*at/total)+"%"}} onClick={()=>jump(at)}/>;
             })}
           </div>
-          <output>{clock.toFixed(2)} <span>/ {total.toFixed(2)} s</span></output>
+          <output title={replay||busy?t("仿真时间","Simulation time"):t("规划路程","Path length")}>{replay?<>{clock.toFixed(2)} <span>/ {total.toFixed(2)} s</span></>:
+            busy?seconds<0?t("加载中…","Loading…"):seconds.toFixed(1)+" s":blocked?"—":length.toFixed(2)+" m"}</output>
           <select aria-label={t("倍速","Playback speed")} value={rate} onChange={e=>setRate(+e.target.value)}>
             {[.25,.5,1,1.5,2,4].map(v=><option key={v} value={v}>{v}×</option>)}</select>
           <Icon icon={expanded?"shrink":"expand"} label={toggleView} action={()=>expand(!expanded)}/>
@@ -291,6 +292,12 @@ export default function RoomLab(){
             <Glyph n={key==="task"?"route":key==="objects"?"chair":"plan"}/>{title}</button>)}</div>
         <div className="dr-scroll" key={tab}>
           {tab==="task"&&<>
+            <div className="dr-plan" role="group" aria-label={t("路线规划","Route planning")}>
+              <button aria-pressed={assist} onClick={()=>chooseAI(true)} title={t("优先绕开小球和木箱","Prefer paths avoiding movable objects")}>
+                <Glyph n="spark"/>{t("AI 避障","AI avoidance")}</button>
+              <button aria-pressed={!assist} onClick={()=>chooseAI(false)} title={t("允许接触轻物","Allow contact with light objects")}>
+                <Glyph n="route"/>{t("最短路线","Shortest")}</button>
+            </div>
             <div className="dr-points">{(["start","goal"] as const).map((k,i)=>{
               const label=i?t("终点","Goal"):t("起点","Start");
               const place=mark===k?t("取消","Cancel"):t("点选","Place ")+label;
@@ -318,13 +325,7 @@ export default function RoomLab(){
             <button className="dr-outline" disabled={!s.items.length} onClick={()=>{change({...s,items:[]});select("");}}><Glyph n="trash"/>{t("清空房间","Clear room")}</button>
           </>}
         </div>
-        {(busy||service||!replay&&!waiting)&&<div className="dr-bottom">
-          {busy?<button className="dr-primary" onClick={endJob}>{t("停止等待","Stop waiting")}</button>:
-          service?<button className="dr-primary" disabled={blocked} onClick={solve}><Glyph n="play"/>{t("运行仿真","Run simulation")}</button>:
-          <button className="dr-primary" onClick={openBackend}><Glyph n="backend"/>{t("连接后端","Connect backend")}</button>}
-        </div>}
       </aside>
     </div>
-    {dialog&&<Connect service={service} t={t} finish={v=>{if(!v)endJob();connect(v);show(false);}}/>}
   </main>;
 }

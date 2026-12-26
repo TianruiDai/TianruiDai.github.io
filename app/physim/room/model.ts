@@ -19,7 +19,7 @@ export const clamp=(x:number,min:number,max:number)=>Math.min(max,Math.max(min,x
 export const round=(n:number)=>Math.round(n*1e4)/1e4;
 export const distance=(a:number[],b:number[])=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 export const span=(p:Point[])=>p.slice(1).reduce((s,q,i)=>s+distance(p[i],q),0);
-const clear=.19;
+export const clear=.19;
 export function template(kind:Kind):Item{
   const i=defaults.items.find(x=>x.kind===kind);
   if(i)return {...i,yaw:0};
@@ -41,7 +41,7 @@ export const scenes:{title:string[];data:Room}[]=[
   {title:["空房间","Empty room"],data:{...defaults,items:[],start:[-1.6,-1.2],goal:[1.55,1.15]}}
 ];
 
-function rectangle(i:Item,padding=0){
+export function rectangle(i:Item,padding=0){
   const a=["ball","plant"].includes(i.kind)?0:i.yaw;
   const [x,y]=i.position,c=Math.cos(a),s=Math.sin(a),u=i.size[0]/2+padding,v=i.size[1]/2+padding;
   const corners=(padding=0)=>{

@@ -1,7 +1,6 @@
-import {useState,useRef,useEffect,type ReactNode,type CSSProperties} from "react";
+import {useState,useRef,type ReactNode,type CSSProperties} from "react";
 import {Glyph,type SymbolName} from "../icons";
 import {clamp,round,cap,names,template,isLight,type Item,type Kind,type Point,type Vector} from "./model";
-import {localService,testService,type Service} from "./backend";
 
 export type Text=(zh:string,en:string)=>string;
 export function Icon({icon,label,action,disabled,children}:{icon:SymbolName;label:string;action:()=>void;disabled?:boolean;children?:ReactNode}){
@@ -69,7 +68,7 @@ export function Furniture({t,l,items,b,select,insert,update,remove}:{t:Text;l:nu
         <Num n={b.yaw*180/Math.PI} label={t("旋转 °","Yaw °")} step={5} min={-360} max={360} update={n=>update({yaw:n*Math.PI/180})}/>
         <label className="dr-color">{t("颜色","Color")}<input type="color" value={b.color} onChange={e=>update({color:e.target.value})}/></label>
       </div>
-      <div className="dr-between"><h3>{t("物理","Physics")}<small>{isLight(b)?t("可推动","Pushable"):t("绕行","Detour")}</small></h3>
+      <div className="dr-between"><h3>{t("物理","Physics")}<small>{isLight(b)?t("可移动","Movable"):t("绕行","Detour")}</small></h3>
         <label className="dr-check"><input type="checkbox" checked={b.fixed} disabled={b.kind==="wall"} onChange={e=>update({fixed:e.target.checked})}/>{t("固定","Fixed")}</label></div>
       {!b.fixed&&<Num label={t("质量 kg","Mass kg")} n={b.mass} min={.01} max={250} update={mass=>update({mass})}/>}
       <Range label={t("摩擦","Friction")} v={b.friction} max={1.5} update={friction=>update({friction})}/>
@@ -77,41 +76,4 @@ export function Furniture({t,l,items,b,select,insert,update,remove}:{t:Text;l:nu
 
     </div>}
   </>;
-}
-
-export function Connect({service,t,finish}:{service?:Service;t:Text;finish:(s?:Service)=>void}){
-  const dialog=useRef<HTMLDialogElement>(null);
-  const [busy,setBusy]=useState(false),[error,setError]=useState("");
-  const check=useRef<AbortController|null>(null);
-  useEffect(()=>{dialog.current?.showModal();return ()=>check.current?.abort();},[]);
-  async function connect(data:FormData){
-    setBusy(true);setError("");
-    const a=check.current=new AbortController();
-    const id=setTimeout(()=>a.abort(),8500);
-    try {
-      const c=localService(String(data.get("url")),String(data.get("token")));
-      await testService(c,a.signal);
-      finish(c);
-    }catch(e){
-      const m=e instanceof Error?e.message:"";
-      setError(m==="url"?t("请输入本机 HTTP 地址。","Use a local HTTP address."):m==="key"?t("请核对终端中的会话令牌。","Check the session token."):m==="engine"?t("此服务未启用 MicroDuck。","MicroDuck is disabled on this service."):t("无法连接。请检查终端和浏览器的本地网络权限。","Check the terminal and local network permission."));
-    }finally{clearTimeout(id);setBusy(false);}
-  }
-  return <dialog ref={dialog} className="dr-dialog" onCancel={()=>finish(service)}>
-    <div className="dr-between"><h2>{t("仿真后端","Simulation backend")}</h2><Icon icon="close" label={t("关闭","Close")} action={()=>finish(service)}/></div>
-    {service?<><p>{service.url} · MicroDuck</p><button className="dr-primary" onClick={()=>finish()}>{t("断开","Disconnect")}</button></>:
-      <form onSubmit={e=>{e.preventDefault();connect(new FormData(e.currentTarget));}}>
-        <div className="dr-row"><a href="/duckwalk-backend.zip" download><Glyph n="save"/>{t("下载后端","Download")}</a>
-          <a href="https://github.com/TianruiDai/TianruiDai.github.io/blob/main/tools/physim/MICRODUCK.md" target="_blank" rel="noreferrer">{t("安装指南","Setup guide")} ↗</a></div>
-        <details><summary>{t("首次使用","First run")}</summary>
-          <p>{t("安装 Python 3.12，解压并启动服务。","Install Python 3.12, unzip and run.")}</p>
-          <p>Windows · <code>start-duck.cmd</code><br/>Linux · <code>sh start-duck.sh</code></p>
-          <p>{t("保留终端窗口，复制 Session token。","Keep the terminal open and copy the session token.")}</p>
-        </details>
-        <label>{t("地址","Address")}<input type="url" autoComplete="off" name="url" required defaultValue="http://127.0.0.1:8765"/></label>
-        <label>{t("会话令牌","Session token")}<input type="password" autoComplete="off" name="token" maxLength={256} required placeholder="Session token"/></label>
-        {error&&<p role="alert">{error}</p>}
-        <button type="submit" disabled={busy} className="dr-primary">{busy?t("连接中…","Connecting…"):t("连接","Connect")}</button>
-      </form>}
-  </dialog>;
 }

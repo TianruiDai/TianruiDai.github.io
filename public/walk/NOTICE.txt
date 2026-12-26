@@ -1,0 +1,20 @@
+DuckWalk • Browser simulation
+
+MuJoCo 4.2.0, WebAssembly and JavaScript bindings
+Copyright Google DeepMind. Apache License 2.0, see LICENSE.txt.
+https://github.com/google-deepmind/mujoco/tree/4.2.0/wasm
+
+MicroDuck model and walking policy
+Copyright Pollen Robotics. MJCF and velstand.onnx under Apache License 2.0.
+https://github.com/pollen-robotics/microduck_rl/tree/5cb94acc14fdaeca0e0e2b20e076b18761db0aaf
+https://huggingface.co/pollen-robotics/microduck-policies/tree/9a27b7ae49d1d1fadfaeb8e0a4a783514319d8dc
+The walking network file is unmodified. DuckWalk evaluates the dense layers
+in JavaScript. The robot description omits visual geometry and sets the time
+step to 5 ms. The visible robot is a separate procedural illustration.
+
+Collision geometry in robot.xml
+Copyright Pollen Robotics. Original STL files converted to convex hulls.
+The adapted collision geometry is provided under the same Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International license.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://github.com/pollen-robotics/microduck_rl/blob/5cb94acc14fdaeca0e0e2b20e076b18761db0aaf/LICENSE-MODELS.md
