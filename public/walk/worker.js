@@ -1,6 +1,6 @@
 import init from "./mujoco.js";
 import {loadPolicy} from "./policy.js";
-import {simulate} from "./engine.js?v=home";
+import {simulate} from "./engine.js?v=loft";
 
 async function asset(file){
   const res=await fetch(new URL(file,import.meta.url),{credentials:"omit"});

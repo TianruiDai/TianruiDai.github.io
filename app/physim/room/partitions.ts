@@ -1,4 +1,5 @@
-import {bound,cap,clamp,inside,overlap,rectangle,round,same,template,type Item,type Point,type Room} from "./model";
+import {worldXY,plan,clear,bound,cap,clamp,inside,overlap,rectangle,round,same,template,type Item,type Point,type Room} from "./model";
+import {bridgeGap} from "./doors";
 
 export function snapPoint(s:Room,p:Point):Point{
   return p.map((v,i)=>{
@@ -61,10 +62,11 @@ export function sizeHome(s:Room,i:number,value:number){
   const room:Point=[...s.room];room[i]=value;
   const ratio=value/s.room[i];
   // Regenerate blank templates so the doors retain their absolute width.
-  const count=[2,3,4].find(n=>[0,0,2,5,7][n]===s.items.length&&same({...s,items:shell(s,n).items},s));
+  const fitted=[2,3,4].find(n=>s.items.filter(o=>o.kind==="door").length===n-1&&same({...s,items:fittedShell(s,n).items},s));
+  const count=fitted??[2,3,4].find(n=>[0,0,2,5,7][n]===s.items.length&&same({...s,items:shell(s,n).items},s));
   const scaled=(p:Point)=>p.map((v,k)=>k===i?round(v*ratio):v) as Point;
   if(count){
-    const next=shell({...s,room},count);
+    const next=(fitted?fittedShell:shell)({...s,room},count);
     return {...next,start:bound(next,"start",scaled(s.start)),goal:bound(next,"goal",scaled(s.goal))};
   }
   // Extend custom orthogonal walls anchored on a perimeter face.
@@ -95,4 +97,22 @@ export function shell(s:Room,rooms:number){
     if(rooms===4){wall([0,-y],[0,-y/2-exit]);wall([0,0],[0,-y/2+exit]);}
   }
   return out;
+}
+
+// Generate actual editable sliders for openings in the blank floor plans.
+export function fittedShell(s:Room,rooms:number){
+  const empty=shell(s,rooms);
+  const [x,y]=s.room.map(v=>v/2);
+  const w=Math.min(.96,y*.59,x*.59);
+  const portals:Point[]=rooms===2?[[0,0]]:rooms>=3?[[-x/2,0],[x/2,0]]:[];
+  if(rooms===4)portals.push([0,-y/2]);
+  return portals.reduce((out,p)=>bridgeGap(out,p,w)??out,empty);
+}
+
+export function stairCourse(s:Room,b:Item,down:boolean):Room|null{
+  if(b.kind!=="stairs")return null;
+  const foot=worldXY(b,-b.size[0]/2-.8),top=worldXY(b,b.size[0]/2-Math.min(.42,b.landing!/2));
+  const next={...s,start:down?top:foot,goal:down?foot:top};
+  if([top,foot].some(p=>p.some((v,i)=>Math.abs(v)>s.room[i]/2-clear)))return null;
+  return plan(next).length?next:null;
 }

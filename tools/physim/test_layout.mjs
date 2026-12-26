@@ -12,7 +12,7 @@ require.extensions[".ts"]=(mod,file)=>mod._compile(ts.transpileModule(readFileSy
   compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,esModuleInterop:true}
 }).outputText,file);
 const {readRoom,readReplay,plan,scenes,distance,rectangle,clear}=require("../../app/physim/room/model.ts");
-const {snapPoint,drawWall,findWall,cutDoor,sizeHome,shell}=require("../../app/physim/room/partitions.ts");
+const {snapPoint,drawWall,findWall,cutDoor,sizeHome,shell,fittedShell}=require("../../app/physim/room/partitions.ts");
 const asset=name=>readFileSync(new URL("../../public/walk/"+name,import.meta.url));
 const env={mj:await init(),policy:loadPolicy(asset("velstand.onnx")),xml:asset("robot.xml").toString()};
 const home=scenes[5].data;
@@ -27,6 +27,7 @@ function route(s){
   assert.deepEqual(path[0],s.start);
   assert.deepEqual(path.at(-1),s.goal);
   for(const wall of s.items){
+    if(wall.kind==="door"&&!wall.closed)continue;
     const footprint=rectangle(wall,clear);
     for(let i=1;i<path.length;i++)assert(!footprint.hits(path[i-1],path[i]));
   }
@@ -119,5 +120,15 @@ for(const room of [[2.4,2.4],[8,2.4],[2.4,8],[8,8],[12,12],[12,2.4],[2.4,12],hom
     walk(layout,doors);
   }
 }
+// Resizing a template with doors must keep doors editable and traversable.
+for(const n of [2,3,4]){
+  let layout=checked(fittedShell(home,n));
+  for(const d of [2.4,10.8,24]){
+    layout=checked(sizeHome(checked(sizeHome(layout,0,d)),1,d));
+    assert.equal(layout.items.filter(i=>i.kind==="door"&&!i.closed).length,n-1);
+    route(layout);
+  }
+  if(n===4)walk(layout,[]);
+}
 assert.deepEqual(home,original);
-console.log("DuckWalk: wall junctions, openings, resizing, 37,636 floor plans and 33 MuJoCo walks passed.");
+console.log("DuckWalk: wall junctions, openings, resizing, 37,636 floor plans and 34 MuJoCo walks passed.");

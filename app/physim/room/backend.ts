@@ -7,7 +7,7 @@ type Update={type:"step";time:number}|{type:"done";replay:Replay}|{type:"failed"
 export function compute(scene:Room,path:Point[],signal:AbortSignal,progress:(seconds:number)=>void):Promise<Replay>{
   return new Promise((resolve,reject)=>{
     signal.throwIfAborted();
-    const worker=new Worker("/walk/worker.js?v=home",{type:"module",name:"DuckWalk"});
+    const worker=new Worker("/walk/worker.js?v=loft",{type:"module",name:"DuckWalk"});
     function finish(err?:unknown,replay?:Replay){
       signal.removeEventListener("abort",cancel);
       worker.terminate();

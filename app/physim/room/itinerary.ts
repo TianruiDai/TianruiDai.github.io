@@ -1,4 +1,4 @@
-import {clamp,clear,distance,isLight,readRoom,rectangle,span,type Point,type Room} from "./model";
+import {clamp,clear,distance,isLight,openDoor,readRoom,rectangle,span,type Point,type Room} from "./model";
 import {search,valid} from "./planner";
 
 function check(ok:unknown):asserts ok {
@@ -22,7 +22,7 @@ export function itinerary(s:Room,command:unknown):Point[]{
   const scene=readRoom(s),{start,goal,items}=scene;
   check(distance(start,goal)>=.25&&!items.some(i=>isLight(i)&&rectangle(i,.12).hits(start,start)));
   const avoid=mode==="avoid";
-  const boxes=items.filter(i=>avoid||!isLight(i)).map(i=>rectangle(i,clear));
+  const boxes=items.filter(i=>!openDoor(i)&&i.kind!=="stairs"&&(avoid||!isLight(i))).map(i=>rectangle(i,clear));
   const stops:Point[]=[start];
   for(const value of via){
     let p:Point;
@@ -46,8 +46,8 @@ export function itinerary(s:Room,command:unknown):Point[]{
     check(leg.length>=2);
     path.push(...leg.slice(1));
   }
-  // Keep a time reserve for turns within the 144 s replay limit.
-  check(valid(scene,path,boxes)&&span(path)<=Math.min(3*Math.hypot(...scene.room),120*scene.speed));
+  // Keep a time reserve for turns within the 240 s replay limit.
+  check(valid(scene,path,boxes)&&span(path)<=Math.min(3*Math.hypot(...scene.room),200*scene.speed));
   for(let i=1;i<path.length-1;i++)check(!passesGoal(path[i-1],path[i],goal));
   return path;
 }

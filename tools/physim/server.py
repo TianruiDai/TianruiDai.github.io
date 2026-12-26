@@ -15,12 +15,12 @@ import tempfile
 import threading
 import time
 
-from duck_room import validate as validate_duck, plan as duck_path
+from duck_room import MAX_FRAMES, MAX_RESULT, validate as validate_duck, plan as duck_path
 
 HERE = Path(__file__).resolve().parent
 SITE = "https://tianruidai.github.io"
 DEV = "http://127.0.0.1:8998"
-MAX_REQUEST, MAX_RESULT = 131072, 25_000_000
+MAX_REQUEST = 131072
 HISTORY, TTL = 4, 900
 JOB_PATH = re.compile(r"/v1/jobs/([a-f0-9]{32})(/result)?")
 
@@ -73,13 +73,15 @@ def compute(config, engine, scene, seconds, stop):
                 cmd.extend(["--rigid-motion", "motion.json"])
             run_stage(cmd, "NeDO", folder, deadline, stop)
         path = root / "replay.json"
-        if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= MAX_RESULT:
+        byte_limit = MAX_RESULT if engine == "duck" else 25_000_000
+        frame_limit = MAX_FRAMES if engine == "duck" else 7200
+        if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= byte_limit:
             raise RuntimeError("Missing or oversized replay")
         raw = path.read_bytes()
         replay = json.loads(raw)
         expected = "physim/duck/replay/1" if engine == "duck" else "physim/replay/1"
         if (replay.get("schema") != expected or replay.get("scene") != scene
-                or not 2 <= len(replay["frames"]) <= 7200 or not 0.001 <= replay["dt"] <= 1):
+                or not 2 <= len(replay["frames"]) <= frame_limit or not 0.001 <= replay["dt"] <= 1):
             raise RuntimeError("Unexpected replay format")
         return raw
 

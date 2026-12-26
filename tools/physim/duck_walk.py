@@ -15,12 +15,12 @@ import numpy as np
 import onnxruntime as ort
 
 from duck_setup import NETWORK, XML, cache_path, verified
+from duck_room import MAX_FRAMES, surface
 
 STEP = 0.005
 CONTROL = 4
 OUTPUT = 8
 DT = STEP * OUTPUT
-MAX_FRAMES = 3600
 TOLERANCE = 0.085
 # Near-zero tangential friction with nonzero torsional friction ill-conditions
 # the contact cone. Use MuJoCo's normal-only contact for that limiting case.
@@ -35,14 +35,24 @@ def _quat(yaw):
     return _numbers(math.cos(yaw / 2), 0, 0, math.sin(yaw / 2))
 
 
-def _parts(kind, size):
+def _parts(item):
     """Return primitive, half-size, local centre and relative volume."""
-    w, d, h = size
+    kind = item["kind"]
+    w, d, h = item["size"]
 
     def box(dx, dy, dz, x=0, y=0, z=0):
         return "box", (dx / 2, dy / 2, dz / 2), (x, y, z), dx * dy * dz
 
-    if kind == "ball":
+    if kind == "door" and not item["closed"]:
+        return
+    if kind == "stairs":
+        n, landing = item["steps"], item["landing"]
+        tread = (w-landing)/(n-1)
+        for j in range(n):
+            span = landing if j == n-1 else tread
+            height = h*(j+1)/n
+            yield box(span, d, height, x=-w/2+j*tread+span/2, z=(height-h)/2)
+    elif kind == "ball":
         yield "sphere", (w / 2,), (0, 0, 0), math.pi * w**3 / 6
     elif kind == "plant":
         r = min(w, d) / 2
@@ -98,7 +108,7 @@ def _world(scene, cache):
         )
         if not item["fixed"]:
             ET.SubElement(body, "freejoint")
-        parts = list(_parts(item["kind"], item["size"]))
+        parts = list(_parts(item))
         volume = sum(v for _, _, _, v in parts)
         # Positive solref approximates rebound. Limit stiffness for the 5 ms step,
         # even at restitution=1. A near-zero damping ratio injects energy at rest.
@@ -208,7 +218,7 @@ def simulate(scene, path):
     if (
         points.ndim != 2
         or points.shape[1] != 2
-        or len(points) < 2
+        or not 2 <= len(points) <= 130
         or not np.isfinite(points).all()
         or math.dist(points[0], scene["start"]) > 1e-4
         or math.dist(points[-1], scene["goal"]) > 1e-4
@@ -218,7 +228,9 @@ def simulate(scene, path):
     data = mj.MjData(model)
     gait = _Gait(model, cache)
     yaw = _bearing(*points[:2])
-    data.qpos[:7] = [*points[0], 0.12, math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)]
+    stairs = [o for o in scene["items"] if o["kind"] == "stairs"]
+    goal_z = surface(stairs, scene["goal"])
+    data.qpos[:7] = [*points[0], surface(stairs,points[0])+0.12, math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)]
     data.qpos[gait.addr] = gait.home
     data.ctrl[gait.act] = gait.home
     mj.mj_forward(model, data)
@@ -251,9 +263,12 @@ def simulate(scene, path):
     index = 1
     trail = deque(maxlen=125)
     stopped = 0
-    for frame in range(limit):
+    fall_frame = None
+    for frame in range(MAX_FRAMES-1):
+        if frame >= limit:
+            break
         for sub in range(OUTPUT):
-            if sub % CONTROL == 0:
+            if fall_frame is None and sub % CONTROL == 0:
                 vx, wz, index = _twist(data.qpos[:2], data.xmat[gait.base], points, index, speed)
                 if stopped or frame < 5:
                     vx = wz = 0.0
@@ -270,10 +285,14 @@ def simulate(scene, path):
         mj.mj_fwdPosition(model, data)
         record()
         pos = data.qpos[:2]
-        if data.qpos[2] < 0.06 or data.xmat[gait.base, 8] < 0.4:
+        if fall_frame is not None:
+            continue
+        if data.qpos[2] < surface(stairs,pos,.07)+0.06 or data.xmat[gait.base, 8] < 0.4:
             status = "fallen"
-            break
-        remaining = math.dist(pos, points[-1])
+            fall_frame = len(frames)-1
+            limit = min(MAX_FRAMES-1, fall_frame+round(1.2/DT))
+            continue
+        remaining = math.hypot(math.dist(pos, points[-1]), surface(stairs,pos)-goal_z)
         if remaining < TOLERANCE or stopped:
             stopped += 1
             if stopped >= 12:
@@ -292,4 +311,5 @@ def simulate(scene, path):
         "status": status,
         "dt": DT,
         "frames": frames,
+        **({"fallFrame": fall_frame} if fall_frame is not None else {}),
     }

@@ -1,9 +1,9 @@
 // The policy supplies motor commands. The floating base and all movable
 // objects are integrated by MuJoCo, including when the walker falls.
-import {world} from "./world.js?v=home";
+import {surface,world} from "./world.js?v=loft";
 
 const STEP=.005, SUBSTEPS=8, CONTROL=4, DT=SUBSTEPS*STEP;
-const MAX_STEPS=3599, SETTLE_STEPS=Math.round(1.2/DT);
+const MAX_STEPS=5999, SETTLE_STEPS=Math.round(1.2/DT);
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const heading=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
@@ -36,14 +36,20 @@ function walk(mj,m,d,policy,scene,path,onProgress){
   // A negative code distinguishes the robot from floor and wall contacts.
   const owner=Int32Array.from(m.geom_bodyid,b=>m.body_rootid[b]===root?-2:items.indexOf(b));
   const angle=heading(path[0],path[1]);
-  d.qpos.set([...path[0],.12,Math.cos(angle/2),0,0,Math.sin(angle/2)]);
+  const stairs=scene.items.filter(o=>o.kind==="stairs");
+  const goalZ=surface(stairs,scene.goal);
+  d.qpos.set([...path[0],surface(stairs,path[0])+.12,Math.cos(angle/2),0,0,Math.sin(angle/2)]);
   for(let j=0;j<14;j++)d.qpos[qid[j]]=d.ctrl[motors[j]]=home[j];
   mj.mj_forward(m,d);
   const obs=new Float32Array(61),lag=Float64Array.from(home);
   const touched=new Set(),frames=[];
+  // Share fixed transforms across frames so larger homes do not allocate
+  // an identical seven-number array for each wall at every recorded step.
+  const fixed=scene.items.map(o=>o.fixed);
   function record(){
     const pos=d.xpos,rot=d.xquat;
-    const poses=items.map(i=>[pos[3*i],pos[3*i+1],pos[3*i+2],rot[4*i+1],rot[4*i+2],rot[4*i+3],rot[4*i]]);
+    const poses=items.map((i,k)=>fixed[k]&&frames.length?frames[0].items[k]:
+      [pos[3*i],pos[3*i+1],pos[3*i+2],rot[4*i+1],rot[4*i+2],rot[4*i+3],rot[4*i]]);
     frames.push({q:Array.from(d.qpos.subarray(0,22)),items:poses,contacts:Array.from(touched)});
     touched.clear();
   }
@@ -99,13 +105,14 @@ function walk(mj,m,d,policy,scene,path,onProgress){
     // Keep integrating contacts after a fall with the last servo targets.
     // A subsequent slide across the goal must not change the outcome.
     if(fallFrame!==undefined)continue;
-    if(pos[2]<.06||d.xmat[root*9+8]<.4){
+    // Use the lower tread when the feet straddle a riser.
+    if(pos[2]<surface(stairs,pos,.07)+.06||d.xmat[root*9+8]<.4){
       status="fallen";
       fallFrame=frames.length-1;
       limit=Math.min(MAX_STEPS,fallFrame+SETTLE_STEPS);
       continue;
     }
-    const remaining=dist(pos,scene.goal);
+    const remaining=Math.hypot(dist(pos,scene.goal),surface(stairs,pos)-goalZ);
     if(remaining<.085||stopped){
       if(++stopped>=12){
         if(remaining<.12){status="arrived";break;}

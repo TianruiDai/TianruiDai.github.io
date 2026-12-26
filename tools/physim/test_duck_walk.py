@@ -6,7 +6,7 @@ import math
 import unittest
 from pathlib import Path
 
-from duck_room import plan, validate
+from duck_room import MAX_FRAMES, MAX_RESULT, plan, surface, validate
 from duck_setup import cache_path, verified
 
 
@@ -14,6 +14,51 @@ def ready():
     return all(importlib.util.find_spec(n) for n in ("mujoco", "numpy", "onnxruntime")) and verified(
         cache_path()
     )
+
+
+def stair_scene():
+    stair = dict(id="f1", kind="stairs", fixed=True, position=[0, 0], size=[1.4, 1.2, .04],
+                 color="#cf9964", yaw=0, mass=200, friction=.9, restitution=0, steps=4, landing=.8)
+    return dict(schema="physim/duck/1", room=[4.6, 3.4], start=[-1.5, 0], goal=[.28, 0],
+                items=[stair], speed=.30, floorFriction=.9)
+
+
+def doorway(closed=False):
+    return dict(id="f2", kind="door", fixed=True, position=[-1.11, 0], size=[1.1, .12, .78],
+                color="#659689", yaw=math.pi/2, mass=200, friction=.9, restitution=0, closed=closed)
+
+
+class HomeTest(unittest.TestCase):
+    def test_dimensions_and_limits(self):
+        self.assertEqual((MAX_FRAMES, MAX_RESULT), (6000, 80_000_000))
+        items = [dict(doorway(), id=f"f{i+1}", position=[i%12-5.5, 2*(i//12)-5]) for i in range(72)]
+        s = dict(stair_scene(), room=[24,24], items=items, start=[-11,0], goal=[11,0])
+        self.assertEqual(plan(validate(s)), [s["start"], s["goal"]])
+        for fields in (dict(room=[24.1,24]), dict(items=items+[dict(doorway(), id="f73", position=[8,8])])):
+            with self.assertRaises(ValueError):
+                validate(dict(s, **fields))
+        stair = stair_scene()["items"][0]
+        for bad in (dict(stair, fixed=False), dict(stair, steps=13), dict(stair, steps=1),
+                    dict(stair, landing=1.35), dict(stair, landing=.2), dict(doorway(), closed=1)):
+            with self.assertRaises(ValueError):
+                validate(dict(s, items=[bad]))
+
+    def test_low_end_and_side_clearance(self):
+        s = stair_scene()
+        self.assertEqual(plan(validate(s)), [s["start"], s["goal"]])
+        s["start"] = [-1.5, .7]
+        self.assertEqual(plan(validate(s)), [s["start"], [-1.02,0], s["goal"]])
+        s["items"].append(doorway())
+        self.assertTrue(plan(validate(s)))
+        s["items"][1]["closed"] = True
+        self.assertEqual(plan(validate(s)), [])
+        s["items"].pop()
+        self.assertEqual(plan(validate(dict(s, goal=[.28,.5]))), [])
+        s["items"][0]["yaw"] = math.pi/2
+        s.update(start=[0,-1.5], goal=[0,.28])
+        self.assertEqual(plan(validate(s)), [s["start"], s["goal"]])
+        for y, h in ((-.8,0),(-.6,.01),(-.4,.02),(-.2,.03),(.28,.04)):
+            self.assertAlmostEqual(surface(s["items"], [0,y]), h)
 
 
 @unittest.skipUnless(ready(), "requires the local MicroDuck environment and verified policy")
@@ -28,7 +73,7 @@ class WalkingTest(unittest.TestCase):
         self.assertTrue(route)
         run = simulate(self.scene, route)
         frames = run["frames"]
-        self.assertTrue(1 < len(frames) <= 3600)
+        self.assertTrue(1 < len(frames) <= MAX_FRAMES)
         self.assertEqual(run["dt"], 0.04)
         self.assertEqual(frames[0]["q"][:2], self.scene["start"])
         for f in frames:
@@ -38,6 +83,29 @@ class WalkingTest(unittest.TestCase):
         if run["status"] == "arrived":
             self.assertLess(math.dist(frames[-1]["q"][:2], self.scene["goal"]), 0.12)
         return run
+
+    def test_landings_and_open_door(self):
+        self.scene = stair_scene()
+        self.scene["items"].append(doorway())
+        for reverse in (False,True):
+            if reverse:
+                self.scene["start"], self.scene["goal"] = self.scene["goal"], self.scene["start"]
+            run = self.solve()
+            self.assertEqual(run["status"], "arrived")
+            frames = run["frames"]
+            self.assertAlmostEqual(frames[0]["q"][2], .16 if reverse else .12)
+            self.assertAlmostEqual(frames[-1]["q"][2], .116 if reverse else .156, delta=.01)
+            self.assertEqual({key for f in frames for key in f["contacts"]}, {"f1"})
+
+    def test_stairs_can_block_or_trip_the_robot(self):
+        self.scene = stair_scene()
+        stair = self.scene["items"][0]
+        stair["size"][2] = .08
+        run = self.solve()
+        self.assertEqual(run["status"], "fallen")
+        self.assertAlmostEqual((len(run["frames"])-1-run["fallFrame"])*run["dt"], 1.2)
+        stair["size"][2] = .4
+        self.assertEqual(self.solve()["status"], "blocked")
 
     def test_walk_kicks_ball(self):
         run = self.solve()

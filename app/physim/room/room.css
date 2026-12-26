@@ -258,7 +258,7 @@ body:has(.dr-full){overflow:hidden;}
   .dr-menu button{font-size:.76rem;}
 }
 
-.dr-scroll .dr-palette{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.12rem;margin:0;}
+.dr-scroll .dr-palette{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.12rem;margin:0;}
 .dr-palette button{border:0;min-height:2rem;width:100%;padding:0;}
 .dr-palette svg{width:1.24rem;height:1.24rem;}
 .dr-palette+.dr-objects{margin-top:.48rem;padding-top:.69rem;}
@@ -351,7 +351,7 @@ body:has(.dr-sheet[open]){overflow:hidden;}
 .dr-actions button.dr-go:not(:disabled):hover{color:#182513;background:#b3e02d;}
 
 /* Plan sketch board */
-.dr-sheet.dr-wide{width:min(57rem,100% - 1.4rem);}
+.dr-sheet.dr-wide{width:min(62rem,100% - 1.4rem);}
 .dr-blueprint{display:grid;grid-template-columns:minmax(0,1fr) 14.6rem;gap:1.35rem;}
 .dr-bp-main{display:flex;flex-direction:column;border-radius:14px;border:1px solid var(--hair);background:var(--shell);padding:.69rem .78rem;}
 .dr-bp-tools{display:flex;gap:.21rem;align-items:center;}
@@ -372,7 +372,6 @@ body:has(.dr-sheet[open]){overflow:hidden;}
 .dr-bp-side .dr-row{margin-top:.6rem;}
 .dr-bp-side .dr-num{height:2.28rem;}
 .dr-door{display:flex;gap:1rem;align-items:center;justify-content:space-between;font-size:.815rem;font-weight:600;margin-top:.95rem;}
-.dr-door select{font-size:.8rem;}
 .dr-bp-side .dr-empty{border-top:1px solid var(--hair);margin-top:1.1rem;padding:.88rem .05rem;border-radius:0;justify-content:flex-start;width:100%;font-size:.78rem;color:var(--quiet);}
 .dr-empty svg{width:1rem;}
 .dr-floor-actions span{margin-right:auto;font-size:.8rem;}
@@ -393,7 +392,6 @@ body:has(.dr-sheet[open]){overflow:hidden;}
   .dr-presets svg{width:1.6rem;height:1.17rem;}
   .dr-bp-side .dr-row,.dr-door{margin:0;gap:.35rem;}
   .dr-bp-side .dr-empty{margin:0;padding:0;border:none;grid-column:1/3;min-height:1.6rem;}
-  .dr-door select{padding:0 .12rem;font-size:.735rem;}
   .dr-bp-side .dr-num{padding:0 .32rem;min-width:0;}
   .dr-actions{margin-top:.83rem;gap:.25rem;}
   .dr-actions button{padding:0 .56rem;font-size:.8rem;}
@@ -414,8 +412,73 @@ body:has(.dr-sheet[open]){overflow:hidden;}
   .dr-bp-tools button{font-size:.72rem;padding:0 .31rem;}
   .dr-bp-side .dr-row{width:100%;}
   .dr-bp-side label,.dr-bp-side input{font-size:.745rem;}
-  .dr-door{flex-direction:column;gap:0;font-size:.72rem;}
-  .dr-door select{min-height:1.6rem;}
+  .dr-door{gap:.27rem;font-size:.71rem;}
   .dr .dr-hint{font-size:.69rem;}
   .dr-hint b{font-size:.64rem;}
 }
+
+/* House plan, tracks and changes of level */
+.dr-mapzoom,.dr-quick,.dr-experiment,.dr-levels,.dr-sizer{display:flex;align-items:center;gap:.38rem;}
+.dr-mapzoom{gap:.1rem;flex:none;}
+.dr-mapzoom button,.dr-inspect .dr-tobase{padding:.22rem .37rem;min-height:1.8rem;border:1px solid var(--hair);background:var(--paper);font-size:.75rem;}
+.dr-mapzoom button[aria-pressed=true]{background:var(--ink);color:var(--paper);}
+.dr-mapzoom b{margin-right:.25rem;}
+.dr-mapzoom svg,.dr-quick svg,.dr-inspect svg,.dr-turn svg{width:.93rem;}
+.dr-bp-main .dr-hint{gap:.4rem;flex-wrap:wrap;}
+.dr-bp-tools button:nth-child(5),.dr-bp-tools button:nth-child(6){color:var(--green);font-family:var(--mono);font-weight:650;}
+.dr-bp-tools button:nth-child(6){color:#d36229;}
+.dr-bp-tools button:is(:nth-child(5),:nth-child(6))[aria-pressed=true]{color:var(--paper);}
+.dr-bp-tools button:nth-child(5)[aria-pressed=true]{background:#157957;color:white;}
+.dr-bp-tools button:nth-child(6)[aria-pressed=true]{background:#d36229;color:white;}
+.dr-door input{width:1rem;height:1rem;}
+.dr-inspect{grid-column:1/-1;}
+.dr-inspect .dr-tobase{margin:0 0 1rem;border:none;background:var(--field);padding:.28rem .64rem;}
+.dr-fitting{display:grid;gap:.65rem;min-width:0;}
+.dr-fitting .dr-between b{color:var(--green);}
+.dr-fitting .dr-row{margin:0;gap:.39rem;min-width:0;}
+.dr-fitting .dr-num{min-width:0;padding:0 .39rem;}
+.dr-fitting .dr-num span{font-size:.7rem;}
+.dr-fitting .dr-num input{font:500 .79rem var(--mono);}
+.dr-fitting .dr-profile{background:var(--field);width:100%;height:3.55rem;border-radius:.65rem;}
+.dr-sizer{font-size:.78rem;white-space:nowrap;gap:.9rem;margin-top:.18rem;}
+.dr-sizer input{width:0;flex:1;}
+.dr-experiment button,.dr-quick button,.dr-fitting .dr-turn{flex:1;font-size:.8rem;border:1px solid var(--hair);min-height:2.3rem;gap:.24rem;}
+.dr-fitting .dr-turn{border:none;background:var(--field);color:var(--quiet);}
+.dr-fitting .dr-seal{justify-content:flex-start;color:#c45739;gap:.3rem;font-size:.78rem;padding:0;}
+.dr-quick button{padding:.13rem;}
+.dr-experiment button{background:var(--tint);color:var(--green);border-color:transparent;}
+.dr-levels{justify-content:space-between;font:500 .72rem var(--mono);margin-top:.72rem;color:var(--quiet);}
+.dr-levels button{font-size:.73rem;font-family:var(--sans);min-height:1.78rem;background:var(--tint);color:var(--green);}
+.dr .dr-fitting .dr-plan button{font-size:.81rem;}
+@media(min-width:761px){
+  .dr-bp-main{min-width:0;}
+  .dr .dr-map{height:min(51dvh,29rem);flex:1 0 auto;}
+}
+@media(max-width:902px){
+  .dr-bp-tools button:not(:last-child) svg{display:none;}
+  .dr-bp-tools button{padding:0 .38rem;}
+}
+@media(max-width:760px){
+  .dr .dr-sheet .dr-inspect{display:grid;gap:.35rem;}
+  .dr-inspect .dr-tobase{width:max-content;margin-bottom:.15rem;}
+  .dr .dr-inspect .dr-profile{height:2.32rem;}
+  .dr-inspect .dr-fitting{gap:.45rem;}
+  .dr-inspect .dr-fitting .dr-row{margin:0;}
+  .dr .dr-map{height:min(36dvh,19rem);}
+  .dr-bp-main .dr-hint{justify-content:center;gap:.22rem;}
+  .dr-mapzoom{margin-left:auto;}
+}
+@media(max-width:455px){
+  .dr-bp-tools{justify-content:space-between;gap:.04rem;}
+  .dr-bp-tools button{min-width:1.15rem;font-size:.7rem;padding:.15rem .29rem;}
+  .dr-bp-tools button:last-child{margin-left:0;}
+  .dr-hint span{flex-basis:100%;}
+  .dr-bp-main .dr-mapzoom{margin:auto;}
+  .dr-mapzoom button{font-size:.7rem;min-height:1.6rem;}
+  .dr .dr-door{gap:.31rem;font-size:.68rem;}
+  .dr .dr-door input{width:.92rem;}
+}
+.dr-scroll .dr-fast{display:flex;align-items:center;gap:.26rem;border-top:1px solid var(--hair);padding-top:.78rem;margin-top:.72rem;}
+.dr-fast button{font-size:.76rem;color:var(--green);background:var(--tint);min-height:1.92rem;flex:1;padding:.2rem .32rem;}
+.dr-fast button:first-child{background:transparent;color:var(--quiet);gap:.36rem;justify-content:flex-start;padding-left:0;flex:1.25;}
+.dr-fast svg{width:1rem;height:1rem;}

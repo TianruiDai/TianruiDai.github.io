@@ -1,5 +1,6 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import type {Item} from "./model";
 
 type P = [number,number,number];
 type Ink = T.ColorRepresentation;
@@ -277,17 +278,77 @@ function divider(m:Model,c:Ink):P{
   return [1.4,.11,1.32];
 }
 
-const objects:Record<string,[(m:Model,c:Ink,size:P)=>P,string]>={
+type Detail=Pick<Item,"steps"|"landing"|"closed">;
+// The tread tops coincide with the physical boxes. Edge bands and cut
+// lines remain visible from above even when a riser is only a few mm high.
+function stairs(m:Model,c:Ink,size:P,detail:Detail):P{
+  const [length,width,height]=size,n=detail.steps??4,landing=detail.landing??length*.4;
+  const rise=height/n,run=(length-landing)/(n-1),cap=Math.min(.027,rise*.47);
+  const edge=Math.min(.018,run*.095,width*.045),side=tone(c,.58);
+  for(let i=0;i<n;i++){
+    const top=rise*(i+1),last=i===n-1,d=last?landing:run;
+    const from=-length/2+run*i,x=from+d/2;
+    m.box([x,0,(top-cap)/2],[d,width-.5*edge,top-cap],side);
+    const count=last?Math.min(20,Math.max(1,Math.round(d/.165))):1;
+    for(let j=0;j<count;j++){
+      const a=d/count,center=from+a*(j+.5);
+      m.box([center,0,top-cap/2],[a,width,cap],tone(c,[1.1,.96,1.02,1.16][(i+j)%4]),Math.min(.004,cap*.32));
+      if(j>0)m.box([from+j*a,0,top-cap*.22],[.002,width*.995,cap*.4],side);
+    }
+    // Walnut nosings with a pair of pale, inset grip marks.
+    m.box([from+edge*.5,0,top-cap*.45],[edge,width,cap*.91],tone(c,.39));
+    for(const sign of [-1,1]){
+      const y=sign*width*.392;
+      m.box([from+edge*1.8,y,top-cap*.4],[edge*.42,width*.115,cap*.82],linen);
+      m.box([x,sign*(width*.5-edge*.32),top-cap*.475],[d,edge*.64,cap*.97],tone(c,.78));
+      if(top-cap>.045)m.box([x,sign*(width*.5-edge*.3),.012],[d,edge*.18,.024],walnut);
+    }
+  }
+  return size;
+}
+
+// Two sliding panels and a flush brass guide. When opened, only their
+// slim leading edges remain visible against the partition ends.
+function slidingDoor(m:Model,c:Ink,size:P,{closed}:Detail):P{
+  const [w,d,h]=size,rail=Math.min(.003,h*.02),brass="#d8a65d";
+  const trim=Math.min(.032,w*.037,d*.31,h*.08);
+  m.box([0,0,rail*.5],[w,d*.94,rail],"#e9d2ae");
+  for(const s of [-1,1]){
+    m.box([0,d*.23*s,rail*.72],[w,d*.074,rail*.62],walnut);
+    m.box([0,d*.29*s,rail*.68],[w,d*.052,rail*.75],brass);
+    m.box([s*(w-trim)/2,0,h/2],[trim,d,h],oak,.003);
+    const width=closed?w*.5-trim:trim*1.18;
+    const x=s*(w/2-trim-width/2),depth=d*.54;
+    m.box([x,0,h*.49],[width,depth,h*.968],c,Math.min(trim*.22,.005));
+    if(closed){
+      for(const dir of [-1,1]){
+        // Soft sea-glass panes, divided by thin oak muntins.
+        m.box([x,dir*d*.285,h*.617],[width*.86,d*.05,h*.566],"#bed5cd");
+        m.box([x,dir*d*.285,h*.173],[width*.86,d*.05,h*.21],tone(c,.82));
+        for(const pos of [.344,.62,.892])m.box([x,dir*d*.319,pos*h],[width*.9,d*.032,trim*.5],oak);
+        m.box([x,dir*d*.319,h*.617],[trim*.45,d*.034,.56*h],oak);
+      }
+    }
+    const edge=x-s*(width-trim*.55)/2;
+    m.box([edge,0,h*.494],[trim*.54,d*.71,h*.98],tone(c,.47),.002);
+    m.box([edge,0,h*.435],[trim*.61,d*.83,h*.172],brass,.002);
+    m.box([x,0,.974*h],[width,d*.71,.03*h],tone(c,.76));
+  }
+  return size;
+}
+
+const objects:Record<string,[(m:Model,c:Ink,size:P,detail:Detail)=>P,string]>={
   sofa:[sofa,"#85b6a8"],coffee:[lowTable,"#e0b78b"],cabinet:[cabinet,"#b88c65"],
   table:[table,"#d3a97a"],chair:[seat,"#d58952"],plant:[plant,"#e5d8c4"],
   bed:[bed,"#8caeab"],desk:[desk,"#ca9263"],counter:[counter,"#86a69a"],
-  wall:[divider,"#e2e1d8"],crate:[crate,"#df9f57"],ball:[ball,"#f17b37"]
+  wall:[divider,"#e2e1d8"],crate:[crate,"#df9f57"],ball:[ball,"#f17b37"],
+  door:[slidingDoor,"#4f867a"],stairs:[stairs,"#ce935b"]
 };
 
 /** Furniture faces -Y. Its origin is the rigid body's centre. */
-export function makeFurniture(kind:string,size:P,color?:string) {
+export function makeFurniture(kind:string,size:P,color?:string,detail:Detail={}) {
   const [draw,def]=objects[kind];
-  const m=new Model(),[w,d,h]=draw(m,color||def,size);
+  const m=new Model(),[w,d,h]=draw(m,color||def,size,detail);
   const mesh=m.mesh();
   mesh.scale.set(size[0]/w,size[1]/d,size[2]/h);
   if(kind!=="ball")mesh.position.z=-size[2]/2;
@@ -302,8 +363,11 @@ function parquet(w:number,d:number) {
   const mat=new T.MeshStandardMaterial({color:"#ebd2ae",roughness:.94});
   if(typeof document!=="undefined"){
     const canvas=document.createElement("canvas");
-    const row=Math.round(d/.18), plank=Math.round(w/1.23);
-    const pw=canvas.width=Math.min(1536,Math.round(w*200)),ph=canvas.height=Math.min(1536,Math.round(d*200));
+    // Repeat a staggered three-row module rather than stretching a texture
+    // over a large house. The entire map stays below 1,536 px on each axis.
+    const nx=Math.ceil(w/7.68),ny=Math.ceil(d/7.68);
+    const row=ny===1?Math.round(d/.18):3*Math.round(d/(ny*.54)),plank=Math.round(w/(nx*1.23));
+    const pw=canvas.width=Math.round(w*200/nx),ph=canvas.height=Math.round(d*200/ny);
     const ctx=canvas.getContext("2d");
     if(ctx){
       const h=ph/row,l=pw/plank;
@@ -322,12 +386,14 @@ function parquet(w:number,d:number) {
         }
       }
       for(const [x,y] of [[58,0],[0,58],[-28,0],[0,-28]]) {
+        if((x&&nx>1)||(y&&ny>1))continue;
         const u=x<0?pw:0,v=y<0?ph:0;
         const grad=ctx.createLinearGradient(u,v,u+x,v+y);
         grad.addColorStop(0,"#58433044");grad.addColorStop(.25,"#58433019");grad.addColorStop(1,"#58433000");
         ctx.fillStyle=grad;ctx.fillRect(0,0,pw,ph);
       }
       const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
+      tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(nx,ny);
       mat.map=tex;mat.color.set(0xffffff);
       mat.addEventListener("dispose",()=>tex.dispose());
     }

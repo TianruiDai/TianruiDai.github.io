@@ -1,5 +1,5 @@
 import weights from "./ranking.json";
-import {clear,distance,isLight,plan,rectangle,span,type Point,type Room} from "./model";
+import {clear,distance,isLight,openDoor,staged,plan,rectangle,span,type Point,type Room} from "./model";
 
 type Box=ReturnType<typeof rectangle>;
 type Option={path:Point[];x:number[]};
@@ -14,6 +14,9 @@ export function valid(s:Room,p:Point[],hard:Box[]){
 // A* on visible corners of rotated, expanded footprints. Extra margin applies
 // per obstacle: keep the nominal clearance if a start/goal is already close.
 export function search(s:Room,extra:number,avoidLight:boolean,turnBias:number){
+  return staged(s,room=>findPath(room,extra,avoidLight,turnBias),avoidLight);
+}
+function findPath(s:Room,extra:number,avoidLight:boolean,turnBias:number){
   const {start,goal}=s;
   const boxes=s.items.flatMap(item=>{
     const light=isLight(item);
@@ -64,6 +67,7 @@ function features(s:Room,path:Point[]){
   }
   let hits=0,near=0,mass=0,wall=0;
   for(const item of s.items){
+    if(openDoor(item))continue;
     function passes(pad:number){
       const box=rectangle(item,pad);
       return path.some((p,j)=>j>0&&box.hits(path[j-1],p));
@@ -78,7 +82,7 @@ function features(s:Room,path:Point[]){
 export function routes(s:Room):Option[]{
   const original=plan(s);
   if(!original.length)return [];
-  const hard=s.items.filter(b=>!isLight(b)).map(b=>rectangle(b,clear));
+  const hard=s.items.filter(b=>!isLight(b)&&!openDoor(b)&&b.kind!=="stairs").map(b=>rectangle(b,clear));
   const options:Option[]=[];
   function add(path:Point[]){
     if(!valid(s,path,hard)||options.some(o=>path.length===o.path.length&&path.every((p,i)=>distance(p,o.path[i])<1e-6)))return;

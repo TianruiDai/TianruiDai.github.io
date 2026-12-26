@@ -52,7 +52,7 @@ export function paint(canvas:HTMLCanvasElement,s:Room,route:Point[],poses:number
     const u=Math.abs(i+7*j);
     panel(x,y,1.15,h,0,["#edd5b5","#f1dec6","#edd8ba","#f2dfc3","#efd9bd"][u%5]);
     edge("#92755438",.67*px);
-    for(let k=0;k<2;k++)panel(x+.1*k,y+(k-.5)*h*.44,.68,.006,.003,top);
+    if(h>px*6)for(let k=0;k<2;k++)panel(x+.1*k,y+(k-.5)*h*.44,.68,.006,.003,top);
   }
   c.restore();c.strokeStyle="#61452c36";c.lineWidth=1.1*px;c.strokeRect(-w/2,-d/2,w,d);
   const windowWidth=Math.min(1.66,w*.397);
@@ -60,6 +60,37 @@ export function paint(canvas:HTMLCanvasElement,s:Room,route:Point[],poses:number
   for(const side of [-1,1])panel(w*.237+side*windowWidth*.18,d/2+.04,.021,.051,0,"#fffdf8");
   panel(-w/2+.065,-d*.22,.132,Math.min(1.14,d*.369),.01,"#c9a375");
 
+  // Treads and open tracks are walkable. Draw their top faces first so
+  // that the dashed route stays visible all the way onto the landing.
+  s.items.forEach(item=>{
+    if(item.kind!=="stairs"&&item.kind!=="door")return;
+    const [u,v]=item.size;
+    c.save();c.translate(...item.position);c.rotate(item.yaw);
+    if(item.kind==="stairs"){
+      const n=item.steps!,last=item.landing!,pitch=(u-last)/(n-1);
+      cast();panel(0,0,u,v,.01,"#926345");cast(false);
+      for(let j=0;j<n;j++){
+        const len=j===n-1?last:pitch,x=-u/2+pitch*j;
+        panel(x+len/2,0,len,v,0,item.color);
+        panel(x+len/2,0,len,v,0,j===n-1?"#fff5d637":j%2?"#45230b0d":"#fff5d61a");
+        panel(x+.009,0,.018,v,0,"#74472d");
+        for(const k of [-1,1])panel(x+.03,v*.39*k,.013,v*.111,.001,"#fff4db");
+      }
+      outline(0,0,u,v,.008);edge(shade,px);
+    }else{
+      panel(0,0,u,v*.94,.004,"#e5cb9f");
+      for(const k of [-1,1]){
+        panel(0,k*v*.26,u,v*.076,0,"#936642");
+        panel(k*(u*.5-.026),0,.052,v,.006,item.color);
+        panel(k*(u*.5-.048),0,.014,v*.78,.002,"#906526");
+      }
+      if(item.closed){
+        panel(0,0,u,v*.71,.004,item.color);
+        panel(0,0,.042,v*.82,.003,"#855625");
+      }
+    }
+    c.restore();
+  });
   if(route.length>1){
     c.beginPath();c.moveTo(...route[0]);
     for(const p of route.slice(1))c.lineTo(...p);
@@ -73,10 +104,12 @@ export function paint(canvas:HTMLCanvasElement,s:Room,route:Point[],poses:number
     const [u,v]=item.size,color=item.color;
     c.save();c.translate(x,y);c.rotate(a);
     const r=Math.min(u,v);
-    cast();
-    if(item.kind==="ball"||item.kind==="plant")oval(0,0,u*.427,v*.427,color);
-    else panel(0,0,u,v,r*.079,color);
-    cast(false);
+    if(item.kind!=="stairs"&&item.kind!=="door"){
+      cast();
+      if(item.kind==="ball"||item.kind==="plant")oval(0,0,u*.427,v*.427,color);
+      else panel(0,0,u,v,r*.079,color);
+      cast(false);
+    }
     switch(item.kind) {
       case "sofa":
         panel(0,0,u,v,.07*r,shade);

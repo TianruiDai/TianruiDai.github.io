@@ -5,16 +5,18 @@ import {useLanguage} from "@/components/Language";
 import {Glyph} from "../icons";
 import {ThemeToggle} from "@/components/ThemeToggle";
 import {Furniture,Icon,Num,Range,XY} from "./controls";
-import {add,bound,distance,extent,inside,move,names,overlap,plan,readReplay,readRoom,same,sample,scenes,span,type Item,type Kind,type Point,type Room,type Replay} from "./model";
+import {add,bound,distance,extent,ground,inside,move,names,overlap,plan,readReplay,readRoom,same,sample,scenes,span,type Item,type Kind,type Point,type Room,type Replay} from "./model";
 import {compute} from "./backend";
 import {aiPlan} from "./planner";
-import {sizeHome} from "./partitions";
+import {DoorSettings,StairSettings} from "./architecture";
+import {placeDoor,sealDoor,fitDoor} from "./doors";
+import {stairCourse,sizeHome} from "./partitions";
 import {FloorPlan} from "./floorplan";
 import {PlannerDialog} from "./dialogs";
 import type {RemoteRoute} from "./external";
 import type {Camera,Stage} from "./viewport";
 
-const homeScene=scenes[5].data;
+const homeScene=scenes[7].data;
 const storeKey="physim-microduck-room-1";
 const states={arrived:["已抵达","Arrived"],fallen:["已跌倒","Fell"],timeout:["已超时","Timed out"],blocked:["受阻","Blocked"]};
 const views={orbit:["3D","3D"],top:["俯视","Top"],follow:["跟随","Duck cam"]};
@@ -41,6 +43,7 @@ export default function RoomLab(){
   const [assist,setAssist]=useState(true),[busy,work]=useState(false),[seconds,progress]=useState(-1);
   const [expanded,expand]=useState(false),[note,notify]=useState(""),[saved,save]=useState<Room>();
   const [replay,record]=useState<Replay>();
+  const [tool,setTool]=useState<"wall"|"door"|"stairs">("wall");
   const [panel,open]=useState<"model"|"floor">();
   const [remote,setRemote]=useState<RemoteRoute>();
   const [initial,remember]=useState(homeScene);
@@ -67,7 +70,8 @@ export default function RoomLab(){
   function reset(){
     stop();setMark("");record(undefined);progress(-1);notify("");select("");stage.current?.reset();
   }
-  function show(panel:"floor"|"model"){
+  function show(panel:"floor"|"model",drawing:"wall"|"door"|"stairs"="wall"){
+    setTool(drawing);
     endJob();run(false);setMark("");notify("");open(panel);
   }
   function bringIntoView(){
@@ -87,6 +91,12 @@ export default function RoomLab(){
     setMark("");select(task?"":key);setTab(task?"task":"objects");
   }
   function drag(key:string,p:Point){
+    const door=s.items.find(o=>o.kind==="door"&&o.id===key);
+    if(door){
+      const next=placeDoor(s,p,door.size[0],key);
+      if(next)change(next,undefined,true);
+      return;
+    }
     const n=move(s,key,p);
     const item=n.items.find(x=>x.id===key);
     if(item&&n.items.some(x=>x!==item&&overlap(x,item)))return notify(t("物体不能重叠。","Objects may not overlap."));
@@ -157,13 +167,26 @@ export default function RoomLab(){
   }
   function update(p:Partial<Item>){
     if(!b)return;
+    if(b.kind==="door"&&p.size){
+      const fitted=fitDoor(s,b.id,p.size[0]);
+      if(fitted)change(fitted,undefined,true);
+      else notify(t("墙段长度不足","Not enough wall space"));
+      return;
+    }
     const item={...b,...p};
     const next={...s,items:s.items.map(o=>o===b?item:o)};
     item.position=bound(next,b.id,item.position);
     if(!inside(item,next)||s.items.some(o=>o!==b&&overlap(o,item)))return notify(t("空间不足，请先移动物体。","Not enough space. Move the object first."));
+    try{readRoom(next);}catch{return notify(t("请调整楼梯尺寸","Check stair dimensions"));}
     change(next,undefined,true);
   }
+  function stairs(item:Item,down:boolean){
+    const next=stairCourse(s,item,down);
+    if(!next)return notify(t("请在梯口留出空间","Leave space at the foot of the stairs"));
+    change(next);pick("start");bringIntoView();
+  }
   function insert(k:Kind,src?:Item){
+    if(k==="door")return show("floor","door");
     const item=add(s,k,src);
     if(!item)return notify(t("没有足够的空位。","No free space."));
     change({...s,items:[...s.items,item]});pick(item.id);
@@ -175,7 +198,7 @@ export default function RoomLab(){
   }
   async function read(input:File){
     try{
-      if(input.size>34e6)throw Error();
+      if(input.size>80e6)throw Error();
       const data=JSON.parse(await input.text());
       if(data.schema==="physim/duck/1"){const next=readRoom(data);remember(next);replace(next);}
       else{const r=readReplay(data);remember(r.scene);replace(r.scene,r);}
@@ -212,6 +235,8 @@ export default function RoomLab(){
   const modeText=fallAt!==undefined&&clock>=fallAt?t("已摔倒","Fallen"):busy?(seconds<0?t("加载引擎…","Loading…"):t("仿真中","Simulating")):replay?t("物理回放","Replay"):t("本地仿真","On device");
   const noPlay=blocked||surface==="wait"||surface==="failed";
   const canRestore=!!saved&&idx!==-1;
+  const ramps=s.items.filter(b=>b.kind==="stairs");
+  const levels=[ground(s,s.start),ground(s,s.goal)];
   const sceneName=idx===-1?t("自定义","Custom"):scenes[idx].title[l];
   const home=t("返回主页","Home"),more=t("更多","More");
   const toggleView=t("切换全屏","Toggle fullscreen");
@@ -227,7 +252,7 @@ export default function RoomLab(){
             const k=+e.target.value;const room=k>=0?scenes[k].data:saved;if(room){remember(room);replace(room);}
           }}>
             {idx===-1&&<option value={-1}>{t("自定义","Custom")}</option>}
-            {[5,0,4,2,1,3].map(i=><option key={i} value={i}>{scenes[i].title[l]}</option>)}
+            {[7,6,5,0,4,2,1,3].map(i=><option key={i} value={i}>{scenes[i].title[l]}</option>)}
             {canRestore&&<option value={-2}>{t("上次编辑","Last edit")}</option>}
           </select>
         </label>
@@ -337,6 +362,19 @@ export default function RoomLab(){
               </section>;
             })}</div>
             <Range label={t("步速","Speed")} min={.12} max={.3} unit=" m/s" v={s.speed} update={speed=>change({...s,speed},undefined,true)}/>
+            {ramps.length===1&&!levels.some(z=>z>0)&&<div className="dr-fast">
+              <button title={t("编辑楼梯","Edit stairs")} onClick={()=>pick(ramps[0].id)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M2 20H22V4H17V8H12V12H7V16H2Z"/></svg>
+                +{+(ramps[0].size[2]*100).toFixed(2)} cm
+              </button>
+              <button aria-label={t("上楼","Climb")} onClick={()=>stairs(ramps[0],false)}>{t("上楼","Climb")} ↗</button>
+              <button aria-label={t("下楼","Descend")} onClick={()=>stairs(ramps[0],true)}>{t("下楼","Descend")} ↘</button>
+            </div>}
+            {levels.some(z=>z>0)&&<div className="dr-levels">
+              <span>A +{+(levels[0]*100).toFixed(2)} cm</span>
+              <button onClick={()=>change({...s,start:s.goal,goal:s.start})} title={t("交换起终点","Swap ends")}>⇄ {t("反向","Reverse")}</button>
+              <span>B +{+(levels[1]*100).toFixed(2)} cm</span>
+            </div>}
             {log.map(([key,at])=>{
               const o=s.items.find(i=>i.id===key)!;
               return <button key={key} className="dr-jump" onClick={()=>jump(at)}>
@@ -345,13 +383,17 @@ export default function RoomLab(){
             {fallAt!==undefined&&<button className="dr-jump dr-fall" onClick={()=>jump(fallAt)}>
               <i/>{t("摔倒","Fall")}<b>{fallAt.toFixed(2)} s</b><Glyph n="arrow"/></button>}
           </>}
-          {tab==="objects"&&<Furniture {...{t,l,b,insert,update,select}} items={s.items} remove={()=>{change({...s,items:s.items.filter(o=>o!==b)});select("");}}/>}
+          {tab==="objects"&&<Furniture {...{t,l,b,insert,update,select}} items={s.items} remove={()=>{change(b?.kind==="door"?sealDoor(s,b.id):{...s,items:s.items.filter(o=>o!==b)});select("");}}>
+            {b?.kind==="stairs"&&<StairSettings b={b} t={t} update={update} course={down=>stairs(b,down)}/>}
+            {b?.kind==="door"&&<DoorSettings door={b} t={t} update={update}/>}
+          </Furniture>}
           {tab==="room"&&<>
             <button className="dr-outline" onClick={()=>show("floor")}><Glyph n="plan"/>{design}</button>
             <h3>{t("尺寸","Size")} · m</h3>
             <div className="dr-row">{s.room.map((n,i)=><Num key={i} n={n} label={i?t("深","D"):t("宽","W")} min={2.4} max={extent} step={.1} update={v=>resize(i,v)}/>)}</div>
             <Range label={t("地面摩擦","Floor friction")} min={.05} max={1.5} v={s.floorFriction} update={floorFriction=>change({...s,floorFriction},undefined,true)}/>
-            <button className="dr-outline" onClick={()=>insert("wall")}><Glyph n="plus"/>{t("隔墙","Partition")}</button>
+            <div className="dr-quick">{(["wall","door","stairs"] as const).map(k=>
+              <button key={k} onClick={()=>show("floor",k)}><Glyph n="plus"/>{names[k][l]}</button>)}</div>
             <button className="dr-outline" disabled={!s.items.length} onClick={()=>{change({...s,items:[]});select("");}}><Glyph n="trash"/>{t("清空房间","Clear room")}</button>
           </>}
         </div>
@@ -360,7 +402,7 @@ export default function RoomLab(){
     {panel==="model"&&<PlannerDialog s={s} t={t} close={()=>open(undefined)} apply={p=>{
       stop();record(undefined);setRemote(p);setTab("task");bringIntoView();
     }}/>}
-    {panel==="floor"&&<FloorPlan s={s} t={t} close={()=>open(undefined)} apply={room=>{
+    {panel==="floor"&&<FloorPlan initial={tool} s={s} t={t} close={()=>open(undefined)} apply={room=>{
       open(undefined);if(!same(room,s))replace(room);bringIntoView();
     }}/>}
   </main>;

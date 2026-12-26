@@ -2,11 +2,11 @@ import * as T from "three";
 import {makeDuck} from "./duck";
 import {makeRoom,makeFurniture,Model} from "./decor";
 import {paint} from "./flat";
-import {clamp,distance,sample,span,type Replay,type Room,type Point,type Vector} from "./model";
+import {clamp,distance,ground,localXY,openDoor,sample,span,type Replay,type Room,type Point,type Vector} from "./model";
 
 export type Camera="orbit"|"top"|"follow";
 type Callback={pick:(id:string)=>void; drag:(id:string,p:Point)=>void; orbit:()=>void};
-type Touch={start:Point;id:string;offset:Point;az:number;el:number};
+type Touch={start:Point;id:string;offset:Point;screen?:Point;az:number;el:number};
 const V=T.Vector3;
 
 function interpolate(a:number[],b:number[],u:number){
@@ -73,22 +73,59 @@ function ring(inner:number,outer:number,hex:string,z:number){
   const m=new T.Mesh(new T.RingGeometry(inner,outer,56),new T.MeshBasicMaterial({color:hex,side:T.DoubleSide}));
   m.position.z=z;return m;
 }
-function addLine(group:T.Group,a:Point,b:Point,w:number,color:string,height:number){
-  const m=new T.Mesh(new T.PlaneGeometry(distance(a,b),w),new T.MeshBasicMaterial({color}));
-  m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,height);m.rotation.z=Math.atan2(b[1]-a[1],b[0]-a[0]);
-  group.add(m);
-}
-function pathLine(p:Point[]){
+// Split dashes exactly at the risers, including rotated staircases. A single
+// batched mesh keeps the number of draw calls independent of house size.
+function pathLine(room:Room,p:Point[]){
   const group=new T.Group();
+  const steps=room.items.filter(o=>o.kind==="stairs");
+  const vertices:number[]=[],colors:number[]=[],indices:number[]=[];
+  const bone=new T.Color("#fffdf4"),green=new T.Color("#16755a");
+  const k=clamp(Math.max(...room.room)/10,1,2.1);
   for(let i=1;i<p.length;i++){
-    const a=p[i-1],b=p[i],d=distance(a,b);
-    const n=Math.max(1,Math.round(d/.164));
-    for(let j=0;j<n;j++){
-      const u:Point=[a[0]+(b[0]-a[0])*(j+.14)/n,a[1]+(b[1]-a[1])*(j+.14)/n];
-      const v:Point=[a[0]+(b[0]-a[0])*(j+.79)/n,a[1]+(b[1]-a[1])*(j+.79)/n];
-      addLine(group,u,v,.046,"#fffdf4",.004);
-      addLine(group,u,v,.027,"#16755a",.006);
+    const a=p[i-1],b=p[i],d=distance(a,b),dx=b[0]-a[0],dy=b[1]-a[1];
+    if(d<1e-7)continue;
+    const breaks=[0,1];
+    for(const stair of steps){
+      const [x,y]=localXY(stair,a),[u,v]=localXY(stair,b);
+      const [l,w]=stair.size,count=stair.steps!,run=(l-stair.landing!)/(count-1);
+      function cut(t:number,other:number,half:number){
+        if(t>0&&t<1&&Math.abs(other)<=half+1e-7)breaks.push(t);
+      }
+      if(x!==u)for(let j=0;j<=count;j++){
+        const t=((j===count?l:j*run)-l/2-x)/(u-x);
+        cut(t,y+(v-y)*t,w/2);
+      }
+      if(y!==v)for(const sign of [-1,1]){
+        const t=(sign*w/2-y)/(v-y);
+        cut(t,x+(u-x)*t,l/2);
+      }
     }
+    breaks.sort((x,y)=>x-y);
+    const n=Math.max(1,Math.round(d/(.164*k)));
+    for(let j=1;j<breaks.length;j++){
+      const lo=breaks[j-1],hi=breaks[j],mid=(lo+hi)/2;
+      const h=steps.length?ground(room,[a[0]+dx*mid,a[1]+dy*mid]):0;
+      for(let m=Math.floor(n*lo);m<n*hi;m++){
+        const t=Math.max(lo,(m+.14)/n),u=Math.min(hi,(m+.79)/n);
+        if(u<=t)continue;
+        for(const c of [bone,green]){
+          const width=(c===bone?.023:.0135)*k/d,ox=-dy*width,oy=dx*width;
+          const z=h+(c===bone?.004:.006),id=vertices.length/3;
+          for(const [at,sign] of [[t,-1],[u,-1],[u,1],[t,1]]){
+            vertices.push(a[0]+dx*at+ox*sign,a[1]+dy*at+oy*sign,z);
+            colors.push(c.r,c.g,c.b);
+          }
+          indices.push(id,id+1,id+2,id,id+2,id+3);
+        }
+      }
+    }
+  }
+  if(vertices.length){
+    const geom=new T.BufferGeometry();
+    geom.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
+    geom.setAttribute("color",new T.Float32BufferAttribute(colors,3));
+    geom.setIndex(indices);
+    group.add(new T.Mesh(geom,new T.MeshBasicMaterial({vertexColors:true})));
   }
   return group;
 }
@@ -126,7 +163,7 @@ function portrait(canvas:HTMLCanvasElement,world:T.Scene,duck:T.Group,texture:T.
   let dirty=true;
   return {
     refresh(){dirty=true;},
-    draw(r:T.WebGLRenderer,[x,y,yaw]:Vector){
+    draw(r:T.WebGLRenderer,[x,y,yaw]:Vector,z:number){
       if(!dirty)return;
       dirty=false;
       const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -143,12 +180,12 @@ function portrait(canvas:HTMLCanvasElement,world:T.Scene,duck:T.Group,texture:T.
       const scale=Math.min(ph/.34,pw/(.195+.18*tilt));
       camera.right=pw/(2*scale);camera.left=-camera.right;
       camera.top=ph/(2*scale);camera.bottom=-camera.top;
-      center.set(x+.008*Math.cos(yaw),y+.008*Math.sin(yaw),.136-.05*tilt);
+      center.set(x+.008*Math.cos(yaw),y+.008*Math.sin(yaw),z+.136-.05*tilt);
       camera.position.set(.72,.7,.215).applyAxisAngle(camera.up,yaw).add(center);
       camera.lookAt(center);camera.updateProjectionMatrix();
       key.position.set(2.5,-1,4).applyAxisAngle(camera.up,yaw);
       rim.position.set(-2.3,2,1.2).applyAxisAngle(camera.up,yaw);
-      shadow.position.set(x,y,0);
+      shadow.position.set(x,y,z);
       shadow.scale.setScalar(Math.min(1,pw/(scale*.28)));
 
       // Copy only the inset before the full room overwrites the back buffer.
@@ -173,7 +210,8 @@ export class Stage{
   private gl?:T.WebGLRenderer;
   private inset?:ReturnType<typeof portrait>;
   private camera=new T.OrthographicCamera(-3,3,3,-3,.01,90);
-  private onboard=new T.PerspectiveCamera(62,1,.002,24);
+  private onboard=new T.PerspectiveCamera(62,1,.002,48);
+  private sun?:T.DirectionalLight;
   private world=new T.Scene();
   private duck=makeDuck();
   private stance=this.duck.group.getObjectsByProperty("isGroup",true)
@@ -204,6 +242,7 @@ export class Stage{
   private watcher:ResizeObserver;
   private points=new Map<number,Point>();
   private robot:Vector=[0,0,0];
+  private surface=0;
   private poses:number[][]=[];
   private interactive=true;
   private lastMovie?:Replay;
@@ -217,8 +256,7 @@ export class Stage{
     if(gl){
       const r=this.gl=new T.WebGLRenderer({canvas:c,context:gl,alpha:true,antialias:true});
       r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
-      const sun=new T.DirectionalLight(0xffefd8,1.85);sun.position.set(3,-5.6,8);sun.castShadow=true;
-      Object.assign(sun.shadow.camera,{left:-5,right:5,bottom:-5,top:5,near:.01,far:32});sun.shadow.camera.updateProjectionMatrix();
+      const sun=this.sun=new T.DirectionalLight(0xffefd8,1.85);sun.castShadow=true;
       sun.shadow.mapSize.set(1536,1536);sun.shadow.normalBias=.008;sun.shadow.bias=-.00022;
       const fill=new T.DirectionalLight(0xe7f2ff,.68);fill.position.set(-3,6,4);
       // Layer 1 is the portrait. Only exterior views and the picker need
@@ -247,6 +285,13 @@ export class Stage{
       const id=this.pointing||(this.interactive?this.hit(xy):"");
       const center=id==="start"?this.room.start:id==="goal"?this.room.goal:this.room.items.find(i=>i.id===id)?.position;
       this.drag={start:[e.clientX,e.clientY],id,az:this.az,el:this.el,offset:center&&!this.pointing?[center[0]-xy[0],center[1]-xy[1]]:[0,0]};
+      if(center&&!this.pointing&&this.gl&&(id==="start"||id==="goal")){
+        // Keep the grab point on the raised pin when crossing a riser.
+        const base=new V(...center,ground(this.room,center)).project(this.camera);
+        const rect=c.getBoundingClientRect();
+        this.drag.screen=[e.clientX-rect.left-(1+base.x)*this.width/2,e.clientY-rect.top-(1-base.y)*this.height/2];
+        this.drag.offset=[0,0];
+      }
       if(id&&!this.pointing)this.callback.pick(id);
     },options);
     c.addEventListener("pointermove",e=>{
@@ -290,9 +335,17 @@ export class Stage{
   }
   private floorPoint(e:PointerEvent):Point|undefined{
     const rect=this.canvas.getBoundingClientRect();
-    const x=e.clientX-rect.left-this.width/2,y=this.height/2-(e.clientY-rect.top);
+    const [ox,oy]=this.drag?.screen??[0,0];
+    const x=e.clientX-rect.left-this.width/2-ox,y=this.height/2-(e.clientY-rect.top)+oy;
     if(!this.gl)return [x/this.scale2d(),y/this.scale2d()];
     this.ray.setFromCamera(new T.Vector2(x*2/this.width,y*2/this.height),this.camera);
+    // Clicking a landing should place A or B on the visible surface, not
+    // on a distant point where the same screen ray reaches the ground.
+    if(this.pointing||this.drag?.id==="start"||this.drag?.id==="goal"){
+      const stairs=this.furniture.filter((_,i)=>this.room.items[i]?.kind==="stairs");
+      const hit=this.ray.intersectObjects(stairs,true)[0];
+      if(hit)return [hit.point.x,hit.point.y];
+    }
     const p=this.ray.ray.intersectPlane(new T.Plane(new V(0,0,1),0),new V());
     return p?[p.x,p.y]:undefined;
   }
@@ -310,10 +363,17 @@ export class Stage{
         obj=obj.parent??undefined;
       }
     }else{
+      if(distance(p,r.start)<.2)return "start";
+      if(distance(p,r.goal)<.18)return "goal";
       for(const b of r.items){
         const [x,y]=[p[0]-b.position[0],p[1]-b.position[1]],c=Math.cos(b.yaw),s=Math.sin(b.yaw);
         if(Math.abs(x*c+y*s)<=b.size[0]/2&&Math.abs(y*c-x*s)<=b.size[1]/2)return b.id;
       }
+    }
+    for(const door of r.items){
+      if(!openDoor(door))continue;
+      const [x,y]=localXY(door,p);
+      if(Math.abs(x)<door.size[0]/2&&Math.abs(y)<door.size[1]/2+.055)return door.id;
     }
     return distance(p,r.start)<.2?"start":distance(p,r.goal)<.18?"goal":"";
   }
@@ -332,22 +392,29 @@ export class Stage{
     const old=this.room;this.room=s;this.path=path;
     if(!old||old.room[0]!==s.room[0]||old.room[1]!==s.room[1]){
       if(this.floor)dispose(this.floor);
-      if(this.gl){this.floor=makeRoom(...s.room);this.floor.add(interior(...s.room));this.world.add(this.floor);}
+      if(this.gl){
+        this.floor=makeRoom(...s.room);this.floor.add(interior(...s.room));this.world.add(this.floor);
+        const sun=this.sun!,radius=Math.max(5,Math.hypot(...s.room)*.5+1);
+        sun.position.set(3,-5.6,8).multiplyScalar(radius/5);
+        Object.assign(sun.shadow.camera,{left:-radius,right:radius,bottom:-radius,top:radius,near:.01,far:4*radius});
+        sun.shadow.camera.updateProjectionMatrix();
+      }
     }
     if(this.gl){
       while(this.furniture.length>s.items.length)dispose(this.furniture.pop()!);
       while(this.shadows.length>s.items.length+1)dispose(this.shadows.pop()!);
       while(this.shadows.length<s.items.length+1)this.shadow();
       s.items.forEach((b,i)=>{
-        const key=[b.kind,b.color,...b.size].join(";");
+        const key=[b.kind,b.color,...b.size,b.closed,b.steps,b.landing].join(";");
         if(this.furniture[i]?.userData.key!==key){
           if(this.furniture[i])dispose(this.furniture[i]);
-          const obj=makeFurniture(b.kind,b.size,b.color);
+          const obj=makeFurniture(b.kind,b.size,b.color,b);
           obj.userData.key=key;this.world.add(obj);this.furniture[i]=obj;
         }
       });
-      dispose(this.route);this.route=pathLine(path);this.world.add(this.route);
-      this.labels[0].position.set(...s.start,0);this.labels[1].position.set(...s.goal,0);
+      dispose(this.route);this.route=pathLine(s,path);this.world.add(this.route);
+      this.labels[0].position.set(...s.start,ground(s,s.start));
+      this.labels[1].position.set(...s.goal,ground(s,s.goal));
     }
     this.lastMovie=undefined;this.trail.visible=false;
     this.playhead(0,undefined);
@@ -376,7 +443,7 @@ export class Stage{
       this.poses=frame.items.map((p,k)=>interpolate(p,next.items[k],index-i));
       if(this.lastMovie!==replay){
         this.trail.geometry.dispose();
-        this.trail.geometry=new T.BufferGeometry().setFromPoints(replay.frames.map(f=>new V(f.q[0],f.q[1],.014)));
+        this.trail.geometry=new T.BufferGeometry().setFromPoints(replay.frames.map(({q:[x,y]})=>new V(x,y,.014+ground(s,[x,y]))));
         this.lastMovie=replay;
       }
       this.trail.geometry.setDrawRange(0,i+1);
@@ -395,22 +462,27 @@ export class Stage{
           g.position.lerp(position,1-gait);g.quaternion.slerp(rotation,1-gait);
         }
         // Blending joint angles changes leg reach slightly.
-        const ground=Math.min(...this.feet.map(({g})=>g.getWorldPosition(new V()).z));
-        if(Number.isFinite(ground))this.duck.group.position.z-=ground;
+        const foot=Math.min(...this.feet.map(({g})=>g.getWorldPosition(new V()).z));
+        if(Number.isFinite(foot))this.duck.group.position.z-=foot;
       }
+      this.duck.group.position.z+=ground(s,p);
       this.robot=[...p,yaw];
       this.poses=s.items.map(b=>[...b.position,b.size[2]/2,0,0,Math.sin(b.yaw/2),Math.cos(b.yaw/2)]);
     }
+    this.surface=ground(s,[this.robot[0],this.robot[1]]);
     this.trail.visible=!!frame&&t>0;
     this.furniture.forEach((obj,i)=>{
       const p=this.poses[i],size=s.items[i].size;
       obj.position.fromArray(p);obj.quaternion.fromArray(p,3).normalize();
-      const st=this.shadows[i];st.position.set(p[0],p[1],.002);
+      const st=this.shadows[i],item=s.items[i];
+      const height=item.fixed?0:ground(s,[p[0],p[1]]);
+      st.visible=!openDoor(item);
+      st.position.set(p[0],p[1],.002+height);
       st.rotation.z=obj.rotation.z;st.scale.set(size[0]*1.5+.06,size[1]*1.5+.06,1);
-      st.material.opacity=.44/(1+Math.max(0,p[2]-size[2]/2)*3);
+      st.material.opacity=.44/(1+Math.max(0,p[2]-height-size[2]/2)*3);
     });
     const shadow=this.shadows[s.items.length];
-    if(shadow){shadow.position.set(this.robot[0],this.robot[1],.011);shadow.scale.set(.245,.215,1);}
+    if(shadow){shadow.position.set(this.robot[0],this.robot[1],this.surface+.011);shadow.scale.set(.245,.215,1);}
     this.inset?.refresh();
     this.render();
   }
@@ -422,7 +494,7 @@ export class Stage{
     if(!this.gl){
       paint(this.canvas,this.room,this.path,this.poses,this.robot,this.selected,this.scale2d()*(this.canvas.width/this.width));return;
     }
-    this.inset?.draw(this.gl,this.robot);
+    this.inset?.draw(this.gl,this.robot,this.surface);
     const follow=this.mode==="follow";
     if(follow){
       const cam=this.onboard;

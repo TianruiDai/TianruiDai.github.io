@@ -13,6 +13,7 @@ require.extensions[".ts"]=(mod,file)=>mod._compile(ts.transpileModule(readFileSy
   compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,esModuleInterop:true}
 }).outputText,file);
 const {scenes,plan,readReplay,readRoom}=require("../../app/physim/room/model.ts");
+const {stairCourse}=require("../../app/physim/room/partitions.ts");
 const {aiPlan}=require("../../app/physim/room/planner.ts");
 const asset=name=>readFileSync(new URL("../../public/walk/"+name,import.meta.url));
 const env={mj:await init(),policy:loadPolicy(asset("velstand.onnx")),xml:asset("robot.xml").toString()};
@@ -57,7 +58,7 @@ const {frames,fallFrame,dt}=fall;
 assert(Number.isInteger(fallFrame));
 const contact=frames.findIndex(hit);
 assert(contact>0&&contact<fallFrame);
-assert(frames.length<=3600&&(frames.length-1-fallFrame)*dt>=1);
+assert(frames.length<=6000&&(frames.length-1-fallFrame)*dt>=1);
 const last=frames.at(-1);
 assert(last.q[2]<.09);
 assert(Math.hypot(...last.q.slice(0,3).map((x,i)=>x-frames[fallFrame].q[i]))>.01);
@@ -74,4 +75,18 @@ run(scene,aiPlan(scene));
 scene.items[0].size[0]=3.8;
 scene.items[0].position=[0,0];
 assert.deepEqual(aiPlan(scene),[]);
-console.log("DuckWalk: six rooms, two planners, ball contact, fall, custom endpoints and blocked path passed.");
+const villa=scenes[7].data;
+assert(run(villa,aiPlan(villa)).every(frame=>!frame.contacts.length));
+for(const {data} of scenes.slice(6,8)){
+  const stair=data.items.find(b=>b.kind==="stairs");
+  assert(stair);
+  for(const descending of [false,true]){
+    const course=stairCourse(data,stair,descending);
+    assert(course);
+    const frames=run(course,aiPlan(course));
+    assert(frames.some(f=>f.contacts.includes(stair.id)));
+    const rise=frames.at(-1).q[2]-frames[0].q[2];
+    assert(Math.abs(rise-(descending?-1:1)*stair.size[2])<.015);
+  }
+}
+console.log("DuckWalk: eight scenes, two planners, ball contact, fall, stairs, custom endpoints and blocked path passed.");

@@ -3,8 +3,17 @@
 const muMin = .005;
 const box = (w, d, h, x=0, y=0, z=0) => ["box", [w/2, d/2, h/2], [x,y,z], w*d*h];
 
-function* parts({kind, size:[w,d,h]}) {
-  if (kind === "ball") {
+function* parts({kind, size:[w,d,h],steps,landing,closed}) {
+  if (kind === "door" && !closed) return; // Keep the static body for replay indexing.
+  if (kind === "stairs") {
+    if(!Number.isInteger(steps)||steps<2||steps>12||!(landing>0&&landing<w))
+      throw Error("Invalid staircase");
+    const tread=(w-landing)/(steps-1);
+    for(let j=0;j<steps;j++){
+      const span=j===steps-1?landing:tread, height=h*(j+1)/steps;
+      yield box(span,d,height,-w/2+j*tread+span/2,0,(height-h)/2);
+    }
+  } else if (kind === "ball") {
     yield ["sphere", [w/2], [0,0,0], Math.PI*w**3/6];
   } else if (kind === "plant") {
     const r = Math.min(w,d)/2;
@@ -24,6 +33,19 @@ function* parts({kind, size:[w,d,h]}) {
   } else {
     yield box(w,d,h);
   }
+}
+
+// The robot is placed only once, at spawn. During the rollout this function
+// supplies a local datum for fall/arrival checks, never a pose correction.
+export function surface(stairs,pos,radius=0) {
+  for (const {position,yaw,size:[l,w,h],landing,steps} of stairs) {
+    const c=Math.cos(yaw),s=Math.sin(yaw),dx=pos[0]-position[0],dy=pos[1]-position[1];
+    const x=c*dx+s*dy+l/2,y=c*dy-s*dx;
+    if(x<radius-1e-8||x>l-radius+1e-8||Math.abs(y)>w/2-radius+1e-8)continue;
+    const i=1+Math.floor(Math.max(0,x-radius)*(steps-1)/(l-landing)+1e-8);
+    return h*Math.min(i,steps)/steps;
+  }
+  return 0;
 }
 
 function numbers(...values) {
