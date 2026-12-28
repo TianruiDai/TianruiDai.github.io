@@ -53,6 +53,10 @@ export function Header() {
           <Link prefetch={false} href="/duckwalk/" className="sim-nav">
             DuckWalk
           </Link>
+          <a href="/lets-tank/" className="sim-nav" title={zh ? "雨燕号 · 3D 车内试玩" : "3D tank interior"}>
+            <span className="nav-name">Let’s Tank</span>
+            <span className="nav-short">{zh ? "坦克" : "Tank"}</span>
+          </a>
           <a href="/keyboard/" title={zh ? "青轴键盘" : "Mechanical keyboard"}>
             <Icon name="keys"/>{zh ? "键盘" : "Keyboard"}<Icon name="external"/>
           </a>
